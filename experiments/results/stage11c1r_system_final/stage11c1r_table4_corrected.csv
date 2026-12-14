@@ -1,0 +1,21 @@
+Metric,Transformer + P1,greedy_nearest + P1,Paired median delta (S1-S2),W/T/L,Cliff's delta
+Tasks assigned (total),2400,2400,,,
+Tasks attempted (total),2373,2308,,,
+Tasks delivered (total),2305,2196,,,
+Completion / assigned (cohort),0.9604,0.9150,,,
+Completion / assigned (median),1.0000,1.0000,0.0000,40/56/24,0.100
+Success / attempted (cohort),0.9713,0.9515,,,
+Success / attempted (median),1.0000,1.0000,0.0000,30/69/21,0.038
+"Energy total, Wh (median)",860.0903,670.3866,213.7488,6/0/114,0.455
+"Energy / delivered task, Wh (median)",58.3034,45.7004,11.4780,3/0/117,0.927
+"Energy / assigned task, Wh (median)",57.0568,44.2107,12.5905,6/0/114,0.855
+"Average delivery time, s (median)",628.9373,884.1325,-162.8958,105/0/15,-0.245
+"Makespan, s (median)",1819.6992,1913.2380,62.3767,55/0/65,0.016
+Deadline violations (median),5.0000,6.0000,-2.0000,78/25/17,-0.155
+Deadline violations (total),835,1083,,,
+Workload imbalance (median),0.8165,2.9642,-2.0119,120/0/0,-0.883
+Battery reserve violations (total),0,0,,,
+Stranded UAVs (total),23,31,,,
+"Allocator runtime, ms (median)",24.9900,543.9356,-519.1949,112/0/8,-0.867
+"Planner runtime, ms (median)",186871.7115,219364.6645,-20290.4866,67/0/53,-0.122
+Path validity,not recorded in C1R,not recorded in C1R,,,leg geometry was not persisted; independently validated at planner level in Stage 11-A (100% over 1800 records)

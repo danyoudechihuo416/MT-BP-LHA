@@ -1,0 +1,13 @@
+# Stage 15 allocator checkpoints. The .pt files are NOT in git; this pins them.
+# All NINE runs are listed, not only the three selected.
+# filename  family  seed  selected_epoch  val_total_cost  sha256
+stage15_M2_seed17_best.pt  M2  17  11  738.9641  95ed0723d3bd187716a3d9dd1890e07a34b87cea4cad55ae3408154f514bfb4d
+stage15_M2_seed43_best.pt  M2  43  10  741.6633  e56352d111f7cc93cd798a97613dd8eac56c38ced2a6d532203c80e7a038a09a
+stage15_M2_seed79_best.pt  M2  79  2  745.3023  f07cf167efd1567423287dc1237ba5a2290b67f1182fded8f2e32825570ae353
+stage15_M2b_seed17_best.pt  M2b  17  17  738.5644  7ff17884dc8a3af8fcb9510c1f586732e400d4d8ffec3a917eefd376a216e0cb
+stage15_M2b_seed43_best.pt  M2b  43  1  740.6412  fe3eb40e96d0ab170ee1c463321415acb5401ddf9b4f572311ea7c87135f2b03
+stage15_M2b_seed79_best.pt  M2b  79  12  740.8772  98c36fac2d4ebe089bee8896e98eecda2ee120258991ad2e37504096c8ea2a7a
+stage15_M3_seed17_best.pt  M3  17  10  739.9613  dd315a4eb8e4ce2b77e5813d86bf8ef761e17a1cf4833c4d89673ec4ee668d11
+stage15_M3_seed43_best.pt  M3  43  11  738.8812  f3844455f0168a14dd863faf2358213306b63482eba5eab6aeb760a288ddfe18
+stage15_M3_seed79_best.pt  M3  79  10  740.9164  99988dc4e5e37d9a51b4d625663ad719126082b86517390a400bb3b6109d0c56
+# SELECTED (nearest the median, not the best): M2=stage15_M2_seed43_best.pt, M2b=stage15_M2b_seed43_best.pt, M3=stage15_M3_seed17_best.pt

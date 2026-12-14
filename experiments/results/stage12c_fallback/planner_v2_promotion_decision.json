@@ -1,0 +1,69 @@
+{
+ "stage": "12-C Part C: planner v2 promotion decision",
+ "decision": "DO_NOT_PROMOTE",
+ "decided_against": "stage10-final-classical-planner (final planner v1)",
+ "v1_unchanged": true,
+ "new_tag_created": false,
+ "new_config_created": false,
+ "criteria": {
+  "A_proposition_1_valid": {
+   "status": "PASS",
+   "evidence": "proved from nested feasible sets over a shared cost; six assumptions stated; Lemma 1 kept out of the executable path by an AST guard",
+   "record": "docs/STAGE12B_RESOURCE_INACTIVITY_CERTIFICATE.md"
+  },
+  "B_acceptance_implementation_audit": {
+   "status": "PASS",
+   "evidence": "120 records, 0 violations of any kind, against an independent exact solver",
+   "caveat": "DEGENERATE_BY_CONSTRUCTION_FOR_REJECTION_COVERAGE"
+  },
+  "C_rejection_fallback_audit": {
+   "status": "PASS",
+   "evidence": "60 records, 60 rejections, 60 fallbacks, 0 violations",
+   "caveat": "that grid can only reach infeasible outcomes: kappa < 1 puts the battery below E_min"
+  },
+  "D_section16_binding_case": {
+   "status": "PASS",
+   "evidence": "the screen refuses the 0.6 Wh-short relaxed optimum and the fallback recovers J = 11.973935"
+  },
+  "E_real_city_smoke_accept_cases": {
+   "status": "PASS",
+   "evidence": "three cities certified, no fallback, paths valid; and 135/135 profiling probes validated at 1.000"
+  },
+  "F_real_city_fallback_feasible_branch": {
+   "status": "FAIL",
+   "outcome": "REAL_CITY_FALLBACK_FEASIBLE_BRANCH_NOT_DEMONSTRATED_BUDGET_EXHAUSTED",
+   "evidence": "Shanghai-west at 900 m, the FIRST case in the frozen order with E_obj - E_min = 0.0726 Wh above tolerance. The relaxed solve was exact (374 835 expansions), the certificate correctly REJECTED it (-0.0363 Wh at node 101), and the frozen Pareto fallback executed and then stopped at exactly 400 000 expansions without returning a path.",
+   "not_a_correctness_failure": "budget_exhausted is not infeasible; the fallback never claimed no route exists",
+   "a_feasible_path_provably_exists": "the minimum-energy route is feasible at this exact budget with +0.0363 Wh of slack, so the failure is computational",
+   "structurally_unavailable": false
+  },
+  "G_selected_extent_computationally_feasible": {
+   "status": "PASS",
+   "evidence": "900 m selected as the largest eligible extent; 15/15 maps, 0.911 of probes within the cap, 1.000 path validation"
+  },
+  "H_no_planner_semantics_changed_outside_the_wrapper": {
+   "status": "PASS",
+   "evidence": "configs/final_path_planner.yaml untouched, no new tag, plan_leg does not call the screen (test-pinned)"
+  }
+ },
+ "why_not_promote": [
+  "Criterion F fails, and it fails on exactly the thing v2 depends on. v2's correctness guarantee when the certificate rejects IS the frozen Pareto fallback. On real city data at the selected formal extent, the only qualifying case could not afford that fallback inside the frozen 400 000 cap.",
+  "The failure is not structural unavailability of the test -- the branch was reached, the certificate did reject, the fallback did run. It is a measured limitation of v2's safety net at real-city scale, which is material to the promotion question rather than incidental to it.",
+  "v2's fast path is not universally available either: the relaxed solve itself exhausts the cap on 8.9% of 900 m probes and 17.8% at 1200 m, and the screen returns before issuing or refusing a certificate there.",
+  "Promoting now would adopt, as the project's final planner, a method whose fallback has never been shown to complete on real city data."
+ ],
+ "what_would_change_the_decision": [
+  "a real-city case where the certificate rejects AND the fallback returns a validated feasible path inside the unchanged 400 000 cap",
+  "or an explicit, separately justified decision about the budget itself, which is NOT taken here and would change what every earlier number means"
+ ],
+ "severity_bound": {
+  "note": "the failing case is a deliberately constructed tight battery, not normal operation",
+  "evidence": "0 rejections in 135 profiling probes at full battery, and energy gaps E_obj - E_min of only 0.005-0.073 Wh on ~31 Wh routes (0.02-0.23%), so on real geometry the objective optimum is very nearly the minimum-energy path and the battery is rarely interestingly binding"
+ },
+ "what_stays_true": [
+  "the screen remains a proved, audited experimental candidate",
+  "Proposition 1 is unaffected -- this is an implementation-scale result, not a flaw in the theorem",
+  "stage10-final-classical-planner remains the frozen final planner v1"
+ ],
+ "forbidden": "planner v2 must not be promoted to force a result, and the 400 000 cap must not be raised to manufacture criterion F"
+}

@@ -1,0 +1,47 @@
+{
+  "budgets_ms": [
+    10,
+    25,
+    50,
+    100,
+    500,
+    1000
+  ],
+  "repeats": 3,
+  "model_sha256": "e56352d111f7cc93cd798a97613dd8eac56c38ced2a6d532203c80e7a038a09a",
+  "python": "3.12.13",
+  "torch": "2.11.0+cu128",
+  "mode": "CPU, serial, 1 thread, alternating, warm, median time to incumbent",
+  "timing_code": "2baad816cc330d6afe5e1038ba05b3923135695767e690392b2b579c83289f1e",
+  "baseline": {
+    "files": {
+      "evaluation\\alns_city.py": "836a9fbc1af16eb406ec93040f295d82892567bf239c0a24e3347ef42c3bfde1",
+      "task_planning\\alns.py": "cf306dd80d897559a073f38456e8410840de923634e8cfc757baaede97e7a510",
+      "configs\\default.yaml": "6ed3b63c6c46d828f5bee84eea3d3301cb0b848f510f8586c50adfe2551a004b",
+      "evaluation\\stage14_real_city_allocator.py": "2253fe18277a35998fb9f4ce66b3c67b0f22caf21b2ab4daa86885b108a32bec",
+      "experiments\\results\\stage15_final_test\\final_records.jsonl": "6700dd851a592ad7120717215a9eaa712961d006ca5abf103c7fc847567b80be"
+    },
+    "seed": "ordinal",
+    "settings": {
+      "iterations": 500,
+      "segment": 25,
+      "reaction": 0.2,
+      "start_temperature_fraction": 0.02,
+      "end_temperature_ratio": 0.005
+    },
+    "python": "3.12.13",
+    "planner": {
+      "unchanged": [
+        "400 000 expansion cap",
+        "battery semantics",
+        "A1 anchor",
+        "resource certificate",
+        "Pareto resource search",
+        "energy-feasibility pruning",
+        "dynamic-obstacle semantics"
+      ],
+      "flags": "resource_dominance, use_a1_anchor, full_leg_battery all on",
+      "commit": "be3aacb, the Stage 14 experiment-specific common planner"
+    }
+  }
+}

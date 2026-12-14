@@ -1,0 +1,43 @@
+{
+ "manifest": {
+  "stage": "13-A section 10: independent exact audit",
+  "candidate": "exact_incumbent_bounded_resource_astar",
+  "question": "does incumbent branch-and-bound ever change the ANSWER, on a cohort it has not seen, against a solver sharing none of its pruning",
+  "split": [
+   48000,
+   48030
+  ],
+  "split_status": "FRESH -- disjoint from every registered block",
+  "operational_cap": 400000,
+  "operational_cap_raised": false,
+  "reference": {
+   "module": "evaluation/resource_exact_reference.py",
+   "kind": "exhaustive label-setting over (g, remaining_energy); no incumbent, no objective bound, no A1 anchor",
+   "max_settled": 20000000,
+   "timeout_s": 900.0,
+   "why_uncapped": "it is the yardstick, not a candidate. Its budget is not the candidate's and is never quoted as one."
+  },
+  "battery": {
+   "protocol": "stage10b2.finite_battery.v1",
+   "rule": "start = reserve + kappa * E_min, kappa by ordinal % 3",
+   "why": "every kappa >= 1 guarantees a feasible path exists, so a no-path answer from either side is a finding rather than a property of the budget"
+  },
+  "required": [
+   "0 cost disagreements",
+   "0 invalid paths",
+   "0 reserve violations",
+   "0 false no-paths"
+  ],
+  "false_no_path": "the candidate returns no path where the reference found one. Distinguished from BOTH reporting none, which is a scenario fact, and from a budget exhaustion, which is not a claim that no route exists.",
+  "unchanged": [
+   "CostWeights",
+   "battery semantics",
+   "A1",
+   "Pareto resource frontier",
+   "resource dominance",
+   "TransitionModel",
+   "the 400 000 operational cap"
+  ]
+ },
+ "sha256": "e149b78c226a9431dabaf1ba940030fb914dc36f039b59c9a004b2dc7e0a0465"
+}

@@ -1,0 +1,141 @@
+{
+ "stage": "15 online geometry feature schema",
+ "status": "FROZEN before any training, before any label generation",
+ "injection_point": {
+  "site": "task_planning/transformer_allocator.py, forward(): logits = torch.bmm(q, k.transpose(1, 2)) * self.scale",
+  "change": "logits = base + geometry_bias, where geometry_bias = MLP(phi)[..., 0] with phi of shape (B, max_tasks, max_uavs, F)",
+  "unchanged": [
+   "encoder depth",
+   "hidden size",
+   "decoder logic",
+   "output semantics",
+   "decode_load_aware",
+   "margin_desc ordering policy"
+  ]
+ },
+ "ordering_stage": {
+  "finding": "the current decoder has NO task-task pairwise scoring stage. `scores = self.order_head(decoded).squeeze(-1)` is a per-task scalar.",
+  "consequence": "task_j -> task_k pairwise features have no injection point without changing decoder logic, which section 6 forbids. Ordering therefore receives NO geometry extension in Stage 15, and this is a declared scope limit rather than an oversight."
+ },
+ "causality_rule": "every feature is computable at allocation time from the pre-episode state alone. No executed route, no realised delivery outcome, no planner result, no test-city statistic, no post-hoc label.",
+ "invariance_rule": "NO ABSOLUTE WORLD COORDINATE may enter phi. Stage 14's failure is quantitatively explained by absolute altitude passing through a synthetic-fitted normaliser; every feature below is a difference, a ratio or an AGL-relative quantity.",
+ "features": [
+  {
+   "i": 0,
+   "name": "horizontal_distance_norm",
+   "definition": "||xy_task - xy_uav|| / map_diagonal_xy",
+   "unit": "ratio"
+  },
+  {
+   "i": 1,
+   "name": "euclidean_distance_norm",
+   "definition": "||p_task - p_uav|| / map_diagonal_3d",
+   "unit": "ratio"
+  },
+  {
+   "i": 2,
+   "name": "signed_altitude_difference_agl_norm",
+   "definition": "(z_task - z_uav) / max_altitude_band",
+   "note": "AGL-RELATIVE difference, never absolute altitude"
+  },
+  {
+   "i": 3,
+   "name": "climb_demand_ratio",
+   "definition": "max(0, z_task - z_uav) / max(horizontal_distance, voxel)"
+  },
+  {
+   "i": 4,
+   "name": "descent_demand_ratio",
+   "definition": "max(0, z_uav - z_task) / max(horizontal_distance, voxel)"
+  },
+  {
+   "i": 5,
+   "name": "travel_time_proxy_norm",
+   "definition": "straight-line distance / cruise_speed, / deadline_horizon"
+  },
+  {
+   "i": 6,
+   "name": "energy_proxy_ratio",
+   "definition": "EnergyModel.edge_energy(uav_pos, task_pos, mass, wind=None).energy_wh / battery_capacity_wh",
+   "note": "the FROZEN physical model, the same call `return_energy_estimate` and `_vertical_leg` already use. No new physics."
+  },
+  {
+   "i": 7,
+   "name": "battery_slack_proxy",
+   "definition": "(remaining_energy - energy_proxy - reserve) / battery_capacity_wh",
+   "note": "negative means the straight line alone would breach reserve"
+  },
+  {
+   "i": 8,
+   "name": "deadline_slack_proxy",
+   "definition": "(deadline - now - travel_time_proxy) / deadline_horizon"
+  },
+  {
+   "i": 9,
+   "name": "projected_wind_proxy",
+   "definition": "mean voxel wind vector along the straight corridor, projected onto the unit heading, / reference_speed",
+   "note": "positive = tailwind"
+  },
+  {
+   "i": 10,
+   "name": "corridor_terrain_relief_norm",
+   "definition": "(max - min) terrain height sampled along the straight corridor / max_altitude_band"
+  },
+  {
+   "i": 11,
+   "name": "corridor_obstructed_fraction",
+   "definition": "fraction of sampled corridor voxels that are not flyable, in [0, 1]",
+   "note": "the single feature that carries obstacle geometry; sampled on the SAME flyable mask the planner uses"
+  },
+  {
+   "i": 12,
+   "name": "task_clearance_norm",
+   "definition": "vertical clearance above terrain at the task, / max_altitude_band"
+  },
+  {
+   "i": 13,
+   "name": "payload_mass_ratio",
+   "definition": "task payload / uav payload capacity"
+  }
+ ],
+ "dimension": 14,
+ "sampling": {
+  "corridor_samples": 16,
+  "rule": "uniform along the straight segment, endpoints included"
+ },
+ "normalisation": {
+  "source": "TRAINING CITIES ONLY (shenzhen, chongqing, shanghai)",
+  "note": "all features are already scale-free by construction; the fitted scaler is a second safeguard, not the primary one"
+ },
+ "rejected_features": {
+  "A1_objective_lower_bound": {
+   "verdict": "TOO_EXPENSIVE_FOR_ONLINE_INPUT",
+   "measured_build_s_per_goal": 7.1245,
+   "goals_per_scenario": 20,
+   "measured_total_s_per_scenario": 142.49,
+   "reason": "142 s of reverse search per scenario against a 471 s whole-episode budget, and against a 24.99 ms allocator inference. The allocator must stay substantially cheaper than path planning.",
+   "permitted_alternative": "OFFLINE_TEACHER_ONLY"
+  },
+  "E_rev_minimum_energy_lower_bound": {
+   "verdict": "TOO_EXPENSIVE_FOR_ONLINE_INPUT",
+   "measured_build_s_per_goal": 4.4494,
+   "measured_total_s_per_scenario": 88.99,
+   "straight_line_proxy_all_pairs_ms": 0.771,
+   "ratio_to_proxy": "~115000x",
+   "permitted_alternative": "OFFLINE_TEACHER_ONLY"
+  },
+  "absolute_world_coordinates": {
+   "verdict": "REJECTED",
+   "reason": "measured as the dominant Stage 14 domain shift; see the protocol's section 2 table"
+  }
+ },
+ "leakage_safeguards": [
+  "Stage 14 formal [51000,51090) and pilot [50000,50015) are never training or validation samples",
+  "normalisation statistics fitted on TRAINING CITIES only",
+  "Guangzhou used only for model/checkpoint/hyperparameter selection",
+  "Beijing and Chengdu SEALED -- CRS checked, nothing imported, no outcome inspected",
+  "no feature reads a planner result, an executed route or a realised outcome",
+  "the geometry encoder sees only pre-episode state"
+ ],
+ "sha256": "330b155dd5b2115f87657e567885a2ca091f74feedeb1423fe3d95806adcb967"
+}

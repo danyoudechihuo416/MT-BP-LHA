@@ -1,0 +1,104 @@
+{
+ "manifest_sha256": "f8f7ecd012ce799cca372bdbcee000db42644f5a5a9fec02e5f7b2b58f44d9f8",
+ "stage": "12-C Part A: formal real-city scale design",
+ "purpose": "select a formal subarea extent from computational and data criteria alone",
+ "not_an_experiment": "design only; no allocator is constructed anywhere in this module",
+ "split": [
+  46000,
+  46045
+ ],
+ "cities": [
+  "shenzhen",
+  "chongqing",
+  "shanghai"
+ ],
+ "extent_grid_m": [
+  600.0,
+  900.0,
+  1200.0
+ ],
+ "subarea_rule": {
+  "description": "city centre plus four fixed offsets, in the city's own UTM metres; identical at every extent",
+  "offsets_east_north_m": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1500.0
+   ],
+   [
+    1500.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1500.0
+   ],
+   [
+    -1500.0,
+    0.0
+   ]
+  ],
+  "names": [
+   "centre",
+   "north",
+   "east",
+   "south",
+   "west"
+  ],
+  "deterministic": true,
+  "hand_picking_forbidden": "a profile built on a hand-chosen downtown crop measures the crop, not the city",
+  "insufficient_coverage": "reported as such; never silently replaced with a better-looking subarea"
+ },
+ "map_builds": 45,
+ "probes_per_map": 3,
+ "planning_protocol": {
+  "step_1": "exact relaxed A1 solve (unbounded energy)",
+  "step_2": "resource-inactivity certificate over the authoritative replay",
+  "step_3": "frozen Pareto resource-aware A* if the certificate rejects",
+  "held_fixed": [
+   "TransitionModel",
+   "CostWeights",
+   "FABDEM terrain",
+   "OSM footprints + GBA height hierarchy",
+   "swept_mask",
+   "goal resolution",
+   "Stage 11-M path validator"
+  ],
+  "max_expansions": 400000,
+  "cap_raised": false
+ },
+ "data_sources": {
+  "terrain": "FABDEM V1.2 (bare earth, native ~30 m)",
+  "footprints": "OpenStreetMap via Overpass",
+  "heights": "frozen hierarchy osm_height -> osm_levels -> gba_estimated -> 9 m fallback"
+ },
+ "selection_rule": {
+  "eligibility": {
+   "all_cities_import": "every city x subarea at this extent must import",
+   "dem_nodata_ok": "no DEM nodata failure (the importer refuses > 20%)",
+   "min_flyable_fraction": 0.5,
+   "min_terminals": 2,
+   "min_probe_completion_within_400k": 0.9,
+   "min_path_validation_rate": 0.95,
+   "max_median_probe_wall_s": 300.0
+  },
+  "tie_break": "among eligible extents choose the LARGEST, never the fastest -- a bigger map is a more demanding and more representative experiment, and convenience is not a scientific criterion",
+  "if_none_eligible": "STOP and report. Do not widen the grid after seeing the data and do not relax a threshold to admit one.",
+  "forbidden_inputs": [
+   "transformer result",
+   "greedy result",
+   "energy advantage of either allocator",
+   "deadline advantage",
+   "workload balance",
+   "any allocator comparison"
+  ]
+ },
+ "voxel_size_m": 10.0,
+ "battery": {
+  "start_wh": 520.0,
+  "reserve_wh": 104.0
+ }
+}

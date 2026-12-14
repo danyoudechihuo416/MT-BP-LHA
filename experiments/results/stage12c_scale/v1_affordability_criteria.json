@@ -1,0 +1,56 @@
+{
+ "stage": "12-C follow-up: frozen-v1 affordability audit at the selected 900 m extent",
+ "written_before_reading_results": true,
+ "classification": "DESCRIPTIVE AFFORDABILITY AUDIT",
+ "why_descriptive": "NO percentage completion threshold was pre-registered for this audit before the run began. The 0.90 / 0.95 figures in the Stage 12-C scale rule governed EXTENT ELIGIBILITY under the screen profile; they were never registered as a pass mark for the frozen v1 planner. Retrofitting them now would be inventing a cutoff after seeing the data, so no percentage cutoff is applied and the outcome is judged on the failure MECHANISM instead.",
+ "formal_v1_ready_requires_all_of": {
+  "path_validity": "100% of RETURNED paths validate on the same 15-map cohort",
+  "no_correctness_failures": "zero returned-but-invalid paths and zero reserve breaches in the authoritative replay",
+  "no_watchdog_failures": "zero watchdog trips of any kind",
+  "cap_exhaustion_not_a_primary_failure_mechanism": "400 000-expansion exhaustion must not be the dominant way legs fail. Judged on the mechanism and its distribution across cities, NOT against a numeric cutoff."
+ },
+ "budget_exhausted_is_not_infeasible": "Stage 10-B1 vocabulary rule: a capped leg is not proof that no route exists, and it is not a correctness failure",
+ "screen_comparison_status": {
+  "role": "COMPUTATIONAL-PATH REFERENCE ONLY",
+  "forbidden": "the screen's 0.911 completion on this cohort is NOT a pass threshold for v1, and v1 must not be reduced to a single ratio compared against it",
+  "reason": "the two differ by planner wrapper, so the screen figure explains WHERE the computational path diverges; it does not define whether v1 is adequate"
+ },
+ "required_reporting": {
+  "granularity": "overall AND per city (Shenzhen, Chongqing, Shanghai)",
+  "fields": [
+   "solved_count",
+   "budget_exhausted_count",
+   "median_expansions",
+   "p95_expansions",
+   "median_runtime_s",
+   "p95_runtime_s",
+   "path_validation_rate",
+   "correctness_failures"
+  ]
+ },
+ "outcomes": {
+  "FORMAL_V1_READY": "all of the above hold",
+  "FORMAL_EXPERIMENT_BLOCKED_BY_V1_COMPUTE": "cap exhaustion is systematic -- concentrated, repeated, or spread across cities such that it is the primary failure mechanism",
+  "CORRECTNESS_FAILURE": "any invalid returned path or reserve breach",
+  "AFFORDABILITY_INCONCLUSIVE": "the result neither clearly shows v1 can afford 900 m, nor clearly shows that 400 000-expansion exhaustion is a systematic primary failure mechanism across cities or repeatedly within one city"
+ },
+ "invariants": {
+  "scale_selection_unchanged": "the 900 m extent stands. It was selected under a rule frozen before [46000,46045) was read, and it may NOT be revisited on this result -- doing so would be choosing the extent after seeing which planner it favours.",
+  "planner_unmodified": "frozen v1; no planner change of any kind",
+  "cap_unraised": 400000,
+  "run_not_restarted": "the in-flight audit run is neither stopped nor restarted"
+ },
+ "frozen_utc": "2026-09-14T12:41:38Z",
+ "inconclusive_rule": {
+  "when": "some cap exhaustion is present but it is neither absent nor systematic",
+  "required_response": "return AFFORDABILITY_INCONCLUSIVE. Do NOT invent a percentage threshold after the fact to force READY or BLOCKED -- no numeric gate was pre-registered for this audit, and manufacturing one here would make the verdict a function of the data it is judging.",
+  "next_step": "register a FRESH v1 affordability validation with its numeric gate frozen in advance, on its own split, and run that",
+  "explicitly_not_the_next_step": "re-selecting the 900 m extent. The extent was chosen under a rule frozen before [46000,46045) was read; an inconclusive affordability result is a statement about the PLANNER's cost, not about how big the map should be, and the two must not be conflated."
+ },
+ "verdict_precedence": [
+  "CORRECTNESS_FAILURE -- any invalid returned path or reserve breach",
+  "FORMAL_EXPERIMENT_BLOCKED_BY_V1_COMPUTE -- exhaustion is systematic",
+  "FORMAL_V1_READY -- no correctness failure and no cap exhaustion at all",
+  "AFFORDABILITY_INCONCLUSIVE -- anything else"
+ ]
+}

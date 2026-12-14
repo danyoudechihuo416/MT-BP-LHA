@@ -1,0 +1,49 @@
+{
+ "stage": "12-B certificate audit",
+ "split": [
+  44000,
+  44040
+ ],
+ "kappa_grid": [
+  1.05,
+  1.25,
+  3.0
+ ],
+ "n_records": 120,
+ "n_scored": 120,
+ "n_skipped": 0,
+ "incorrect_acceptances": 0,
+ "below_reference": 0,
+ "cost_disagreements": 0,
+ "a3_violations": 0,
+ "total_violations": 0,
+ "accepted": 120,
+ "fell_back": 0,
+ "acceptance_rate": 1.0,
+ "per_kappa": {
+  "1.05": {
+   "n": 40,
+   "acceptance_rate": 1.0,
+   "median_screen_expanded": 80.0,
+   "median_reference_settled": 859378.5
+  },
+  "1.25": {
+   "n": 40,
+   "acceptance_rate": 1.0,
+   "median_screen_expanded": 80.0,
+   "median_reference_settled": 897359.5
+  },
+  "3.0": {
+   "n": 40,
+   "acceptance_rate": 1.0,
+   "median_screen_expanded": 80.0,
+   "median_reference_settled": 897359.5
+  }
+ },
+ "coverage_class": "DEGENERATE_BY_CONSTRUCTION_FOR_REJECTION_COVERAGE",
+ "acceptance_rate_is_not_a_finding": "with home=None and start = reserve + kappa*E_min, every kappa >= 1 is feasible BY CONSTRUCTION, so this cohort cannot reject. Its acceptance rate is a property of the grid, not a measurement.",
+ "rejection_branch_exercised_here": false,
+ "rejection_evidence_lives_in": "evaluation/stage12b_rejection_audit.py",
+ "verdict": "SCREEN MATCHES THE EXACT REFERENCE",
+ "not_for_selection": "profiling cohort; it verifies correctness and must not be used to choose a planner"
+}

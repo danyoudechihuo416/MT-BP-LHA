@@ -1,0 +1,8 @@
+# Stage 7 production checkpoints (Stage 7.4-B).
+# The .pt files are NOT in git; this manifest pins them.
+# filename  seed  best_epoch  best_val_J  size_bytes  sha256
+stage74b_seed17_allocator_best.pt  17  14  968.4958  46503851  64e36cdf4ec39913e696dbe30948555c6da6af5fc6fd2ec80df7d28b7b9ce65b
+stage74b_seed29_allocator_best.pt  29  33  956.5172  46503851  87235ac2ccae2578e42a77aa889247207ced99f30c6e240cb40f30609ef68a1b
+stage74b_seed43_allocator_best.pt  43  11  975.6819  46503851  e00b4bbc03b40080c7b3c17e574a3af15e98d14a2637c95066ad9e0198816b00
+stage74b_seed61_allocator_best.pt  61  12  978.6817  46503851  d1ba51ae4d59248fe4406d2fb6265198caff9977235a9e6d7ae9c87291e7a69f
+stage74b_seed79_allocator_best.pt  79  25  965.6958  46503851  d72b2087d5a406f92d5a20189aa5178df6ba04cfa6460c8dbcc7547432985c59

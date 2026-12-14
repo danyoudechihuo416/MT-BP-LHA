@@ -1,0 +1,864 @@
+# =============================================================================
+# MT-BP-LHA*  --  default configuration
+#
+# Transformer-based Multi-UAV Task Planning with
+# Battery-aware Payload-sensitive Learning Heuristic A*
+#
+# Every module reads ONLY from this file (or an override file merged on top of
+# it). No magic numbers are allowed inside the source code.
+#
+# Units, fixed once and for all:
+#   length  m        mass   kg        time   s
+#   energy  Wh       power  W         speed  m/s
+#   angle   deg      wind   m/s
+#
+# Sections are ordered by development stage so the file grows with the project.
+# Keys marked  [Stage N]  are not consumed by any code until that stage lands.
+# =============================================================================
+
+project:
+  name: MT_BP_LHA
+  full_name: >-
+    Transformer-based Multi-UAV Task Planning with
+    Battery-aware Payload-sensitive Learning Heuristic A*
+  version: 0.7.0
+  stage: 6                      # highest completed development stage
+
+# -----------------------------------------------------------------------------
+# 0. Runtime / reproducibility
+# -----------------------------------------------------------------------------
+runtime:
+  seed: 2026                    # master seed; every RNG is derived from it
+  deterministic: true           # torch.use_deterministic_algorithms
+  device: auto                  # auto | cpu | cuda | cuda:0
+  dtype: float32
+  num_workers: 4                # DataLoader workers
+  log_level: INFO               # DEBUG | INFO | WARNING | ERROR
+
+# Single source of truth for every directory the project writes to.
+# `main.py show-config` creates all of them. Anchors (&name) declared here are
+# re-used later in this file with aliases (*name) so a path is never duplicated.
+# -----------------------------------------------------------------------------
+# 0b. Hardware
+#
+# `runtime.device` above is the legacy single knob; this section is the one the
+# Stage 6-9 entry points read through `utils/device.py`. Stage 6 is CPU-bound
+# (voxel maps + A*), so its generator asks for `prefer_cpu` and `device: auto`
+# resolves to CPU there even on a CUDA machine -- moving the search onto a GPU
+# would be slower, not faster.
+# -----------------------------------------------------------------------------
+hardware:
+  device: auto                  # auto | cpu | cuda | mps
+  gpu_id: 0
+  amp: false                    # mixed precision; ignored on CPU
+  num_workers: auto             # auto -> cpu_count - 1
+  pin_memory: true              # ignored on CPU
+  deterministic: true
+  threads_per_worker: 1         # BLAS/OpenMP threads inside each worker process
+
+paths:
+  data_dir: data
+  experiments_dir: experiments
+  map_cache: &map_cache data/maps
+  task_dataset: &task_dataset data/task_allocation
+  heuristic_dataset: &heuristic_dataset data/heuristic
+  osm_cache: &osm_cache data/osm            # [Stage 11]
+  dem_cache: &dem_cache data/dem            # [Stage 11]
+  checkpoints: &checkpoints experiments/checkpoints
+  figures: experiments/figures
+  logs: experiments/logs
+  outputs: outputs                          # user-facing run artefacts
+  environment_outputs: &env_outputs outputs/environment
+  planner_outputs: outputs/planner
+  execution_outputs: outputs/execution
+
+# =============================================================================
+# 1. ENVIRONMENT  --  3D urban low-altitude airspace          [Stage 1]
+# =============================================================================
+environment:
+
+  # ---- voxel grid  M(x, y, z) ------------------------------------------------
+  map:
+    size_x: 2000.0              # city extent, m
+    size_y: 2000.0
+    size_z: 200.0               # airspace ceiling above the lowest ground point
+    voxel_size: 10.0            # cubic voxel edge, m  -> 200 x 200 x 20 voxels
+    origin: [0.0, 0.0, 0.0]     # world coordinate of voxel index (0, 0, 0)
+    cache_dir: *map_cache       # generated maps are cached here
+    # Channel order of the dense tensor written to voxel.npy -- must match
+    # environment.voxel_map.CHANNEL_NAMES exactly.
+    channels:
+      - occupied                # building / terrain / permanent no-fly
+      - terrain_height          # ground elevation of the voxel's column, m
+      - risk                    # population / crash-consequence cost, [0, 1]
+      - wind_x
+      - wind_y
+      - wind_z
+    output_dir: *env_outputs    # `main.py --mode generate` writes here
+
+  # ---- flight envelope -------------------------------------------------------
+  airspace:
+    min_agl: 30.0               # minimum height above ground level, m
+    max_altitude: 150.0         # regulatory ceiling above sea level, m
+    building_clearance: 10.0    # lateral+vertical safety buffer around buildings
+    corridor_only: false        # [Stage 11] restrict cruise to airway corridors
+
+  # ---- terrain ---------------------------------------------------------------
+  terrain:
+    mode: synthetic             # synthetic | flat | dem   ([Stage 11] dem)
+    base_height: 0.0
+    max_relief: 40.0            # peak-to-valley elevation range, m
+    roughness: 0.55             # fBm amplitude decay per octave, in (0, 1)
+    octaves: 5                  # number of fBm octaves
+    smoothing_sigma: 2.0        # gaussian smoothing of the height field, voxels
+
+  # ---- buildings -------------------------------------------------------------
+  buildings:
+    mode: random_city           # random_city | osm   ([Stage 11] osm)
+    block_size: 200.0           # city block edge, m
+    street_width: 30.0
+    fill_ratio: 0.62            # fraction of each block covered by buildings
+    footprint_min: 20.0         # building footprint edge range, m
+    footprint_max: 90.0
+    height_min: 15.0
+    height_max: 140.0
+    height_distribution: lognormal   # uniform | lognormal
+    tall_zone:                  # a downtown cluster of high-rises
+      enabled: true
+      center_ratio: [0.5, 0.5]  # relative position inside the map
+      radius: 350.0
+      height_scale: 1.6
+
+  # ---- wind field ------------------------------------------------------------
+  wind:
+    enabled: true
+    profile: power_law          # uniform | log | power_law
+    reference_speed: 6.0        # wind speed at reference height, m/s
+    reference_height: 50.0
+    power_law_exponent: 0.16    # urban terrain exponent alpha
+    direction_deg: 45.0         # bearing the flow travels TO (0 = +y, 90 = +x)
+    direction_jitter_deg: 15.0
+    vertical_scale: 0.15        # |Wz| as a fraction of the horizontal speed
+    gust:
+      enabled: true
+      std: 1.5                  # gust std-dev, m/s
+      correlation_length: 100.0 # spatial correlation, m
+    building_wake:
+      enabled: true
+      downwind_length_factor: 3.0   # wake length = factor * building height
+      speed_deficit: 0.45           # relative speed loss inside the wake
+      turbulence_boost: 2.0         # gust std multiplier inside the wake
+    temporal:
+      enabled: false            # slow field evolution during an episode
+      update_interval: 60.0     # s
+
+  # ---- dynamic obstacles -----------------------------------------------------
+  dynamic_obstacles:
+    enabled: true
+    count: 12                   # other aircraft / temporary no-fly volumes
+    radius_min: 15.0
+    radius_max: 40.0
+    speed_min: 3.0
+    speed_max: 12.0
+    altitude_min: 40.0
+    altitude_max: 130.0
+    motion: linear_bounce       # static | linear_bounce | waypoint_loop
+    prediction_horizon: 30.0    # s of predicted motion visible to the planner
+
+  # ---- risk map --------------------------------------------------------------
+  risk:
+    enabled: true
+    population_weight: 1.0      # risk grows over dense blocks
+    low_altitude_penalty: 0.8   # flying low over people is riskier
+    near_building_penalty: 0.5
+    density_smoothing_cells: 3.0  # blur radius of the built-up density proxy
+
+# =============================================================================
+# 2. UAV PLATFORM                                              [Stage 2]
+# =============================================================================
+uav:
+  fleet_size: 5                 # number of homogeneous UAVs
+  homogeneous: true             # [Stage 12] false -> per-UAV overrides
+
+  depots:                       # base stations (launch + recharge + reload)
+    count: 2
+    positions:                  # world coords; z is resolved onto the terrain
+      - [400.0, 400.0, 0.0]
+      - [1600.0, 1500.0, 0.0]
+    pad_altitude: 5.0           # hover altitude directly above the pad, m
+
+  airframe:
+    type: quadrotor
+    empty_mass: 7.0             # m_u, kg (airframe + battery + avionics)
+    rotor_count: 4
+    rotor_radius: 0.28          # m  -> disc area A = n * pi * R^2
+    rotor_solidity: 0.10        # sigma, blade area / disc area
+    tip_speed: 110.0            # m/s, blade tip speed (sets profile power)
+    figure_of_merit: 0.72       # rotor + ESC + motor efficiency, eta
+    drag_area: 0.12             # equivalent flat-plate area CdA, m^2
+
+  kinematics:
+    cruise_speed: 15.0          # m/s
+    max_speed: 20.0
+    max_climb_rate: 5.0         # m/s
+    max_descent_rate: 3.0
+    max_climb_angle: 30.0       # deg -- limits diagonal voxel transitions
+    hover_time_per_delivery: 30.0   # s spent hovering while unloading
+
+  payload:
+    capacity: 5.0               # m_payload_max, kg
+    unload_time: 20.0           # s
+    reload_time: 60.0           # s at the depot
+
+  battery:
+    capacity_wh: 520.0          # nominal usable energy, Wh
+    initial_soc: 1.0            # state of charge at episode start, [0, 1]
+    reserve_soc: 0.20           # HARD reserve: never planned into
+    min_landing_soc: 0.10       # below this the episode counts as a violation
+    recharge_power_w: 1500.0    # depot fast charging
+    voltage_nominal: 44.4       # V, informational only
+
+  # ---- energy model  P = f(m, v, wind, dh) -----------------------------------
+  # P = P_induced(m,V) + P_profile(V) + P_parasite(V) + P_climb(m,w) + P_overhead
+  # With the values below a 7 kg empty platform hovers at ~0.95 kW and cruises at
+  # ~1.0 kW / 18.7 Wh per km; at the 5 kg payload limit that becomes ~1.7 kW and
+  # ~28.4 Wh per km. See `python main.py demo-uav` for the live breakdown.
+  energy_model:
+    air_density: 1.225          # kg/m^3
+    gravity: 9.80665
+    induced_power_factor: 1.15  # k, correction on ideal induced power
+    blade_drag_coefficient: 0.012  # delta, blade profile drag coefficient
+    climb_efficiency: 0.75      # mechanical efficiency of climbing
+    descent_recovery: 0.15      # fraction of potential energy recovered on descent
+    avionics_power: 25.0        # W, constant overhead (compute, radio, sensors)
+    payload_electronics_power: 5.0  # W, active only while carrying cargo
+    wind_penalty_mode: airspeed # airspeed | headwind_only
+    integration_dt: 0.5         # s, step for E = sum(P * dt)
+
+# =============================================================================
+# 3. DELIVERY TASKS                                            [Stage 3]
+# =============================================================================
+tasks:
+  count: 20
+  generation:
+    mode: random                # random | clustered
+    cluster_count: 4            # used when mode == clustered
+    min_separation: 60.0        # m between delivery points
+    delivery_altitude_agl: 35.0 # hover height above the drop point, m
+    forbid_inside_buildings: true
+    border_margin: 50.0         # keep drop points this far from the map edge, m
+  weight:
+    min: 0.5                    # kg
+    max: 5.0
+    distribution: uniform       # uniform | lognormal
+  priority:
+    levels: 3                   # 1 = lowest ... 3 = highest
+    weights: [0.5, 0.3, 0.2]    # sampling probabilities
+  # deadline = release + clip(slack * dist_to_nearest_depot / cruise_speed,
+  #                           deadline_min, deadline_max)
+  # NOTE: in a 2 km city at 15 m/s one-way flight is only ~60-90 s, so
+  # `slack * travel` is far below `deadline_min` and every deadline collapses onto
+  # the 900 s floor -- deadlines are then never binding and the Stage-12
+  # deadline-violation-rate will read 0 by construction. Lower deadline_min (or
+  # raise the task count per UAV) when that metric needs to discriminate.
+  time_window:
+    release_horizon: 0.0        # s; 0 -> all tasks known at t = 0
+    deadline_min: 900.0         # s after release
+    deadline_max: 3600.0
+    deadline_slack_factor: 1.4  # deadline >= factor * straight-line flight time
+
+# =============================================================================
+# 4. TASK PLANNING LAYER  (Layer 1)
+# =============================================================================
+task_planning:
+
+  # ---- baseline rule-based allocator --------------------------------------[3]
+  # Hard constraints (capacity, battery) are always checked through the same
+  # `check_task_feasibility()` the Transformer will use, so Stage 12 compares
+  # strategies rather than differently-lenient rule sets.
+  rule_based:
+    strategy: greedy_nearest    # greedy_nearest | greedy_priority | round_robin
+    respect_capacity: true      # hard: cargo must fit the bay
+    respect_battery: true       # hard: E_out + E_return + E_reserve <= E_available
+    respect_deadline: false     # soft by default: a late task is penalised, not dropped
+    tie_breaker: lowest_load    # lowest_load | earliest_ready | lowest_id
+
+  # ---- Stage 6 hybrid expert (the labels the Transformer learns from) ------
+  # rule init -> local search -> expert assignment. A pure rule expert would make
+  # "Transformer beats Rule-based" self-refuting, so the label has to be strictly
+  # better than the baseline it will be compared against.
+  expert:
+    init_strategy: greedy_nearest
+    # straight_line : local search on the EnergyModel surrogate (fast, and the same
+    #                 estimator the Stage-3 baseline uses, so the comparison is fair)
+    # planned_final : additionally re-score the WINNER with the real Stage-4
+    #                 PathPlanner, recording the surrogate-vs-planned gap
+    evaluation: straight_line
+    local_search:
+      neighbourhoods: [swap, relocate, sequence]
+      # `max_iterations` is the REAL budget and `time_budget_s` is only a safety net.
+      # That ordering is deliberate: a label set produced by "stop after N seconds"
+      # depends on how fast the machine is, so the same seed would yield different
+      # labels on different hardware. An evaluation-count budget is deterministic, so
+      # the dataset is reproducible anywhere.
+      #
+      # Measured on the pilot (memoised per-UAV evaluation, ~2 ms per evaluation):
+      #   844 evaluations -> 13.5% gain over the rule baseline
+      #  1778 evaluations -> 23.5% gain
+      #  ~5000 evaluations -> full convergence on 8 UAV / 32 task instances
+      # 1500 sits near the knee: most of the gain, ~3 s of CPU per sample.
+      max_iterations: 1500
+      time_budget_s: 60.0
+      no_improve_patience: 3
+      sequence_passes: 2
+    # J = w_energy*energy + w_time*makespan + w_balance*imbalance + w_risk*battery_risk
+    #     + penalties. Every weight converts its quantity into Wh-equivalent, chosen so
+    #     no term is numerically invisible: a 700 s makespan costs ~35 Wh, one unit of
+    #     workload std costs 25 Wh, and burning the whole usable budget costs 50 Wh.
+    objective:
+      w_energy: 1.0             # Wh per Wh
+      w_time: 0.05              # Wh per second of makespan
+      w_balance: 25.0           # Wh per unit std of the per-UAV task count
+      w_risk: 50.0              # Wh per unit of mean usable-budget fraction consumed
+      w_deadline_penalty: 200.0     # Wh per late task
+      w_infeasible_penalty: 1000.0  # Wh per task nobody can take
+
+  # ---- multi-objective cost used by every allocator ------------------------
+  objective:
+    w_energy: 1.0               # minimise total energy
+    w_time: 0.6                 # minimise makespan / mean delivery time
+    w_risk: 0.3                 # minimise accumulated risk exposure
+    w_unbalance: 0.2            # minimise workload imbalance across UAVs
+    w_deadline_penalty: 2.0     # penalty per missed deadline
+    w_infeasible_penalty: 10.0  # penalty per unassignable task
+
+  # ---- Transformer 1: task allocation network -----------------------------[7]
+  allocator:
+    d_model: 256
+    n_heads: 8
+    encoder_layers: 4           # self-attention over UAV + task tokens
+    decoder_layers: 2           # autoregressive pointer decoder
+    ffn_dim: 512
+    dropout: 0.1
+    activation: gelu
+    norm_first: true            # pre-LN, more stable for small batches
+    max_uavs: 16                # padding limit
+    max_tasks: 64
+    uav_feature_dim: 9          # x, y, z, soc, cap_left, mass, n_assigned, ...
+    task_feature_dim: 8         # x, y, z, weight, priority, release, deadline, status
+    env_feature_dim: 12         # wind, density, depot layout, time-of-episode
+    pointer_temperature: 1.0
+    feasibility_masking: true   # mask capacity/battery/deadline violations
+    beam_width: 4               # [Stage 12] reserved for a beam variant
+    # ---- how pointer logits become an allocation ----------------------------
+    # This lives here rather than under `training:` because it is inference
+    # behaviour: Stage 10 and Stage 12 decode without training anything.
+    #
+    # independent_argmax : every task independently takes its highest-scoring
+    #   UAV. This is what Stage 7.1-7.2 shipped, and it COLLAPSES: with the
+    #   near-tied logits the trained model produces (top1-top2 margin ~0.00), the
+    #   same UAV wins every tie, so 2 of up to 8 UAVs did all the work, queues ran
+    #   ~11 deliveries long, and the deadline penalty ate 91% of the objective
+    #   gap. Kept as the ablation that documents the failure -- do not delete it.
+    # load_aware_greedy : the same logits, decoded in sequence with a penalty on
+    #   how much work a UAV already has:
+    #       score(u, j) = pointer_logit(u, j) - alpha * projected_load(u)
+    #   Measured on validation with the Stage-7.2-B checkpoint and NO retraining,
+    #   this moved J from 2836 to 964 -- past the 1147 rule baseline.
+    decoding:
+      mode: load_aware_greedy   # load_aware_greedy | independent_argmax
+      # raw          : use the pointer logits as they come out of the network.
+      # standardized : z-score them per task over the real, feasible UAVs.
+      # This matters for comparability, not for peak score. Under `raw` the best
+      # alpha scales proportionally with a checkpoint's logit spread (measured:
+      # logits x0.25 -> best alpha 0.1, x4 -> 2.0), so one alpha cannot serve two
+      # differently-confident models and any sweep at raw scale confounds itself.
+      # `standardized` holds the best alpha at 0.1 across a 16x scale change, for
+      # about 2.3% more cost. `raw` is kept for ablation and must not be removed.
+      # FROZEN at Stage 7.4-B: standardized. Not for peak score -- raw is ~2.3%
+      # cheaper on this checkpoint -- but for comparability. Under raw the best
+      # alpha tracks a checkpoint's logit spread proportionally, so five seeds
+      # would each need their own alpha and a multi-seed mean would be measuring
+      # that mismatch as much as the model.
+      score_scale: standardized # raw | standardized
+      # Chosen on VALIDATION only; development_test took no part in it.
+      # 0.1 is the value that holds across a 16x logit rescale under
+      # `standardized` (measured, Stage 7.3-C).
+      load_penalty_alpha: 0.1
+      # task_count is the proxy that was actually validated. It is deliberately
+      # crude: it needs nothing but the decode state, so it cannot disagree with
+      # the planner about what a queue costs.
+      load_proxy: task_count
+      # Sequential decoding has to pick an order to decide tasks in, and plain
+      # index order makes the output depend on how the dataset happened to number
+      # the tasks. Deciding the most clear-cut tasks first (largest top1-top2
+      # margin) is a property of the model's own output, so a permutation of the
+      # input yields the same plan; ties fall back to index for determinism.
+      task_order_policy: margin_desc   # margin_desc | input_order
+
+# =============================================================================
+# 5. PATH PLANNING LAYER  (Layer 2)                            [Stage 4 / 10]
+# =============================================================================
+planner:
+
+  common:
+    connectivity: 26            # 26-connected voxel neighbourhood
+    allow_diagonal_climb: true
+    forbid_corner_cutting: true # a diagonal step may not squeeze between two
+                                # occupied voxels (a UAV is not a point)
+    enforce_climb_angle: false  # the energy model already limits the climb RATE by
+                                # slowing down; forbidding steep grid edges as well
+                                # would double-count and delete all diagonal climbs
+    snap_radius_voxels: 6       # how far to search for a flyable start/goal voxel
+    # g(n) = w_distance*distance + w_energy*energy + w_time*time
+    #      + w_risk*risk + w_turn*heading_change
+    # All terms are in Wh-equivalent. w_distance defaults to 0 because the energy
+    # term already grows with distance -- a non-zero value adds a pure-geometry
+    # preference and would make the Stage-8 cost-to-go labels non-physical.
+    cost:
+      w_distance: 0.0           # Wh per metre
+      w_energy: 1.0             # Wh per Wh
+      w_time: 0.2               # Wh per second
+      w_risk: 0.4               # scaled by the minimum energy per metre
+      w_turn: 0.05              # heading-change smoothness penalty, same scaling
+    # --- state discretisation of the search node n = (x, y, z, E, m) ---------
+    # The node always CARRIES E and m (the constraints and, from Stage 9, h_theta
+    # need them). This key controls only whether E also splits closed-set states.
+    # 1 is the right default: g is dominated by w_energy * energy_spent, so the
+    # cheapest arrival at a voxel is also the fullest-battery arrival, and splitting
+    # on E multiplies the state space by 32 while pruning almost nothing -- measured
+    # 18 700 -> 700 000 states on a 600 m map, i.e. the search stopped terminating.
+    # Raise it only to study cases where energy is NOT monotone in cost (e.g. a
+    # detour that gains more from a tailwind than it spends).
+    # --- how moving obstacles are avoided ------------------------------------
+    # swept_mask   : avoid the UNION of every obstacle position over
+    #                `prediction_horizon`. Conservative and time-free, so a path is
+    #                safe whenever it is flown. This is the Stage-4 baseline and
+    #                MUST stay the default -- the A*/Dijkstra/Weighted-A* numbers in
+    #                the paper were measured under it.
+    # time_indexed : check occupancy at the node's own arrival time (t0 + node.time_s)
+    #                against a per-slice mask. Needed by Stage 5 replanning: under
+    #                swept_mask a delivery point that some obstacle merely PASSES
+    #                later in the horizon is blocked forever, which strands a UAV
+    #                that has already delivered. Never mix the two inside one search.
+    dynamic_collision_mode: swept_mask   # swept_mask | time_indexed
+    dynamic_slice_s: 5.0        # width of one time slice, s (time_indexed only)
+    energy_state_bins: 1        # discretisation of the remaining energy E
+    mass_modes: [loaded, empty] # m is piecewise-constant per flight phase:
+                                #   loaded = m_u + m_payload (outbound)
+                                #   empty  = m_u             (return)
+    mass_state_bins: 8          # only used if a leg changes mass continuously
+                                # (e.g. multi-drop routes); 1 = ignore mass in
+                                # the closed-set key
+    max_expansions: 400000      # search budget before declaring failure
+    timeout_s: 30.0
+    tie_breaking_epsilon: 1.0e-6
+    post_smoothing:
+      enabled: true
+      method: line_of_sight     # none | line_of_sight | shortcut
+      max_iterations: 50
+
+  # ---- baselines -----------------------------------------------------------
+  dijkstra:
+    enabled: true               # h(n) = 0, reference for optimality gap
+
+  astar:
+    heuristic: euclidean_energy # euclidean | euclidean_energy | octile3d
+    admissible: true            # true of the HEURISTIC (h <= h*), verified on every
+                                # exactly-labelled Stage 8 state. It does NOT imply
+                                # the search returns an optimal path -- see below.
+    # --- closed-set identity (Stage 8.5 correction) ---------------------------
+    # legacy_voxel  : (x, y, z, energy_bin, mass_bin, phase). The Stage-4 default
+    #                 and the ONLY way to reproduce the published Stage-4
+    #                 expansion counts, runtimes and path costs. Because `w_turn`
+    #                 is non-zero, the cost of leaving a voxel depends on the
+    #                 incoming heading, so this key merges genuinely different
+    #                 states and the search can return a sub-optimal path.
+    # voxel_heading : the above plus the incoming heading (26 directions plus a
+    #                 distinct START state for the root, which pays no turn).
+    #                 Correct under the turn penalty; the authoritative static
+    #                 search state from Stage 9 on.
+    # Switching is a correctness correction, not tuning. Results from the two
+    # modes are different planners and must not be pooled.
+    # voxel_heading_timebin : a Stage 8.5 CANDIDATE, diagnosed not adopted. Adds
+    #                 floor(time_s / state_time_bin_s). Only meaningful under
+    #                 `time_indexed` movers; see docs/STAGE8_5_STATE_CONSISTENCY.md
+    #                 for the measured cost and the recommendation.
+    state_key_mode: legacy_voxel
+    # Stage 9/10 formal entry points REFUSE legacy_voxel (planner/experiment_gate.py).
+    # Setting this to true is the only way to run the legacy case, and it declares
+    # the run to be an ablation rather than a result. There is no silent fallback.
+    legacy_ablation: false
+    state_time_bin_s: 5.0       # only read by voxel_heading_timebin; 5.0 matches
+                                # planner.common.dynamic_slice_s, so a state bin
+                                # and an occupancy slice mean the same interval
+
+  weighted_astar:
+    epsilon: 2.0                # f = g + eps * h
+
+  # ---- BP-LHA*: learning heuristic A* --------------------------------------
+  bp_lha:
+    checkpoint_dir: *checkpoints
+    checkpoint_name: heuristic_best.pt
+    batch_inference: true
+    batch_size: 64              # nodes evaluated per network call
+    cache_size: 200000          # LRU cache on (voxel, energy bin, mass bin)
+    blend_lambda: 0.7           # h = lambda * h_theta + (1 - lambda) * h_admissible
+    clip_to_admissible_bound: true   # never trust h_theta beyond a safe bound
+    fallback_to_astar: true     # bail out to plain 3D A* if search stalls
+    fallback_expansion_ratio: 1.5    # trigger: expansions > ratio * A* estimate
+
+  # ---- battery / return-feasibility constraint -----------------------------
+  # The reserve itself is owned by `uav.battery.reserve_soc` (= Battery.reserve_energy,
+  # 104 Wh at the default 520 Wh / 20 %). The key below is an ADDITIONAL planner-side
+  # margin passed as `Battery.check_feasible(extra_reserve_wh=...)`, so there is
+  # exactly one source of truth for the reserve and one optional top-up.
+  battery_constraint:
+    enforce_return: true        # E_out + E_return + E_reserve <= E_available
+    extra_reserve_wh: 0.0       # extra margin on top of uav.battery.reserve_soc
+    return_estimate: planned    # straight_line | planned
+    recheck_interval: 10        # re-verify every N expansions
+
+# =============================================================================
+# 6. EXECUTION LAYER  (Layer 3)                                [Stage 5]
+# =============================================================================
+execution:
+  sim_dt: 1.0                   # s, reserved for a tick-by-tick loop; Stage 5 runs
+                                # sortie-by-sortie because UAVs do not interact
+  max_episode_time: 14400.0     # s (4 h) hard stop
+  phases: [outbound, unload, return, reload]
+  scheduler:
+    policy: allocation_order    # allocation_order | by_deadline | by_priority
+  replan:
+    enabled: true
+    on_dynamic_obstacle: true
+    on_wind_change: false
+    max_replans_per_leg: 3
+  # ---- step 5: the return leg is re-planned after unloading -----------------
+  # The UAV is already at the customer, so "no path" here means stranded, not
+  # "skip the task". A moving obstacle drifting across the drop point is a
+  # transient, and a multirotor can simply hold and wait it out -- so a blocked
+  # start is retried on a fixed schedule rather than treated as terminal. The
+  # wait is real: it burns hover energy, advances the clock, and is refused if it
+  # would eat into the battery reserve.
+  return_replan:
+    dynamic_mode: time_indexed  # time_indexed | swept_mask (see planner.common)
+    retry_interval_s: 2.0       # hold this long between attempts
+    max_wait_s: 30.0            # give up (stranded) after this much waiting
+  failure_policy:
+    on_battery_infeasible: abort_task_return_home
+    on_no_path: skip_task
+    on_deadline_missed: continue   # continue | drop
+  recharge_at_depot: true
+  allow_multi_trip: true        # a UAV may fly several outbound/return cycles
+
+# =============================================================================
+# 7. LEARNING HEURISTIC TRANSFORMER  (Transformer 2)           [Stage 9]
+# =============================================================================
+heuristic_network:
+
+  # ---- Stage 9-A: the model that is actually trained -----------------------
+  # A compact MLP, not a Transformer, and that is a measured decision rather
+  # than a stylistic one. The input is 32 low-dimensional structured scalars
+  # with no sequence for attention to exploit, and Stage 10 calls this once per
+  # expanded node (~23 000 per query under the corrected state key). Inference
+  # cost, not capacity, is the binding constraint. ~70 k parameters against the
+  # Stage 7 allocator's ~11.6 M.
+  stage9a:
+    input_dim: 32               # 15 state + 8 goal + 9 environment scalars
+    hidden_dim: 128
+    residual_blocks: 2
+    dropout: 0.05
+    activation: gelu            # gelu | relu | silu
+    # softplus, not relu: h* is exactly 0 only at the goal, and a hard zero
+    # region gives dead gradients across the near-goal population, which is
+    # precisely where the heuristic has to be good.
+    output_activation: softplus
+    output: scalar_cost_to_go   # never an action, a voxel or a path
+    # The local 5x5x5 occupancy patch stays in the DATASET and out of this
+    # model. It is 125 extra inputs for a marginal accuracy gain; it is reserved
+    # for the Model-B ablation below once Stage 10 says what an expansion costs.
+    use_local_patch: false
+
+  # ---- Model B: deferred accuracy ablation [Stage 10+] ---------------------
+  model_b:
+    enabled: false
+    patch_size: [9, 9, 5]
+    patch_channels: 3
+    patch_embed_dim: 64
+    d_model: 128
+    n_heads: 4
+    n_layers: 3
+    ffn_dim: 256
+    dropout: 0.1
+    activation: gelu
+
+data_generation:
+
+  # ---- Stage 6: task-allocation dataset ------------------------------------
+  # Stage 6 deliberately validates the pipeline on 1000 samples before scaling to
+  # `scenarios`. Cities are smaller here than in the headline experiments: the
+  # allocation label depends on straight-line reachability, not on the exact path,
+  # so a 600-1200 m city buys generation speed without changing what is learned.
+  allocation:
+    scenarios: 20000            # target for the full run
+    pilot_samples: 1000         # Stage 6 validation batch
+    val_ratio: 0.1
+    test_ratio: 0.1
+    expert: search_based        # rule_based | search_based (the hybrid expert)
+    shard_size: 250             # samples per .npz shard
+    vary:
+      fleet_size: [3, 8]
+      task_count: [8, 32]
+      wind_speed: [0.0, 12.0]
+      map_size: [600.0, 1200.0]
+      fill_ratio: [0.3, 0.65]
+    output: *task_dataset
+
+  # ---- Stage 8: heuristic dataset ------------------------------------------
+  # h*(s, g): the remaining cost from a search state to the goal, in the SAME
+  # Wh-equivalent unit as `planner.common.cost`. Labels come from a reverse
+  # Dijkstra over (voxel, incoming heading) states -- the heading is in the state
+  # because `w_turn` is non-zero, so h*(x, y, z) alone is not well defined.
+  heuristic:
+    # full-run targets, for Stage 8-full; the pilot below is what has been run
+    scenarios: 4000
+    shard_size: 50000
+    output: *heuristic_dataset
+
+    # --- pilot (Stage 8) ----------------------------------------------------
+    out_dir: data/heuristic
+    # --- formal Stage 9-A dataset -------------------------------------------
+    # Separate directory, not a replacement: the pilot is what proves the label
+    # semantics and stays regenerable in three minutes.
+    stage9_dir: data/heuristic/stage9
+    map_size: 300.0             # m; fixed, so per-scenario runtime is comparable
+    samples_per_scenario: 50
+    scenarios_per_split:        # pilot only -- no final_test is generated
+      train: 32
+      val: 4
+      development: 4
+    reverse_budget: 400000      # settled (voxel, heading) states before stopping.
+                                # Dijkstra settles in non-decreasing order, so a
+                                # budget costs COVERAGE, never correctness: every
+                                # settled state is exact regardless.
+    patch_radius: 2             # local occupancy patch is (2r+1)^3
+    payload_kg: 2.0
+    # --- sample category thresholds (see SAMPLE_CATEGORIES) -----------------
+    goal_near_voxels: 3.0
+    start_near_voxels: 3.0
+    near_path_voxels: 2.0
+    detour_ratio: 1.6           # target / analytic above which a state is a detour
+    obstacle_near_voxels: 1.5   # clearance at or below this counts as near-obstacle;
+                                # `open_space` is its exact complement, so the two
+                                # partition and every sample gets a category
+    wind_adverse_ms: 1.5        # headwind component along the goal direction
+    energy_tight_ratio: 1.15    # battery margin over the admissible energy bound
+    dynamic_relevant_voxels: 3.0
+
+    # --- Stage 9 diversity sweep (frozen at Stage 8.5) -----------------------
+    # The pilot fixed 300 m / 2.0 kg to make per-scenario runtime comparable
+    # while the label semantics were being proved. That is the wrong training
+    # distribution: h* scales with mass through the energy term, so a network
+    # that has only seen one payload cannot be payload-sensitive -- which is the
+    # "P" in BP-LHA*. `enabled: false` reproduces the pilot exactly; Stage 9
+    # turns it on. Each drawn value is stored per scenario for bucketed analysis.
+    vary:
+      enabled: false
+      map_size: [300.0, 900.0]          # m, square; 3x span of scales
+      fill_ratio: [0.25, 0.65]          # building density -> obstacle complexity
+      wind_speed: [0.0, 12.0]           # m/s reference speed at reference height
+      payload_kg: [0.0, 5.0]            # 0 = empty return leg, 5 = at capacity
+      start_goal_fraction: [0.30, 0.85] # min start-goal separation, x map extent
+      battery_margin: [1.05, 3.0]       # x the admissible energy bound to the goal
+
+# =============================================================================
+# 9. TRAINING                                               [Stage 7 / 9]
+# =============================================================================
+
+  # ---- Stage 10-B2 finite-battery evaluation protocol -----------------------
+  # FROZEN before stage10b_search_validation was read. Stage 10-A and 10-B1 ran
+  # every formal search with start_energy_wh=None (unbounded energy), so the
+  # battery never bound; Stage 10-B2 is the first formal finite-battery
+  # evaluation and needs a start-energy rule fixed in advance. Implemented by
+  # evaluation/finite_battery_protocol.py.
+  #
+  #     start_energy_wh = reserve_wh + kappa * E_min,  clipped to capacity
+  #
+  # E_min is the EXACT minimum-energy path (energy-only Dijkstra over the real
+  # edge set), not the straight-line admissible bound Stage 8 sampled against,
+  # so every kappa >= 1.0 guarantees a battery-feasible path exists and a
+  # failure is therefore always a SEARCH failure. `kappa_tight` reuses
+  # data_generation.heuristic.energy_tight_ratio unchanged; the other two sit
+  # inside Stage 8's historical U(0.7, 3.0) range. Stratum assignment is
+  # ordinal % 3 -- never by candidate performance.
+  # Do not edit these values: bump protocol_version instead.
+  finite_battery:
+    protocol_version: stage10b2.finite_battery.v1
+    kappa_tight: 1.15
+    kappa_moderate: 1.50
+    kappa_loose: 2.50
+training:
+
+  allocator:                    # Transformer 1
+    epochs: 60
+    batch_size: 64
+    optimizer: adamw
+    lr: 3.0e-4
+    weight_decay: 0.01
+    grad_clip: 1.0
+    scheduler: cosine           # none | cosine | step
+    # Sized against the ACTUAL run, not copied from a large-corpus recipe:
+    #   800 train samples / batch 64 = 13 steps per epoch
+    #   13 x 60 epochs               = 780 optimiser steps in the whole run
+    # The previous value of 1000 was LONGER than the entire run, so the cosine
+    # branch never began: the learning rate would have ramped linearly from 0 to
+    # about 78% of `lr` and stopped there, which is not the schedule anyone
+    # intended. 80 is ~10% of 780 -- long enough to stabilise AdamW's moment
+    # estimates, short enough to leave ~700 steps of actual cosine decay.
+    # Re-derive this if epochs, batch_size or the dataset size change.
+    warmup_steps: 80
+    label_smoothing: 0.05
+    loss: pointer_cross_entropy
+    # ---- the second head: delivery ORDER inside each UAV's queue --------------
+    # Layer 1's output is one SEQUENCE per UAV, not just a matching: two plans with
+    # the same `assignment` but reversed queues have different makespans, so a model
+    # trained on `assignment` alone cannot express half of what it is judged on.
+    #
+    # plackett_luce is a listwise ranking loss over each UAV's queue: it models the
+    # probability of the expert's whole permutation, computed independently per UAV
+    # (no term couples two queues), and needs only a scalar score per task -- so
+    # inference is an argsort and the emitted order is a legal 0..k-1 permutation by
+    # construction rather than by repair.
+    order_loss: plackett_luce    # plackett_luce | none
+    # L_total = L_assignment + lambda_order * L_order.
+    # FROZEN at Stage 7.4-B. The Stage 7.4-A re-scan (4 lambdas x 3 seeds, under
+    # the order-aware metric and the standardized decoder) found 0.25 / 0.5 / 1.0
+    # statistically indistinguishable on validation cost -- differences of at most
+    # 1.9 against an across-seed std of 3-4 -- while lambda=0 was both worse
+    # (1000.0 vs ~981) and markedly less stable (std 26.4 vs 3-4).
+    #
+    # 0.25 is chosen by the tie-break agreed BEFORE the sweep: prefer the smaller
+    # weight when cost cannot separate, given order_pair_accuracy is already
+    # saturated there (0.710, against 0.708 at 0.5 and 0.709 at 1.0) and
+    # assignment accuracy is unharmed. It keeps the assignment loss dominant,
+    # which matters because assignment carries ~98% of the objective gap.
+    # This is a decision under a tie, not a discovered optimum.
+    lambda_order: 0.25
+    rl_finetune:
+      enabled: false            # REINFORCE against simulator reward
+      epochs: 20
+      baseline: greedy_rollout
+      entropy_coeff: 0.01
+    early_stopping_patience: 10
+    save_best_metric: val_total_cost
+    # FROZEN false from Stage 7.4-B. development_test has already informed method
+    # design and the final test is sealed, so NO training run may score a held-out
+    # split as a side effect. Stage 7.5 will evaluate the sealed split once, on
+    # purpose, through a separate entry point -- never as a by-product of training.
+    final_test_pass: false
+
+  heuristic:                    # h_theta, Stage 9-A
+    epochs: 40
+    batch_size: 256
+    optimizer: adamw
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    grad_clip: 1.0
+    scheduler: cosine
+    warmup_steps: 500
+    seed: 17
+    # Frozen at Stage 8.5:
+    #   L = SmoothL1(h_pred, h_target) + lambda_over * ReLU(h_pred - h_target)^2
+    # The penalty is one-sided because over-estimating is what costs a search
+    # its optimality; under-estimating only costs expansions.
+    loss: smooth_l1_plus_overestimate
+    smooth_l1_beta: 1.0
+    lambda_over: 0.5            # the run default; the sweep below selects it
+    lambda_over_sweep: [0.0, 0.25, 0.5, 1.0, 2.0]
+    early_stopping_patience: 8
+    # Selection rule, frozen BEFORE `development` is read: lowest validation MAE,
+    # tie-broken (within 0.02) by the lower overestimate rate. See
+    # transformer/train_heuristic.py::CHECKPOINT_RULE.
+    save_best_metric: val_mae
+    guardrail_metric: val_overestimate_rate
+    guardrail_tolerance_mae: 0.02
+
+# =============================================================================
+# 10. EVALUATION                                              [Stage 12]
+# =============================================================================
+evaluation:
+  seeds: [0, 1, 2, 3, 4]
+  episodes_per_seed: 20
+  metrics:
+    - task_completion_rate
+    - total_energy_wh
+    - mean_delivery_time
+    - makespan
+    - path_length_3d
+    - expanded_nodes
+    - planning_time_ms
+    - battery_violation_rate
+    - deadline_violation_rate
+    - workload_imbalance
+    - optimality_gap
+  baselines:
+    task_planning: [rule_based, transformer]
+    path_planning: [dijkstra, astar3d, weighted_astar, learned_astar]
+  report:
+    aggregate: mean_std
+    significance_test: wilcoxon
+    export_csv: true
+    export_latex: true
+
+visualization:
+  dpi: 200
+  figure_format: png            # png | pdf | svg
+  city_render:
+    building_alpha: 0.35
+    show_wind_quiver: true
+    wind_quiver_stride: 8
+    show_risk_heatmap: false
+  trajectory:
+    color_by: phase             # phase | uav | battery
+    linewidth: 1.8
+    show_waypoints: false
+  save_animation: false
+  animation_fps: 20
+
+# =============================================================================
+# 11. REAL-CITY EXPERIMENTS                                   [Stage 11]
+# =============================================================================
+real_city:
+  enabled: false
+  active: shenzhen              # shenzhen | chongqing | shanghai
+  cities:
+    shenzhen:
+      display_name: 深圳 Shenzhen
+      center_lat: 22.5431
+      center_lon: 114.0579
+      extent_m: 4000
+      note: high-density coastal high-rise, strong sea breeze
+    chongqing:
+      display_name: 重庆 Chongqing
+      center_lat: 29.5630
+      center_lon: 106.5516
+      extent_m: 4000
+      note: extreme terrain relief, mountain city -- stresses the DEM path
+    shanghai:
+      display_name: 上海 Shanghai
+      center_lat: 31.2304
+      center_lon: 121.4737
+      extent_m: 4000
+      note: flat terrain, very large footprint, dense mid-rise
+  osm:
+    source: overpass            # overpass | local_pbf
+    cache_dir: *osm_cache
+    building_height_tag: height
+    default_floor_height: 3.0   # used when only building:levels is present
+  dem:
+    source: srtm30              # srtm30 | copernicus30 | local
+    cache_dir: *dem_cache
+    resample_to_voxel: true
+  projection:
+    mode: local_enu             # WGS84 -> local East-North-Up, metres

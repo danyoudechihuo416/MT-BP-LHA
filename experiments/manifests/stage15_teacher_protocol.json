@@ -1,0 +1,101 @@
+{
+ "stage": "15 PRE-TRAINING FREEZE: expert-label teacher protocol",
+ "protocol": {
+  "version": "stage15.teacher.1",
+  "frozen_before": "any Stage 15 dataset generation, any training",
+  "replaces": {
+   "energy_out_wh": {
+    "was": "EnergyModel.edge_energy(start, task.location, delivery_mass, wind)",
+    "now": "full-leg E_rev: lift stub + E_rev(resolved start | goal = resolved task, mass = delivery_mass) + drop stub"
+   },
+   "energy_return_wh": {
+    "was": "EnergyModel.edge_energy(task.location, home_base, return_mass, wind)",
+    "now": "full-leg E_rev: lift stub + E_rev(resolved task | goal = resolved home, mass = return_mass) + drop stub"
+   }
+  },
+  "unchanged_straight_line_quantities": [
+   "duration_out_s",
+   "duration_total_s",
+   "distance_out_m",
+   "energy_hover_wh (hover is not a geometry cost)"
+  ],
+  "unchanged_machinery": [
+   "Battery.check_feasible -- the battery formula stays in one place",
+   "the deadline test arrival <= task.deadline",
+   "ExpertObjective weights and ExpertSolver local search",
+   "PathPlanner.terminal_energy_terms -- the Stage 13-C single definition",
+   "the 400 000 forward expansion cap, which this path never runs"
+  ],
+  "objective_weights_frozen": {
+   "w_energy": 1.0,
+   "w_time": 0.05,
+   "w_balance": 25.0,
+   "w_risk": 50.0,
+   "w_deadline_penalty": 200.0,
+   "w_infeasible_penalty": 1000.0,
+   "note": "the Stage 7 values, unchanged. A better energy ESTIMATE is not a redefinition of the objective.",
+   "unchanged_by_amendment": true
+  },
+  "why_not_A1": "section 11 measured A1 at a material gain in 1 of 3 cities and slightly WORSE than the free proxy in Shenzhen, for a median 6.1-7.6 s per goal. REJECTED for teacher use.",
+  "why_not_online": "E_rev costs a measured 4.57 s per (goal, mass) table against a 24.99 ms allocator inference. OFFLINE ONLY; it never reaches inference.",
+  "dynamic_mode": "swept_mask -- inside RESOURCE_SAFE_DYNAMIC_MODES",
+  "table_key": "(resolved goal voxel, mass) -- step_energy takes only (a, b), so minimum energy-to-go is a function of the VOXEL alone at fixed mass, and one table serves every start",
+  "vocabulary": {
+   "never": "budget_exhausted -> infeasible",
+   "unreachable": "an infinite E_rev lookup from a COMPLETED, uncapped Dijkstra proves no path exists in the static relaxed graph. Recorded as `unreachable_in_relaxation`.",
+   "if_a_budget_is_ever_imposed": "an incomplete table is `budget_exhausted` and must NOT be read as unreachable"
+  },
+  "feasibility_handling": {
+   "capacity": "unchanged -- uav.can_carry(task.payload_weight)",
+   "battery": "unchanged formula, better inputs: Battery.check_feasible(E_out_full + hover, E_return_full, extra_reserve_wh)",
+   "unreachable_task": "counted in the expert's existing `unassigned` term at w_infeasible_penalty 1000.0, and recorded separately in the dataset report so the count is never confused with a battery refusal",
+   "direction_of_change": "E_rev >= the straight-line energy, because obstacles force detours. The teacher is therefore MORE conservative than Stage 7's, never less.",
+   "operational_no_path": {
+    "rule": "an unreachable UAV-task pair is an OPERATIONAL LABEL. It lands in the expert's existing `unassigned` term at w_infeasible_penalty 1000.0 and is recorded separately; it never rejects the scenario.",
+    "audited": "over the 11 scenarios the retired rule had refused: 60 unreachable pairs per scenario, 3 usable UAVs of 6, a complete 20-task assignment in 11 of 11, 0 illegal assignments of an unreachable pair, every objective and every term finite, 0 NaN, 0 Inf reaching finite arithmetic, and 0 budget_exhausted."
+   }
+  }
+ },
+ "protocol_sha256": "1aa08be467a7ab2a9c0d609179dc8307558b92ccf8c60be5da8671e10ed4e401",
+ "measured_cost": {
+  "seconds_per_table": 4.57,
+  "tables_per_scenario": 22,
+  "of_which_outbound": 20,
+  "of_which_return": 2,
+  "pairs_collapsed_from": 120,
+  "why_it_collapses": "step_energy takes only (a, b), so the table is keyed by (goal voxel, mass); the fleet shares one empty mass, so 6 UAVs x 20 tasks give 20 distinct outbound tables, not 120",
+  "seconds_per_scenario": 100.4,
+  "measured_on": "shenzhen 600 m subarea 0, 6 UAVs / 20 tasks / 2 depots"
+ },
+ "smoke": {
+  "teacher_over_straight_line_energy": {
+   "median": 1.74,
+   "p05": 1.568,
+   "p95": 3.164,
+   "at_or_above_one": "60 of 60"
+  },
+  "why_above": "E_rev is the minimum energy over the real lattice, so obstacles force detours a straight line ignores. The teacher is MORE conservative than Stage 7's, never less.",
+  "agreement_with_the_forward_planner": "on the one smoke scenario where a depot was enclosed by the swept mask, E_rev reported unreachable on exactly the legs plan_leg refused with 'dynamic obstacles block every route'. 0 cases of E_rev claiming unreachable where the planner flew the leg."
+ },
+ "amendment": {
+  "name": "stage15 pre-generation amendment",
+  "when": "BEFORE formal dataset construction -- no corpus was retained",
+  "pre_training_freeze_commit": "cf4d815",
+  "halted_generation_diagnosis_commit": "98da2f6",
+  "evidence": {
+   "refusals": 11,
+   "all_from": "shenzhen subarea 0",
+   "all_same_depot_voxel": [
+    46,
+    43,
+    5
+   ],
+   "forward_planner_vs_E_rev": "6 of 6 agree; 0 legs flown that E_rev called unreachable",
+   "depot_geometric_connectivity": "reaches 100% of the flyable map",
+   "cause": "the time-consistent swept-mask state at t0"
+  },
+  "no_model_evidence_used": "no model was trained, no Guangzhou selection was read, Beijing and Chengdu untouched",
+  "supersedes_sha256": "c564c3cf058d00a16851e5f1f39aca16ed571dd42ccc796b8b2e12042927b440"
+ },
+ "sha256": "ef6b4f98952ff6055878b4e4eda9120833237db23bf64afd12176e2200fa535d"
+}

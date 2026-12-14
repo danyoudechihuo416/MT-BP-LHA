@@ -1,0 +1,4 @@
+transformer_vs,n,mean_diff,median_diff,wins_first_better,ties,losses_first_worse,bootstrap_ci95_mean_diff,significant_at_95,cliffs_delta,wilcoxon_stat,wilcoxon_p,source_file,source_key
+greedy_nearest,300,-195.30449683254426,-13.326317647600547,211,2,87,"[-234.88556882909927, -157.11978976967194]",True,-0.41333333333333333,7110.0,2.2746356594159783e-24,experiments/logs/stage75_final_summary.json,paired_statistics.greedy_nearest
+balanced_feasible_greedy,300,-370.31445031351325,-154.53043949032997,296,0,4,"[-417.7957139501793, -324.02264507025734]",True,-0.9733333333333334,157.0,2.9208077991684613e-50,experiments/logs/stage75_final_summary.json,paired_statistics.balanced_feasible_greedy
+hybrid_expert,300,80.19161215149269,8.799285216741112,16,1,283,"[64.16513002035144, 97.66528677989832]",True,0.89,1783.0,2.700355756898535e-43,experiments/logs/stage75_final_summary.json,paired_statistics.hybrid_expert

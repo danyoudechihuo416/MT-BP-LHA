@@ -1,0 +1,57 @@
+{
+ "manifest": {
+  "stage": "15 section 9: geometry proxy validation",
+  "purpose": "decide whether the cheap 14-feature proxy is aligned enough with the frozen planner to support geometry-aware labels and features -- BEFORE any training",
+  "feature_schema_sha": "330b155dd5b2115f",
+  "training_cities_only": [
+   "shenzhen",
+   "chongqing",
+   "shanghai"
+  ],
+  "not_inspected": [
+   "guangzhou",
+   "beijing",
+   "chengdu"
+  ],
+  "split": [
+   52000,
+   52090
+  ],
+  "split_status": "FRESH -- disjoint from Stage 7 dataset, Stage 11, 12, 13 and 14 blocks",
+  "extent_m": 600.0,
+  "scenarios_per_city": 30,
+  "pairs_per_scenario": 12,
+  "planner": "frozen common planner at be3aacb; cap 400 000 unraised; no full system episodes are run -- single legs only",
+  "vocabulary": {
+   "outcomes_kept_distinct": [
+    "solved",
+    "budget_exhausted",
+    "no_path"
+   ],
+   "never": "budget_exhausted -> infeasible",
+   "incomplete_pairs": "excluded from continuous rank correlations, RETAINED in the feasibility audit"
+  },
+  "criteria": {
+   "frozen_before_results": true,
+   "PROXY_SUPPORTED": {
+    "energy_spearman_min_all_cities": 0.5,
+    "time_spearman_min_all_cities": 0.5,
+    "task_order_consistency_min_all_cities": 0.65,
+    "no_material_reversal": "no city with energy or time Spearman < 0"
+   },
+   "PROXY_PARTIALLY_SUPPORTED": {
+    "rule": "direction correct everywhere -- every city has energy and time Spearman > 0 and order consistency > 0.50 -- but at least one city/proxy falls below the SUPPORTED bar"
+   },
+   "PROXY_NOT_SUPPORTED": {
+    "rule": "energy or time Spearman <= 0 in two or more cities, OR task order consistency <= 0.50 (chance) in two or more cities"
+   },
+   "chance_level_order_consistency": 0.5,
+   "rationale": "ordinal and conservative. The proxy is a RANKING device for allocation, so rank agreement is the quantity that matters; absolute error is not tested and is not claimed."
+  },
+  "online_exclusions": [
+   "A1",
+   "E_rev"
+  ]
+ },
+ "sha256": "663294a2f044504476236da595e345e13236daae7b1d74f4f1a03e9290620660"
+}

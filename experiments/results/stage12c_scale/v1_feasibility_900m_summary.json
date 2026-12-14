@@ -1,0 +1,120 @@
+{
+ "stage": "12-C follow-up: frozen v1 affordability at the selected extent",
+ "classification": "DESCRIPTIVE AFFORDABILITY AUDIT",
+ "criteria_record": "v1_affordability_criteria.json (frozen before the run)",
+ "no_percentage_cutoff_applied": "none was pre-registered for this audit; the scale rule's 0.90/0.95 governed extent eligibility under the SCREEN and is not a v1 pass mark",
+ "planner": "frozen v1 (stage10-final-classical-planner), no screen",
+ "extent_m": 900.0,
+ "cap": 400000,
+ "cap_raised": false,
+ "cohort": "the same 15 maps of [46000,46045); only the wrapper differs",
+ "maps": 15,
+ "overall": {
+  "probes": 45,
+  "solved_count": 29,
+  "budget_exhausted_count": 16,
+  "no_path_below_cap_count": 0,
+  "median_expansions": 45976.0,
+  "p95_expansions": 400000.0,
+  "max_expansions": 400000.0,
+  "median_runtime_s": 27.57452830002876,
+  "p95_runtime_s": 132.73636973997344,
+  "max_runtime_s": 150.80692740000086,
+  "path_validation_rate": 1.0,
+  "correctness_failures": 0
+ },
+ "by_city": {
+  "chongqing": {
+   "probes": 15,
+   "solved_count": 9,
+   "budget_exhausted_count": 6,
+   "no_path_below_cap_count": 0,
+   "median_expansions": 23356.0,
+   "p95_expansions": 400000.0,
+   "max_expansions": 400000.0,
+   "median_runtime_s": 25.64301980001619,
+   "p95_runtime_s": 133.32840310999887,
+   "max_runtime_s": 149.35943330003647,
+   "path_validation_rate": 1.0,
+   "correctness_failures": 0,
+   "maps": 5,
+   "subareas_with_any_exhaustion": [
+    "centre",
+    "east",
+    "west"
+   ]
+  },
+  "shanghai": {
+   "probes": 15,
+   "solved_count": 11,
+   "budget_exhausted_count": 4,
+   "no_path_below_cap_count": 0,
+   "median_expansions": 89374.0,
+   "p95_expansions": 400000.0,
+   "max_expansions": 400000.0,
+   "median_runtime_s": 35.12497900001472,
+   "p95_runtime_s": 138.40318926997713,
+   "max_runtime_s": 150.80692740000086,
+   "path_validation_rate": 1.0,
+   "correctness_failures": 0,
+   "maps": 5,
+   "subareas_with_any_exhaustion": [
+    "centre",
+    "west"
+   ]
+  },
+  "shenzhen": {
+   "probes": 15,
+   "solved_count": 9,
+   "budget_exhausted_count": 6,
+   "no_path_below_cap_count": 0,
+   "median_expansions": 51159.0,
+   "p95_expansions": 400000.0,
+   "max_expansions": 400000.0,
+   "median_runtime_s": 27.57452830002876,
+   "p95_runtime_s": 124.26491000000387,
+   "max_runtime_s": 131.33264269999927,
+   "path_validation_rate": 1.0,
+   "correctness_failures": 0,
+   "maps": 5,
+   "subareas_with_any_exhaustion": [
+    "centre",
+    "south",
+    "west"
+   ]
+  }
+ },
+ "cities_with_budget_exhaustion": [
+  "chongqing",
+  "shanghai",
+  "shenzhen"
+ ],
+ "screen_reference": {
+  "role": "COMPUTATIONAL-PATH REFERENCE ONLY, not a threshold",
+  "screen_completion_on_this_cohort": 0.911,
+  "use": "explains where the computational path diverges; it does NOT define whether v1 is adequate, and v1 is not reduced to a single ratio against it"
+ },
+ "scale_selection_unchanged": "900 m stands; it was selected under a rule frozen before that split was read and is not revisited on this result",
+ "correctness_failures": 0,
+ "path_validation_rate": 1.0,
+ "verdict": {
+  "outcome": "FORMAL_EXPERIMENT_BLOCKED_BY_V1_COMPUTE",
+  "clearly_affordable": false,
+  "city_spread": 3,
+  "subarea_spread": 8,
+  "next_step_if_inconclusive": "register a FRESH v1 affordability validation with a pre-frozen numeric gate on its own split; do NOT re-select the 900 m extent",
+  "path_validity_100pct": true,
+  "correctness_failures": 0,
+  "unsolved_probes": 16,
+  "budget_exhausted_probes": 16,
+  "cap_exhaustion_dominates_failures": true,
+  "cities_affected": [
+   "chongqing",
+   "shanghai",
+   "shenzhen"
+  ],
+  "systematic": true,
+  "rule": "formal-v1-ready requires 100% validity of returned paths, no correctness or watchdog failure, and cap exhaustion not being the primary failure mechanism",
+  "no_post_hoc_threshold": "no percentage cutoff is applied; none was pre-registered for this audit and the scale rule's 0.90/0.95 governed extent eligibility under the SCREEN, not v1 adequacy"
+ }
+}

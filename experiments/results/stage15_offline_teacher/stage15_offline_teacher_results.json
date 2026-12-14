@@ -1,0 +1,216 @@
+{
+ "manifest_sha256": "1783926b97b488c27b5150ea627cd81bc4499edc9244911c38e18e7b4a2dee79",
+ "split": [
+  52100,
+  52112
+ ],
+ "rows_total": 96,
+ "rows_errored": 0,
+ "per_city": {
+  "shenzhen": {
+   "objective": {
+    "n_solved": 30,
+    "n_with_finite_teacher": 30,
+    "teacher_spearman": 0.6560622914349278,
+    "teacher_kendall": 0.5770114942528736,
+    "proxy_spearman": 0.6636262513904337,
+    "proxy_kendall": 0.4666666666666667,
+    "secondary_proxy_spearman": 0.5773081201334815
+   },
+   "energy": {
+    "n_solved": 30,
+    "n_with_finite_teacher": 30,
+    "teacher_spearman": 0.9817575083426029,
+    "teacher_kendall": 0.8942528735632185,
+    "proxy_spearman": 0.628921023359288,
+    "proxy_kendall": 0.4344827586206897,
+    "secondary_proxy_spearman": 0.4914349276974415
+   },
+   "outcomes": {
+    "solved": 30,
+    "budget_exhausted": 2
+   },
+   "a1_unreachable": 0,
+   "erev_unreachable": 0,
+   "goal_unresolved": 0,
+   "a1_seconds": {
+    "median": 6.322620399994776,
+    "total": 206.29143779992592
+   },
+   "erev_seconds": {
+    "median": 3.844698300032178,
+    "total": 125.73504670022521
+   },
+   "planner_seconds": {
+    "median": 6.2810529000125825,
+    "total": 566.85468340019
+   }
+  },
+  "chongqing": {
+   "objective": {
+    "n_solved": 32,
+    "n_with_finite_teacher": 32,
+    "teacher_spearman": 0.910190615835777,
+    "teacher_kendall": 0.806451612903226,
+    "proxy_spearman": 0.847507331378299,
+    "proxy_kendall": 0.6774193548387097,
+    "secondary_proxy_spearman": 0.8273460410557183
+   },
+   "energy": {
+    "n_solved": 32,
+    "n_with_finite_teacher": 32,
+    "teacher_spearman": 0.9677419354838709,
+    "teacher_kendall": 0.8588709677419356,
+    "proxy_spearman": 0.8218475073313783,
+    "proxy_kendall": 0.6612903225806452,
+    "secondary_proxy_spearman": 0.7573313782991201
+   },
+   "outcomes": {
+    "solved": 32
+   },
+   "a1_unreachable": 0,
+   "erev_unreachable": 0,
+   "goal_unresolved": 0,
+   "a1_seconds": {
+    "median": 7.610466600017389,
+    "total": 249.60191739990842
+   },
+   "erev_seconds": {
+    "median": 4.854780399997253,
+    "total": 162.14915909979027
+   },
+   "planner_seconds": {
+    "median": 5.522644050011877,
+    "total": 193.1771940998733
+   }
+  },
+  "shanghai": {
+   "objective": {
+    "n_solved": 32,
+    "n_with_finite_teacher": 32,
+    "teacher_spearman": 0.7774926686217009,
+    "teacher_kendall": 0.6451612903225807,
+    "proxy_spearman": 0.5894428152492668,
+    "proxy_kendall": 0.4274193548387097,
+    "secondary_proxy_spearman": 0.6048387096774194
+   },
+   "energy": {
+    "n_solved": 32,
+    "n_with_finite_teacher": 32,
+    "teacher_spearman": 0.9765395894428152,
+    "teacher_kendall": 0.8911290322580646,
+    "proxy_spearman": 0.6304985337243401,
+    "proxy_kendall": 0.467741935483871,
+    "secondary_proxy_spearman": 0.5502199413489735
+   },
+   "outcomes": {
+    "solved": 32
+   },
+   "a1_unreachable": 0,
+   "erev_unreachable": 0,
+   "goal_unresolved": 0,
+   "a1_seconds": {
+    "median": 6.076609499985352,
+    "total": 193.48673239990603
+   },
+   "erev_seconds": {
+    "median": 3.6648480000148993,
+    "total": 116.35406100004911
+   },
+   "planner_seconds": {
+    "median": 6.061679699982051,
+    "total": 279.33643059956376
+   }
+  }
+ },
+ "pooled": {
+  "objective": {
+   "n_solved": 94,
+   "n_with_finite_teacher": 94,
+   "teacher_spearman": 0.7706895928909441,
+   "teacher_kendall": 0.6655227636696408,
+   "proxy_spearman": 0.7170393382220135,
+   "proxy_kendall": 0.5378631892015557,
+   "secondary_proxy_spearman": 0.6743561030235162
+  },
+  "energy": {
+   "n_solved": 94,
+   "n_with_finite_teacher": 94,
+   "teacher_spearman": 0.983339955929632,
+   "teacher_kendall": 0.8984214138641043,
+   "proxy_spearman": 0.7126900986164795,
+   "proxy_kendall": 0.5364905056051247,
+   "secondary_proxy_spearman": 0.6195932521764259
+  },
+  "outcomes": {
+   "solved": 94,
+   "budget_exhausted": 2
+  },
+  "a1_unreachable": 0,
+  "erev_unreachable": 0,
+  "goal_unresolved": 0,
+  "a1_seconds": {
+   "median": 6.355118350009434,
+   "total": 649.3800875997404
+  },
+  "erev_seconds": {
+   "median": 3.7714299999934155,
+   "total": 404.2382668000646
+  },
+  "planner_seconds": {
+   "median": 5.981702800025232,
+   "total": 1039.368308099627
+  }
+ },
+ "classification": {
+  "verdict": "OFFLINE_TEACHER_USEFUL",
+  "per_teacher": {
+   "A1": {
+    "quantity": "objective",
+    "delta_spearman": {
+     "shenzhen": -0.007563959955505961,
+     "chongqing": 0.06268328445747795,
+     "shanghai": 0.18804985337243407
+    },
+    "cities_with_material_gain": [
+     "shanghai"
+    ],
+    "cities_harmed": [],
+    "label": "UNNECESSARY"
+   },
+   "E_rev": {
+    "quantity": "energy",
+    "delta_spearman": {
+     "shenzhen": 0.3528364849833149,
+     "chongqing": 0.14589442815249254,
+     "shanghai": 0.3460410557184751
+    },
+    "cities_with_material_gain": [
+     "shenzhen",
+     "chongqing",
+     "shanghai"
+    ],
+    "cities_harmed": [],
+    "label": "USEFUL"
+   }
+  },
+  "criteria": {
+   "frozen_before_results": true,
+   "material_gain": 0.1,
+   "tolerated_loss": 0.05,
+   "cities_required": 2,
+   "OFFLINE_TEACHER_USEFUL": {
+    "rule": "a teacher beats its proxy counterpart by >= 0.10 Spearman in at least 2 of the 3 training cities on its OWN quantity (A1 against J, E_rev against leg energy), and is not worse by more than 0.05 in any city"
+   },
+   "OFFLINE_TEACHER_UNNECESSARY": {
+    "rule": "neither teacher reaches a >= 0.10 gain in 2 or more cities; the cheap proxy already carries the ordering the expensive bound would have taught"
+   },
+   "OFFLINE_TEACHER_INCONCLUSIVE": {
+    "rule": "anything else -- for example a large gain in one city and a large loss in another. Reachable on purpose, so an ambiguous measurement cannot fall through to either verdict"
+   },
+   "rationale": "ordinal, and per-quantity. A teacher is only credited on the quantity it is constructed to bound; crediting A1 for predicting energy, or E_rev for predicting J, would measure a correlation between the two planner outputs rather than the teacher.",
+   "unreachable_states": "an `inf` lookup is EXCLUDED from the correlation and counted separately. It is a scenario fact, not a teacher failure, and substituting a large constant is forbidden (the Stage 8 rule)."
+  }
+ },
+ "errors": []
+}

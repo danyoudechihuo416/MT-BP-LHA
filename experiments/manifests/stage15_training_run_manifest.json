@@ -1,0 +1,81 @@
+{
+ "manifest": {
+  "stage": "15 formal CUDA training",
+  "dataset_commit": "610b4e7",
+  "feature_schema_sha": "1d639a81c11093a1",
+  "normalisation_sha": "001abf61464456a3797436e1ea3001129080402e2d27fa2bb5aa1eb1747beb99",
+  "teacher_protocol_sha": "ef6b4f98952ff605",
+  "init_checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+  "families": {
+   "M2": {
+    "id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+    "tokens": "absolute",
+    "geometry": false
+   },
+   "M2b": {
+    "id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+    "tokens": "agl",
+    "geometry": false
+   },
+   "M3": {
+    "id": "GEOMETRY_AWARE_TRANSFORMER",
+    "tokens": "agl",
+    "geometry": true
+   }
+  },
+  "seeds": [
+   17,
+   43,
+   79
+  ],
+  "runs": 9,
+  "train": {
+   "shenzhen": 600,
+   "chongqing": 600,
+   "shanghai": 600
+  },
+  "validation": {
+   "guangzhou": 200
+  },
+  "sealed": [
+   "beijing",
+   "chengdu"
+  ],
+  "hyperparameters": {
+   "frozen_before_results": true,
+   "inherited_from": "configs/default.yaml training.allocator (Stage 7)",
+   "optimizer": "adamw",
+   "lr": 0.0003,
+   "weight_decay": 0.01,
+   "batch_size": 64,
+   "max_epochs": 60,
+   "grad_clip": 1.0,
+   "scheduler": "cosine with linear warmup",
+   "warmup_steps": 80,
+   "label_smoothing": 0.05,
+   "loss": "pointer_cross_entropy + lambda_order * plackett_luce",
+   "lambda_order": 0.25,
+   "early_stopping_patience": 10,
+   "validation_cadence": "every epoch",
+   "checkpoint_metric": "val_total_cost (lower is better)",
+   "checkpoint_tie_break": "the earlier epoch",
+   "deterministic": {
+    "torch_manual_seed": "the run seed",
+    "numpy_seed": "the run seed",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "note": "determinism is requested, not asserted: cuDNN kernel choice and float32 reduction order can still differ between machines, and claiming bitwise reproducibility across hardware would be an overclaim"
+   },
+   "geometry_encoder_parameter_group": {
+    "applies_to": "M3 only",
+    "policy": "THE SAME optimiser, lr, weight decay and schedule",
+    "why": "the geometry MLP is newly initialised while the trunk is warm-started, which is an initialisation difference, not a reason to give it a different optimisation policy"
+   },
+   "not_tuned_per_model": true
+  },
+  "geometry_hidden": 64,
+  "no_seed_may_be_dropped": true,
+  "verdict_reserved": "GEOMETRY_AWARE_SUPPORTED may NOT be declared from training or from Guangzhou"
+ },
+ "sha256": "2d988b42d40da92f0ece5a0f8063dd6804c8a43e36e2a5c96298b8b29a951c8e"
+}

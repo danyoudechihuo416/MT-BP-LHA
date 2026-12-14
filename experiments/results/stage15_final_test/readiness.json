@@ -1,0 +1,31 @@
+{
+ "ready": true,
+ "cities": {
+  "beijing": {
+   "crs_ok": true,
+   "epsg": 32650,
+   "gba_files": 1,
+   "gba_polygons": 5474,
+   "gba_heights": 5474,
+   "gba_nodata": 0,
+   "lod1_bytes_scanned": 1549396891,
+   "matching_rule_version": "stage12b.1",
+   "min_overlap_fraction": 0.3,
+   "osm_subareas": 6,
+   "fabdem_tiles": 1
+  },
+  "chengdu": {
+   "crs_ok": true,
+   "epsg": 32648,
+   "gba_files": 1,
+   "gba_polygons": 1336,
+   "gba_heights": 1336,
+   "gba_nodata": 0,
+   "lod1_bytes_scanned": 259105747,
+   "matching_rule_version": "stage12b.1",
+   "min_overlap_fraction": 0.3,
+   "osm_subareas": 6,
+   "fabdem_tiles": 1
+  }
+ }
+}

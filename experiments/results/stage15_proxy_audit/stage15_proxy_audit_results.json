@@ -1,0 +1,247 @@
+{
+ "manifest_sha256": "663294a2f044504476236da595e345e13236daae7b1d74f4f1a03e9290620660",
+ "split": [
+  52000,
+  52090
+ ],
+ "rows_total": 1080,
+ "rows_errored": 0,
+ "scenarios": 90,
+ "order_consistency_truth": "planner_cost_J",
+ "order_consistency_truth_note": "the frozen manifest fixed the 0.65 threshold but not the truth quantity; declared here and reported against energy and time as well so the choice is visible",
+ "order_consistency_proxy": "energy_proxy_ratio",
+ "per_city": {
+  "shenzhen": {
+   "energy": {
+    "n": 319,
+    "spearman": 0.7133302773998934,
+    "kendall": 0.5447644959681395
+   },
+   "time": {
+    "n": 319,
+    "spearman": 0.714760158514225,
+    "kendall": 0.544094162181345
+   },
+   "objective": {
+    "n": 319,
+    "spearman": 0.728880049683563,
+    "kendall": 0.5584077600993671
+   },
+   "objective_by_distance": {
+    "n": 319,
+    "spearman": 0.7336406518010292,
+    "kendall": 0.5638492931921689
+   },
+   "order_consistency": {
+    "concordant": 648,
+    "discordant": 137,
+    "comparable_pairs": 785,
+    "consistency": 0.8254777070063695
+   },
+   "order_vs_energy": {
+    "concordant": 640,
+    "discordant": 145,
+    "comparable_pairs": 785,
+    "consistency": 0.8152866242038217
+   },
+   "order_vs_time": {
+    "concordant": 620,
+    "discordant": 165,
+    "comparable_pairs": 785,
+    "consistency": 0.7898089171974523
+   },
+   "outcomes": {
+    "solved": 319,
+    "no_path": 36,
+    "budget_exhausted": 5
+   },
+   "n_pairs": 360,
+   "n_uav_groups": 54,
+   "planner_wall_s_median": 6.0555634499760345,
+   "planner_wall_s_total": 3658.220525200595
+  },
+  "chongqing": {
+   "energy": {
+    "n": 356,
+    "spearman": 0.8216827734417077,
+    "kendall": 0.6374426333280582
+   },
+   "time": {
+    "n": 356,
+    "spearman": 0.8535424044598057,
+    "kendall": 0.6694730178825764
+   },
+   "objective": {
+    "n": 356,
+    "spearman": 0.828883944779051,
+    "kendall": 0.6389302104763411
+   },
+   "objective_by_distance": {
+    "n": 356,
+    "spearman": 0.8226796336512133,
+    "kendall": 0.6321569868650102
+   },
+   "order_consistency": {
+    "concordant": 739,
+    "discordant": 141,
+    "comparable_pairs": 880,
+    "consistency": 0.8397727272727272
+   },
+   "order_vs_energy": {
+    "concordant": 720,
+    "discordant": 160,
+    "comparable_pairs": 880,
+    "consistency": 0.8181818181818182
+   },
+   "order_vs_time": {
+    "concordant": 711,
+    "discordant": 169,
+    "comparable_pairs": 880,
+    "consistency": 0.8079545454545455
+   },
+   "outcomes": {
+    "solved": 356,
+    "budget_exhausted": 4
+   },
+   "n_pairs": 360,
+   "n_uav_groups": 60,
+   "planner_wall_s_median": 5.842540549987461,
+   "planner_wall_s_total": 2310.3928004005575
+  },
+  "shanghai": {
+   "energy": {
+    "n": 356,
+    "spearman": 0.7364389908519192,
+    "kendall": 0.5788574141478081
+   },
+   "time": {
+    "n": 356,
+    "spearman": 0.7254857632244226,
+    "kendall": 0.5586643456243076
+   },
+   "objective": {
+    "n": 356,
+    "spearman": 0.7352559507740428,
+    "kendall": 0.5728754549770534
+   },
+   "objective_by_distance": {
+    "n": 356,
+    "spearman": 0.7686475761375923,
+    "kendall": 0.6003165057762304
+   },
+   "order_consistency": {
+    "concordant": 752,
+    "discordant": 128,
+    "comparable_pairs": 880,
+    "consistency": 0.8545454545454545
+   },
+   "order_vs_energy": {
+    "concordant": 757,
+    "discordant": 123,
+    "comparable_pairs": 880,
+    "consistency": 0.8602272727272727
+   },
+   "order_vs_time": {
+    "concordant": 716,
+    "discordant": 164,
+    "comparable_pairs": 880,
+    "consistency": 0.8136363636363636
+   },
+   "outcomes": {
+    "solved": 356,
+    "budget_exhausted": 4
+   },
+   "n_pairs": 360,
+   "n_uav_groups": 60,
+   "planner_wall_s_median": 6.090079699992202,
+   "planner_wall_s_total": 2691.612507199752
+  }
+ },
+ "pooled": {
+  "energy": {
+   "n": 1031,
+   "spearman": 0.7511564069720356,
+   "kendall": 0.5774599079035341
+  },
+  "time": {
+   "n": 1031,
+   "spearman": 0.7535251086273587,
+   "kendall": 0.5761905210324597
+  },
+  "objective": {
+   "n": 1031,
+   "spearman": 0.7584130934045272,
+   "kendall": 0.5795918751706798
+  },
+  "objective_by_distance": {
+   "n": 1031,
+   "spearman": 0.7690366421471743,
+   "kendall": 0.5898373715781643
+  },
+  "order_consistency": {
+   "concordant": 2139,
+   "discordant": 406,
+   "comparable_pairs": 2545,
+   "consistency": 0.8404715127701375
+  },
+  "order_vs_energy": {
+   "concordant": 2117,
+   "discordant": 428,
+   "comparable_pairs": 2545,
+   "consistency": 0.8318271119842829
+  },
+  "order_vs_time": {
+   "concordant": 2047,
+   "discordant": 498,
+   "comparable_pairs": 2545,
+   "consistency": 0.8043222003929273
+  },
+  "outcomes": {
+   "solved": 1031,
+   "no_path": 36,
+   "budget_exhausted": 13
+  },
+  "n_pairs": 1080,
+  "n_uav_groups": 174,
+  "planner_wall_s_median": 6.068252900004154,
+  "planner_wall_s_total": 8660.225832800905
+ },
+ "classification": {
+  "verdict": "PROXY_SUPPORTED",
+  "energy_spearman": {
+   "shenzhen": 0.7133302773998934,
+   "chongqing": 0.8216827734417077,
+   "shanghai": 0.7364389908519192
+  },
+  "time_spearman": {
+   "shenzhen": 0.714760158514225,
+   "chongqing": 0.8535424044598057,
+   "shanghai": 0.7254857632244226
+  },
+  "order_consistency": {
+   "shenzhen": 0.8254777070063695,
+   "chongqing": 0.8397727272727272,
+   "shanghai": 0.8545454545454545
+  },
+  "cities_with_reversal": [],
+  "cities_at_or_below_chance_order": [],
+  "criteria": {
+   "frozen_before_results": true,
+   "PROXY_SUPPORTED": {
+    "energy_spearman_min_all_cities": 0.5,
+    "time_spearman_min_all_cities": 0.5,
+    "task_order_consistency_min_all_cities": 0.65,
+    "no_material_reversal": "no city with energy or time Spearman < 0"
+   },
+   "PROXY_PARTIALLY_SUPPORTED": {
+    "rule": "direction correct everywhere -- every city has energy and time Spearman > 0 and order consistency > 0.50 -- but at least one city/proxy falls below the SUPPORTED bar"
+   },
+   "PROXY_NOT_SUPPORTED": {
+    "rule": "energy or time Spearman <= 0 in two or more cities, OR task order consistency <= 0.50 (chance) in two or more cities"
+   },
+   "chance_level_order_consistency": 0.5,
+   "rationale": "ordinal and conservative. The proxy is a RANKING device for allocation, so rank agreement is the quantity that matters; absolute error is not tested and is not claimed."
+  }
+ },
+ "errors": []
+}

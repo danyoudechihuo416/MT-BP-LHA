@@ -1,0 +1,856 @@
+{
+ "stage": "14 real-city allocator validation",
+ "n_paired": 90,
+ "n_refused": 0,
+ "n_errored": 0,
+ "per_city_counts": {
+  "shenzhen": 30,
+  "chongqing": 30,
+  "shanghai": 30
+ },
+ "correctness": {
+  "path_validity_rate": null,
+  "reserve_violations": 0,
+  "budget_exhausted_legs": 27,
+  "no_path_legs": 45,
+  "note": "budget_exhausted and no_path are DISTINCT; neither is infeasibility. Reported as a system interaction, and no scenario was dropped for having them."
+ },
+ "unavailable_metrics": {
+  "lateness_s": "not emitted by evaluation/metrics.py::episode_metrics; not recomputed here, because a second scoring path is how a paper becomes unreproducible (CLAUDE.md rule 7). Deadline adherence is reported via deadline_violations and deadline_violation_rate."
+ },
+ "mechanical_verdict": "PARTIAL_TRANSFER",
+ "scenarios": [
+  {
+   "ordinal": 51030,
+   "city": "chongqing",
+   "subarea": 0,
+   "slot": 0,
+   "wall_s": 488.9643833999871,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51031,
+   "city": "chongqing",
+   "subarea": 0,
+   "slot": 1,
+   "wall_s": 441.4475226000068,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51032,
+   "city": "chongqing",
+   "subarea": 0,
+   "slot": 2,
+   "wall_s": 481.8762466000044,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51033,
+   "city": "chongqing",
+   "subarea": 0,
+   "slot": 3,
+   "wall_s": 386.98666719999164,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51034,
+   "city": "chongqing",
+   "subarea": 0,
+   "slot": 4,
+   "wall_s": 495.45523999998113,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51055,
+   "city": "chongqing",
+   "subarea": 5,
+   "slot": 0,
+   "wall_s": 379.11583600001177,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51056,
+   "city": "chongqing",
+   "subarea": 5,
+   "slot": 1,
+   "wall_s": 464.4803149999934,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51057,
+   "city": "chongqing",
+   "subarea": 5,
+   "slot": 2,
+   "wall_s": 400.29665390000446,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51058,
+   "city": "chongqing",
+   "subarea": 5,
+   "slot": 3,
+   "wall_s": 505.8489061999717,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51059,
+   "city": "chongqing",
+   "subarea": 5,
+   "slot": 4,
+   "wall_s": 434.753736499988,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51035,
+   "city": "chongqing",
+   "subarea": 1,
+   "slot": 0,
+   "wall_s": 372.70248480001464,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51036,
+   "city": "chongqing",
+   "subarea": 1,
+   "slot": 1,
+   "wall_s": 460.6995556000038,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51037,
+   "city": "chongqing",
+   "subarea": 1,
+   "slot": 2,
+   "wall_s": 422.6710444999626,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51038,
+   "city": "chongqing",
+   "subarea": 1,
+   "slot": 3,
+   "wall_s": 514.3688097999548,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51039,
+   "city": "chongqing",
+   "subarea": 1,
+   "slot": 4,
+   "wall_s": 425.60784809995675,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51050,
+   "city": "chongqing",
+   "subarea": 4,
+   "slot": 0,
+   "wall_s": 405.8470612000092,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51051,
+   "city": "chongqing",
+   "subarea": 4,
+   "slot": 1,
+   "wall_s": 429.1052007000544,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51052,
+   "city": "chongqing",
+   "subarea": 4,
+   "slot": 2,
+   "wall_s": 406.0257441000431,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51053,
+   "city": "chongqing",
+   "subarea": 4,
+   "slot": 3,
+   "wall_s": 559.473429900012,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51054,
+   "city": "chongqing",
+   "subarea": 4,
+   "slot": 4,
+   "wall_s": 439.133997500001,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51060,
+   "city": "shanghai",
+   "subarea": 0,
+   "slot": 0,
+   "wall_s": 377.1118518000003,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51061,
+   "city": "shanghai",
+   "subarea": 0,
+   "slot": 1,
+   "wall_s": 335.996370000008,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51062,
+   "city": "shanghai",
+   "subarea": 0,
+   "slot": 2,
+   "wall_s": 434.58067950000986,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51063,
+   "city": "shanghai",
+   "subarea": 0,
+   "slot": 3,
+   "wall_s": 386.5086241000099,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51064,
+   "city": "shanghai",
+   "subarea": 0,
+   "slot": 4,
+   "wall_s": 333.5151520000072,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51040,
+   "city": "chongqing",
+   "subarea": 2,
+   "slot": 0,
+   "wall_s": 430.4336859000032,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51041,
+   "city": "chongqing",
+   "subarea": 2,
+   "slot": 1,
+   "wall_s": 483.42451309994794,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51042,
+   "city": "chongqing",
+   "subarea": 2,
+   "slot": 2,
+   "wall_s": 585.8447111999849,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51043,
+   "city": "chongqing",
+   "subarea": 2,
+   "slot": 3,
+   "wall_s": 660.8267729000072,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51044,
+   "city": "chongqing",
+   "subarea": 2,
+   "slot": 4,
+   "wall_s": 561.6873569000163,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51085,
+   "city": "shanghai",
+   "subarea": 5,
+   "slot": 0,
+   "wall_s": 458.3072317999904,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51086,
+   "city": "shanghai",
+   "subarea": 5,
+   "slot": 1,
+   "wall_s": 501.0512174000032,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51087,
+   "city": "shanghai",
+   "subarea": 5,
+   "slot": 2,
+   "wall_s": 334.2811415999895,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51088,
+   "city": "shanghai",
+   "subarea": 5,
+   "slot": 3,
+   "wall_s": 533.1839280999848,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51089,
+   "city": "shanghai",
+   "subarea": 5,
+   "slot": 4,
+   "wall_s": 484.9232920000213,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51045,
+   "city": "chongqing",
+   "subarea": 3,
+   "slot": 0,
+   "wall_s": 648.4758154999581,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51046,
+   "city": "chongqing",
+   "subarea": 3,
+   "slot": 1,
+   "wall_s": 890.1807877999963,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51047,
+   "city": "chongqing",
+   "subarea": 3,
+   "slot": 2,
+   "wall_s": 664.5388976999675,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51048,
+   "city": "chongqing",
+   "subarea": 3,
+   "slot": 3,
+   "wall_s": 522.2450741999783,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51049,
+   "city": "chongqing",
+   "subarea": 3,
+   "slot": 4,
+   "wall_s": 674.2198090999736,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51080,
+   "city": "shanghai",
+   "subarea": 4,
+   "slot": 0,
+   "wall_s": 531.734070800012,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51081,
+   "city": "shanghai",
+   "subarea": 4,
+   "slot": 1,
+   "wall_s": 368.72264970000833,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51082,
+   "city": "shanghai",
+   "subarea": 4,
+   "slot": 2,
+   "wall_s": 347.47379399999045,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51083,
+   "city": "shanghai",
+   "subarea": 4,
+   "slot": 3,
+   "wall_s": 340.92835469997954,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51084,
+   "city": "shanghai",
+   "subarea": 4,
+   "slot": 4,
+   "wall_s": 355.8884866000153,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51070,
+   "city": "shanghai",
+   "subarea": 2,
+   "slot": 0,
+   "wall_s": 425.50559590000194,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51071,
+   "city": "shanghai",
+   "subarea": 2,
+   "slot": 1,
+   "wall_s": 519.901086799975,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51072,
+   "city": "shanghai",
+   "subarea": 2,
+   "slot": 2,
+   "wall_s": 465.98282360000303,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51073,
+   "city": "shanghai",
+   "subarea": 2,
+   "slot": 3,
+   "wall_s": 361.7679092999897,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51074,
+   "city": "shanghai",
+   "subarea": 2,
+   "slot": 4,
+   "wall_s": 434.60124099999666,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51075,
+   "city": "shanghai",
+   "subarea": 3,
+   "slot": 0,
+   "wall_s": 484.74723609996727,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51076,
+   "city": "shanghai",
+   "subarea": 3,
+   "slot": 1,
+   "wall_s": 689.3921453999938,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51077,
+   "city": "shanghai",
+   "subarea": 3,
+   "slot": 2,
+   "wall_s": 342.325159,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51078,
+   "city": "shanghai",
+   "subarea": 3,
+   "slot": 3,
+   "wall_s": 520.6980346000055,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51079,
+   "city": "shanghai",
+   "subarea": 3,
+   "slot": 4,
+   "wall_s": 437.60946980002336,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51065,
+   "city": "shanghai",
+   "subarea": 1,
+   "slot": 0,
+   "wall_s": 548.9116542999982,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51066,
+   "city": "shanghai",
+   "subarea": 1,
+   "slot": 1,
+   "wall_s": 480.10828669997863,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51067,
+   "city": "shanghai",
+   "subarea": 1,
+   "slot": 2,
+   "wall_s": 418.9879548000172,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51068,
+   "city": "shanghai",
+   "subarea": 1,
+   "slot": 3,
+   "wall_s": 1059.8275788999745,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51069,
+   "city": "shanghai",
+   "subarea": 1,
+   "slot": 4,
+   "wall_s": 558.1575616999762,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51000,
+   "city": "shenzhen",
+   "subarea": 0,
+   "slot": 0,
+   "wall_s": 517.1261138000409,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51001,
+   "city": "shenzhen",
+   "subarea": 0,
+   "slot": 1,
+   "wall_s": 415.49674099998083,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51002,
+   "city": "shenzhen",
+   "subarea": 0,
+   "slot": 2,
+   "wall_s": 463.48134240001673,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51003,
+   "city": "shenzhen",
+   "subarea": 0,
+   "slot": 3,
+   "wall_s": 449.5988924999838,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51004,
+   "city": "shenzhen",
+   "subarea": 0,
+   "slot": 4,
+   "wall_s": 398.4147459999658,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51005,
+   "city": "shenzhen",
+   "subarea": 1,
+   "slot": 0,
+   "wall_s": 421.77660499996273,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51006,
+   "city": "shenzhen",
+   "subarea": 1,
+   "slot": 1,
+   "wall_s": 403.25083890004316,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51007,
+   "city": "shenzhen",
+   "subarea": 1,
+   "slot": 2,
+   "wall_s": 437.2035970999859,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51008,
+   "city": "shenzhen",
+   "subarea": 1,
+   "slot": 3,
+   "wall_s": 467.7048136999947,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51009,
+   "city": "shenzhen",
+   "subarea": 1,
+   "slot": 4,
+   "wall_s": 556.1218027000432,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51010,
+   "city": "shenzhen",
+   "subarea": 2,
+   "slot": 0,
+   "wall_s": 636.1901778000174,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51011,
+   "city": "shenzhen",
+   "subarea": 2,
+   "slot": 1,
+   "wall_s": 675.4335547999945,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51012,
+   "city": "shenzhen",
+   "subarea": 2,
+   "slot": 2,
+   "wall_s": 530.6556977999862,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51013,
+   "city": "shenzhen",
+   "subarea": 2,
+   "slot": 3,
+   "wall_s": 517.3429858000018,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51014,
+   "city": "shenzhen",
+   "subarea": 2,
+   "slot": 4,
+   "wall_s": 407.64414719998604,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51015,
+   "city": "shenzhen",
+   "subarea": 3,
+   "slot": 0,
+   "wall_s": 715.9308109999984,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51016,
+   "city": "shenzhen",
+   "subarea": 3,
+   "slot": 1,
+   "wall_s": 491.60350199998356,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51017,
+   "city": "shenzhen",
+   "subarea": 3,
+   "slot": 2,
+   "wall_s": 763.7235034999903,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51018,
+   "city": "shenzhen",
+   "subarea": 3,
+   "slot": 3,
+   "wall_s": 477.9422907999833,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51019,
+   "city": "shenzhen",
+   "subarea": 3,
+   "slot": 4,
+   "wall_s": 819.4016468999907,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51020,
+   "city": "shenzhen",
+   "subarea": 4,
+   "slot": 0,
+   "wall_s": 609.0999167999835,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51021,
+   "city": "shenzhen",
+   "subarea": 4,
+   "slot": 1,
+   "wall_s": 711.851250000007,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51022,
+   "city": "shenzhen",
+   "subarea": 4,
+   "slot": 2,
+   "wall_s": 620.9186937999912,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51023,
+   "city": "shenzhen",
+   "subarea": 4,
+   "slot": 3,
+   "wall_s": 536.2866959000239,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51024,
+   "city": "shenzhen",
+   "subarea": 4,
+   "slot": 4,
+   "wall_s": 477.22073559998535,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51025,
+   "city": "shenzhen",
+   "subarea": 5,
+   "slot": 0,
+   "wall_s": 506.94040329998825,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51026,
+   "city": "shenzhen",
+   "subarea": 5,
+   "slot": 1,
+   "wall_s": 723.615220799984,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51027,
+   "city": "shenzhen",
+   "subarea": 5,
+   "slot": 2,
+   "wall_s": 627.4250430999673,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51028,
+   "city": "shenzhen",
+   "subarea": 5,
+   "slot": 3,
+   "wall_s": 442.8775662999833,
+   "n_uav": 6,
+   "n_task": 20
+  },
+  {
+   "ordinal": 51029,
+   "city": "shenzhen",
+   "subarea": 5,
+   "slot": 4,
+   "wall_s": 471.67478580004536,
+   "n_uav": 6,
+   "n_task": 20
+  }
+ ],
+ "provenance_sample": {
+  "city": "chongqing",
+  "subarea": 0,
+  "center_lat": 29.576350956602653,
+  "center_lon": 106.5672883118708,
+  "crs": 32648,
+  "terrain_source": "FABDEM V1.2 bare earth (~30 m native)",
+  "building_source": "OSM footprints via Overpass",
+  "height_sources": null,
+  "map_shape": [
+   60,
+   60,
+   26
+  ],
+  "voxel_size_m": 10.0,
+  "extent_m": 600.0,
+  "min_agl": 30.0,
+  "max_altitude": 455.0,
+  "occupied_fraction": null,
+  "flyable_fraction": null,
+  "wording": "real-geospatial-data-driven urban environment"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "success": false,
+ "cost": null,
+ "settled_labels": 1160946,
+ "wall_s": 47285.22560009999,
+ "failure_reason": "reference timed out after 5400.0 s",
+ "candidate_cost": 52.78908370766415,
+ "difference": null,
+ "agrees_within_1e-6": null,
+ "audit_conditions": "no operational cap; the candidate's 400k was NOT raised"
+}

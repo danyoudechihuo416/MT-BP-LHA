@@ -1,0 +1,456 @@
+{
+ "stage": "15 final unseen-city evaluation",
+ "frozen_before": "any allocator outcome on Beijing or Chengdu",
+ "freezes": {
+  "training": "0259aea",
+  "hyperparameters": "653371f",
+  "dataset": "610b4e7",
+  "features": "e34469b"
+ },
+ "normalisation_sha": "001abf61464456a3797436e1ea3001129080402e2d27fa2bb5aa1eb1747beb99",
+ "normalisation_rule": "the buffers fitted on the three TRAINING cities, carried inside each checkpoint. NOTHING is refitted on Beijing or Chengdu.",
+ "arms": {
+  "M0": {
+   "id": "GREEDY_NEAREST",
+   "kind": "rule",
+   "strategy": "greedy_nearest",
+   "checkpoint": null,
+   "tokens": null,
+   "geometry": false
+  },
+  "M1": {
+   "id": "ORIGINAL_STAGE7_TRANSFORMER",
+   "kind": "stage7",
+   "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+   "tokens": "absolute",
+   "geometry": false
+  },
+  "M2": {
+   "id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+   "kind": "stage15",
+   "checkpoint": "stage15_M2_seed43_best.pt",
+   "seed": 43,
+   "tokens": "absolute",
+   "geometry": false
+  },
+  "M2b": {
+   "id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+   "kind": "stage15",
+   "checkpoint": "stage15_M2b_seed43_best.pt",
+   "seed": 43,
+   "tokens": "agl",
+   "geometry": false
+  },
+  "M3": {
+   "id": "GEOMETRY_AWARE_TRANSFORMER",
+   "kind": "stage15",
+   "checkpoint": "stage15_M3_seed17_best.pt",
+   "seed": 17,
+   "tokens": "agl",
+   "geometry": true
+  }
+ },
+ "blocks": {
+  "beijing": [
+   57000,
+   57030
+  ],
+  "chengdu": [
+   57100,
+   57130
+  ]
+ },
+ "scenarios_per_city": 30,
+ "total_scenarios": 60,
+ "pairing": "all five arms receive the identical map, task set, fleet, batteries, payloads, deadlines, dynamic environment and seed; the allocator is the only treatment difference",
+ "planner": {
+  "unchanged": [
+   "400 000 expansion cap",
+   "battery semantics",
+   "A1 anchor",
+   "resource certificate",
+   "Pareto resource search",
+   "energy-feasibility pruning",
+   "dynamic-obstacle semantics"
+  ],
+  "flags": "resource_dominance, use_a1_anchor, full_leg_battery all on",
+  "commit": "be3aacb, the Stage 14 experiment-specific common planner"
+ },
+ "primary_metrics": {
+  "workload_imbalance": {
+   "direction": "lower"
+  },
+  "average_delivery_time_s": {
+   "direction": "lower"
+  }
+ },
+ "primary_comparison": "M3_vs_M2b",
+ "secondary_metrics": [
+  "task_completion_rate_assigned",
+  "deadline_violations",
+  "total_energy_wh",
+  "energy_per_task_wh",
+  "energy_per_assigned_task_wh",
+  "attempt_success_rate",
+  "allocator_runtime_ms"
+ ],
+ "barred_metrics": {
+  "delivery_rate": "Stage 11-M: divides by missions ATTEMPTED",
+  "lateness_s": "not emitted by evaluation/metrics.py; NOT recomputed"
+ },
+ "vocabulary": {
+  "distinct": [
+   "budget_exhausted",
+   "no_path",
+   "resource_infeasible",
+   "invalid_path"
+  ],
+  "never": "budget_exhausted -> infeasible",
+  "decision_b": "scenarios containing operationally unreachable pairs are KEPT; no scenario is dropped on any arm's outcome"
+ },
+ "statistics": {
+  "test": "Wilcoxon signed-rank on paired scenarios, two-sided",
+  "alpha": 0.05,
+  "effect": "Cliff's delta",
+  "materiality": 0.147,
+  "report": [
+   "beijing separately",
+   "chengdu separately",
+   "pooled 60"
+  ],
+  "implementation": "evaluation/stage14_statistics.py, unchanged"
+ },
+ "support_rule": {
+  "GEOMETRY_AWARE_SUPPORTED": {
+   "A": "M3 improves BOTH pooled primary metrics relative to M2b in the intended direction",
+   "B": "the paired pooled comparison satisfies Wilcoxon p < 0.05 AND |Cliff's delta| >= 0.147",
+   "C": "neither Beijing nor Chengdu shows a statistically supported reversal on either primary metric",
+   "D": "no new correctness failure is introduced"
+  },
+  "GEOMETRY_AWARE_PARTIAL_TRANSFER": "if effects are mixed by city",
+  "GEOMETRY_AWARE_NOT_SUPPORTED": "otherwise",
+  "frozen_at": "cf4d815, the pre-training freeze; NOT reinterpreted here"
+ },
+ "decomposition": {
+  "M1_to_M2": "domain-training effect",
+  "M2_to_M2b": "coordinate-representation effect",
+  "M2b_to_M3": "geometry-aware incremental effect",
+  "never": "attributing the M1 -> M2 recovery to geometry awareness"
+ },
+ "guangzhou_accepted_as_is": {
+  "M2": 741.98,
+  "M2b": 740.03,
+  "M3": 739.92,
+  "note": "M3 vs M2b essentially null; NOT used to redesign M3"
+ },
+ "checkpoint_sha256": {
+  "M0": null,
+  "M1": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+  "M2": "e56352d111f7cc93cd798a97613dd8eac56c38ced2a6d532203c80e7a038a09a",
+  "M2b": "fe3eb40e96d0ab170ee1c463321415acb5401ddf9b4f572311ea7c87135f2b03",
+  "M3": "dd315a4eb8e4ce2b77e5813d86bf8ef761e17a1cf4833c4d89673ec4ee668d11"
+ },
+ "registered_scenarios": [
+  {
+   "ordinal": 57000,
+   "city": "beijing",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57001,
+   "city": "beijing",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57002,
+   "city": "beijing",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57003,
+   "city": "beijing",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57004,
+   "city": "beijing",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57005,
+   "city": "beijing",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57006,
+   "city": "beijing",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57007,
+   "city": "beijing",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57008,
+   "city": "beijing",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57009,
+   "city": "beijing",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57010,
+   "city": "beijing",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57011,
+   "city": "beijing",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57012,
+   "city": "beijing",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57013,
+   "city": "beijing",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57014,
+   "city": "beijing",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57015,
+   "city": "beijing",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57016,
+   "city": "beijing",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57017,
+   "city": "beijing",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57018,
+   "city": "beijing",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57019,
+   "city": "beijing",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57020,
+   "city": "beijing",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57021,
+   "city": "beijing",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57022,
+   "city": "beijing",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57023,
+   "city": "beijing",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57024,
+   "city": "beijing",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57025,
+   "city": "beijing",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57026,
+   "city": "beijing",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57027,
+   "city": "beijing",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57028,
+   "city": "beijing",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57029,
+   "city": "beijing",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57100,
+   "city": "chengdu",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57101,
+   "city": "chengdu",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57102,
+   "city": "chengdu",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57103,
+   "city": "chengdu",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57104,
+   "city": "chengdu",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57105,
+   "city": "chengdu",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57106,
+   "city": "chengdu",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57107,
+   "city": "chengdu",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57108,
+   "city": "chengdu",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57109,
+   "city": "chengdu",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57110,
+   "city": "chengdu",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57111,
+   "city": "chengdu",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57112,
+   "city": "chengdu",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57113,
+   "city": "chengdu",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57114,
+   "city": "chengdu",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57115,
+   "city": "chengdu",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57116,
+   "city": "chengdu",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57117,
+   "city": "chengdu",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57118,
+   "city": "chengdu",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57119,
+   "city": "chengdu",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57120,
+   "city": "chengdu",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57121,
+   "city": "chengdu",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57122,
+   "city": "chengdu",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57123,
+   "city": "chengdu",
+   "subarea": 5
+  },
+  {
+   "ordinal": 57124,
+   "city": "chengdu",
+   "subarea": 0
+  },
+  {
+   "ordinal": 57125,
+   "city": "chengdu",
+   "subarea": 1
+  },
+  {
+   "ordinal": 57126,
+   "city": "chengdu",
+   "subarea": 2
+  },
+  {
+   "ordinal": 57127,
+   "city": "chengdu",
+   "subarea": 3
+  },
+  {
+   "ordinal": 57128,
+   "city": "chengdu",
+   "subarea": 4
+  },
+  {
+   "ordinal": 57129,
+   "city": "chengdu",
+   "subarea": 5
+  }
+ ],
+ "sha256": "78a5fb9ffcb31747240e6dbc58fe310fa2e9f99049fe6913c221091592480df1"
+}

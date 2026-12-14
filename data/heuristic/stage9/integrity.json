@@ -1,0 +1,31 @@
+{
+  "root": ".\\data\\heuristic\\stage9",
+  "checks": {
+    "nan_in_features": 0,
+    "nan_in_reachable_targets": 0,
+    "inf_values": 0,
+    "negative_targets": 0,
+    "non_exact_labels": 0,
+    "illegal_solvers": 0,
+    "illegal_categories": 0,
+    "illegal_headings": 0,
+    "duplicate_scenario_seeds": 0,
+    "cross_split_seed_overlap": 0,
+    "stage7_seed_overlap": 0,
+    "stage8_pilot_overlap": 0,
+    "sealed_final_overlap": 0,
+    "future_leakage_columns": 0,
+    "shard_hash_failures": 0
+  },
+  "details": {
+    "cross_split_pairs": {},
+    "leaked_columns": [],
+    "shard_hash_failures": [],
+    "scenarios_per_split": {
+      "train": 3200,
+      "val": 400,
+      "development": 400
+    }
+  },
+  "passed": true
+}

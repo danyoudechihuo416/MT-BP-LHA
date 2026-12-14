@@ -1,0 +1,121 @@
+{
+  "created_by": "task_planning/dataset_generator.py (Stage 6)",
+  "samples": 1000,
+  "splits": {
+    "train": {
+      "samples": 800,
+      "shards": [
+        "shard_00000.npz",
+        "shard_00001.npz",
+        "shard_00002.npz",
+        "shard_00003.npz"
+      ]
+    },
+    "val": {
+      "samples": 100,
+      "shards": [
+        "shard_00000.npz"
+      ]
+    },
+    "test": {
+      "samples": 100,
+      "shards": [
+        "shard_00000.npz"
+      ]
+    }
+  },
+  "payload_capacity": 5.0,
+  "format": {
+    "uav_feature_dim": 9,
+    "task_feature_dim": 8,
+    "env_feature_dim": 12,
+    "env_features": [
+      "occupied_ratio",
+      "flyable_ratio",
+      "building_density",
+      "building_height_mean_norm",
+      "building_height_max_norm",
+      "terrain_relief_norm",
+      "wind_reference_speed_norm",
+      "wind_direction_sin",
+      "wind_direction_cos",
+      "wind_mean_speed_norm",
+      "risk_mean",
+      "dynamic_obstacle_density"
+    ],
+    "max_uavs": 16,
+    "max_tasks": 64,
+    "label": "assignment[i][j] = 1 iff UAV i flies task j; task_order[j] = execution rank in that UAV's queue (-1 = unassigned)"
+  },
+  "expert": {
+    "kind": "hybrid (rule init + local search)",
+    "config": {
+      "init_strategy": "greedy_nearest",
+      "evaluation": "straight_line",
+      "local_search": {
+        "neighbourhoods": [
+          "swap",
+          "relocate",
+          "sequence"
+        ],
+        "max_iterations": 1500,
+        "time_budget_s": 60.0,
+        "no_improve_patience": 3,
+        "sequence_passes": 2
+      }
+    },
+    "objective_weights": {
+      "w_energy": 1.0,
+      "w_time": 0.05,
+      "w_balance": 25.0,
+      "w_risk": 50.0,
+      "w_deadline_penalty": 200.0,
+      "w_infeasible_penalty": 1000.0
+    },
+    "planned_rescoring": false
+  },
+  "vary": {
+    "fleet_size": [
+      3,
+      8
+    ],
+    "task_count": [
+      8,
+      32
+    ],
+    "wind_speed": [
+      0.0,
+      12.0
+    ],
+    "map_size": [
+      600.0,
+      1200.0
+    ],
+    "fill_ratio": [
+      0.3,
+      0.65
+    ]
+  },
+  "expert_quality": {
+    "mean_objective": 832.6229706128461,
+    "mean_initial_objective": 1092.4680779265789,
+    "mean_improvement_ratio": 0.15729541208610515,
+    "improved_fraction": 0.982
+  },
+  "timing": {
+    "total_seconds": 3638.9,
+    "seconds_per_sample": 3.6389,
+    "workers": 2
+  },
+  "hardware": {
+    "requested_device": "auto",
+    "resolved_device": "cpu",
+    "gpu_id": 0,
+    "amp": false,
+    "num_workers": 1,
+    "pin_memory": false,
+    "cpu_count": 2,
+    "torch_available": false
+  },
+  "base_seed": 2026
+}

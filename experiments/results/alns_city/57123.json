@@ -1,0 +1,130 @@
+{
+  "ordinal": 57123,
+  "city": "chengdu",
+  "subarea": 5,
+  "provenance": {
+    "city": "chengdu",
+    "subarea": 5,
+    "center_lat": 30.595356508170646,
+    "center_lon": 104.06658390042121,
+    "crs": 32648,
+    "terrain_source": "FABDEM V1.2 bare earth (~30 m native)",
+    "building_source": "OSM footprints via Overpass",
+    "height_sources": null,
+    "map_shape": [
+      60,
+      60,
+      22
+    ],
+    "voxel_size_m": 10.0,
+    "extent_m": 600.0,
+    "min_agl": 30.0,
+    "max_altitude": 693.0,
+    "occupied_fraction": null,
+    "flyable_fraction": null,
+    "wording": "real-geospatial-data-driven urban environment"
+  },
+  "queues": {
+    "0": [
+      1,
+      7,
+      18
+    ],
+    "1": [
+      2,
+      6,
+      10,
+      15
+    ],
+    "2": [
+      4,
+      5,
+      11
+    ],
+    "3": [
+      12,
+      17,
+      19
+    ],
+    "4": [
+      8,
+      9,
+      13,
+      14
+    ],
+    "5": [
+      0,
+      3,
+      16
+    ]
+  },
+  "search": {
+    "initial_score": 346.0239292231895,
+    "best_score": 344.0446114433013,
+    "accepted": 351,
+    "destroy_weights": {
+      "random": 0.6359438551375086,
+      "worst": 0.2725097452135545,
+      "related": 0.8758497864600636
+    },
+    "repair_weights": {
+      "greedy": 0.6510086650684582,
+      "regret2": 0.7500798632370651
+    }
+  },
+  "metrics": {
+    "tasks_total": 20,
+    "tasks_completed": 20,
+    "tasks_delivered": 20,
+    "tasks_failed": 0,
+    "task_completion_rate": 1.0,
+    "delivery_rate": 1.0,
+    "total_energy_wh": 470.68492206686335,
+    "total_flight_time_s": 1345.8854699485846,
+    "total_distance_m": 10157.052957167978,
+    "makespan_s": 634.0761945790899,
+    "average_delivery_time_s": 265.16221817000405,
+    "average_turnaround_time_s": 67.29427349742922,
+    "battery_violations": 0,
+    "battery_violation_rate": 0.0,
+    "stranded_uavs": 0,
+    "deadline_violations": 0,
+    "deadline_violation_rate": 0.0,
+    "energy_per_task_wh": 23.53424610334317,
+    "energy_per_kg_km": 34.53865375056937,
+    "mean_soc_at_home": 0.9547418344166477,
+    "workload_imbalance": 0.4714045207910317,
+    "expanded_nodes_total": 236280,
+    "planning_ms_total": 70836.10330002557,
+    "replans_total": 20,
+    "fleet_energy_used_wh": 470.68492206686335,
+    "energy_bookkeeping_error_wh": 0.0,
+    "tasks_in_manager": 20,
+    "workload": {
+      "0": 3,
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 4,
+      "5": 3
+    },
+    "assigned": 20,
+    "attempted": 20,
+    "delivered": 20,
+    "failed": 0,
+    "unassigned": 0,
+    "task_completion_rate_assigned": 1.0,
+    "attempt_success_rate": 1.0,
+    "energy_per_assigned_task_wh": 23.53424610334317,
+    "allocator_runtime_ms": 1150.9918999945512,
+    "total_runtime_ms": 232675.48160000297,
+    "planner_runtime_ms_total": 70836.10330002557,
+    "planner_outcomes": {
+      "budget_exhausted": 0,
+      "no_path": 0,
+      "resource_infeasible": 0,
+      "invalid_path": 0,
+      "legs": 60
+    }
+  }
+}

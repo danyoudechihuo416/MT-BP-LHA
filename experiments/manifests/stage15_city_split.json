@@ -1,0 +1,77 @@
+{
+ "stage": "15: geometry-aware Transformer allocation",
+ "frozen_before": "any Stage 15 development, training or feature design",
+ "training_cities": {
+  "shenzhen": {
+   "epsg": 32650,
+   "role": "TRAINING",
+   "already_seen_via": "Stage 14"
+  },
+  "chongqing": {
+   "epsg": 32648,
+   "role": "TRAINING",
+   "already_seen_via": "Stage 14"
+  },
+  "shanghai": {
+   "epsg": 32651,
+   "role": "TRAINING",
+   "already_seen_via": "Stage 14"
+  }
+ },
+ "validation_city": {
+  "guangzhou": {
+   "epsg": 32649,
+   "lat": 23.1291,
+   "lon": 113.2644,
+   "role": "VALIDATION",
+   "permitted_uses": [
+    "model selection",
+    "hyperparameter selection",
+    "checkpoint selection",
+    "early stopping"
+   ]
+  }
+ },
+ "final_unseen_test_cities": {
+  "beijing": {
+   "epsg": 32650,
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "role": "SEALED_TEST"
+  },
+  "chengdu": {
+   "epsg": 32648,
+   "lat": 30.5728,
+   "lon": 104.0668,
+   "role": "SEALED_TEST"
+  }
+ },
+ "sealed_test_rule": {
+  "allowed_before_final_freeze": [
+   "raw source availability check",
+   "CRS check",
+   "data-pipeline integrity check"
+  ],
+  "forbidden_before_final_freeze": [
+   "allocator evaluation",
+   "planner-cost distribution analysis",
+   "feature-distribution tuning",
+   "task-distribution tuning",
+   "hyperparameter selection",
+   "checkpoint selection"
+  ],
+  "status_now": "CRS checked only -- EPSG resolved from centre coordinates. NO data imported, NO outcome inspected."
+ },
+ "excluded_from_training": {
+  "stage14_formal": [
+   51000,
+   51090
+  ],
+  "stage14_pilot": [
+   50000,
+   50015
+  ],
+  "why": "frozen historical zero-shot evidence; never training samples"
+ },
+ "normalisation_statistics_source": "TRAINING CITIES ONLY"
+}

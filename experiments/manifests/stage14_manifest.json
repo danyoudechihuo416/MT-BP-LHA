@@ -1,0 +1,140 @@
+{
+ "manifest": {
+  "stage": "14: real-city system-level allocator validation",
+  "question": "does the Stage 11-C1R balance-timeliness-energy trade-off transfer to real-geospatial urban environments when both arms use exactly the same affordable path planner",
+  "is_not": [
+   "planner promotion",
+   "scale selection",
+   "path-planner benchmark",
+   "900 m replacement experiment",
+   "retrospective rescue of Stage 13-D"
+  ],
+  "stage13d_status_unchanged": {
+   "decision": "DO_NOT_PROMOTE",
+   "status": "FORMAL_THREE_CITY_EXPERIMENT_BLOCKED_AT_900M",
+   "commit": "0de8f1d",
+   "note": "Stage 14 does not fix, supersede or soften it. The 900 m result remains the formal scalability stress test."
+  },
+  "extent_m": 600.0,
+  "extent_rationale": "600 m has prior PLANNER-ONLY evidence of computational affordability (Stage 12-B). Fixed before any allocator outcome was seen.",
+  "extent_is_not": "the largest supported city extent; no 600/750/900 comparison is performed and none may be inferred",
+  "cities": [
+   "shenzhen",
+   "chongqing",
+   "shanghai"
+  ],
+  "subarea_offsets_m": [
+   [
+    1500.0,
+    1500.0
+   ],
+   [
+    1500.0,
+    -1500.0
+   ],
+   [
+    -1500.0,
+    1500.0
+   ],
+   [
+    -1500.0,
+    -1500.0
+   ],
+   [
+    2500.0,
+    0.0
+   ],
+   [
+    0.0,
+    2500.0
+   ]
+  ],
+  "subareas_are_fresh": "diagonal offsets, disjoint from Stage 12-C's cardinal (0,0)/(0,+-1500)/(+-1500,0); Stage 12-B smoke scenarios are NOT reused as formal samples",
+  "environment": {
+   "buildings": "OSM footprints via Overpass",
+   "terrain": "FABDEM V1.2 bare earth, ~30 m native (never claim 10 m)",
+   "heights": "GBA.LoD1 + GBA.ODbLPolygon, satellite-derived estimates",
+   "crs": {
+    "shenzhen": "EPSG:32650",
+    "chongqing": "EPSG:32648",
+    "shanghai": "EPSG:32651"
+   },
+   "wording": "real-geospatial-data-driven urban environments -- NEVER fully reconstructed digital twins"
+  },
+  "planner": {
+   "commit": "be3aacb",
+   "components": [
+    "full-leg battery semantics",
+    "A1 admissible relaxation",
+    "resource-activity certificate",
+    "Pareto finite-battery search",
+    "energy-feasibility pruning"
+   ],
+   "operational_cap": 400000,
+   "operational_cap_raised": false,
+   "role": "experiment-specific frozen COMMON planner, identical in both arms",
+   "must_not_be_called": "stage13 promoted v2",
+   "why_not_v1": "historical v1 would reintroduce the terminal-stub semantic mismatch Stage 13-C closed"
+  },
+  "arms": {
+   "A_transformer": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "retraining": null,
+    "fine_tuning": null,
+    "adaptation_on_stage14_outcomes": null
+   },
+   "B_greedy_nearest": {},
+   "only_treatment_difference": "the allocator"
+  },
+  "design": "paired -- both arms receive the identical scenario",
+  "sample": {
+   "scenarios_per_city": 30,
+   "paired_scenarios": 90,
+   "episodes": 180
+  },
+  "splits": {
+   "pilot_runtime_only": [
+    50000,
+    50015
+   ],
+   "formal": [
+    51000,
+    51090
+   ]
+  },
+  "pilot_rules": [
+   "own split",
+   "never enters formal statistics",
+   "never compares allocator outcomes",
+   "never changes metrics or hypotheses"
+  ],
+  "interpretation": {
+   "principal_c1r_pattern": "better balance and timeliness, with possibly higher energy per delivered task",
+   "STRONG_TRANSFER": "the principal pattern holds in all three cities",
+   "PARTIAL_TRANSFER": "only some principal effects transfer, or effects are city-dependent",
+   "NO_TRANSFER": "the principal pattern is not reproduced",
+   "success_is_not": "the Transformer winning every metric",
+   "no_post_hoc_thresholds": true
+  },
+  "planner_failure_vocabulary": [
+   "budget_exhausted",
+   "no_path",
+   "resource_infeasible",
+   "invalid_path"
+  ],
+  "budget_exhausted_is_not_infeasible": true,
+  "no_adaptive_design": "after formal reading begins: scale, sample count, primary metrics, statistical tests, checkpoint, planner, battery, deadlines, task distributions and the city list are all fixed",
+  "fleet_size": 6,
+  "task_count": 20,
+  "depot_count": 2,
+  "terminal_placement": {
+   "policy": "Stage 12-A TaskPlacementPolicy",
+   "resolution": "AStar3D._resolve(point, snap=True) via resolve_terminal",
+   "unresolvable": "REJECTED, never nudged",
+   "task_selection_rule": "generate a surplus of 2.0x, 1.5x or 1.0x the task count -- the first factor the map can physically hold at the configured minimum separation -- then keep the first `task_count` that RESOLVE, in ascending task_id order. The selection never looks at an outcome.",
+   "if_insufficient": "the scenario is REFUSED and recorded as such",
+   "depot_rule": "a fixed fractional lattice walked in a seeded order, each candidate validated by the planner's own resolver, with a 150 m minimum separation between depots"
+  }
+ },
+ "sha256": "6d5610245bc5beb6e639a77a4665bc7415e0e844fca2607642c6ee6e5b0bce20"
+}

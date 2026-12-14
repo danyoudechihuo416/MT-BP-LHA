@@ -1,0 +1,36 @@
+{
+ "verdict": "OBSERVABILITY_NOT_SUPPORTED",
+ "decided_by": "intervention_probe",
+ "intervention": {
+  "probes": 3,
+  "probes_where_the_planner_view_moved": 3,
+  "probes_where_phi_did_not_move": 3,
+  "phi_observes_dynamic_obstacles": false,
+  "env_density_varies": false
+ },
+ "auc_diagnostic": {
+  "status": "CONFOUNDED -- REPORTED, NEVER DECISIVE",
+  "why": "the blocked pairs are exactly the UAVs at the sealed depot, so blocked-vs-servable IS depot-A-vs-depot-B; any position-dependent feature separates them while carrying nothing about the swept mask",
+  "separation_floor": 0.7,
+  "best_abs_auc_by_feature": {
+   "horizontal_distance_norm": 0.6875,
+   "euclidean_distance_norm": 0.6875,
+   "signed_altitude_difference_agl_norm": 0.5,
+   "climb_demand_ratio": 0.7625,
+   "descent_demand_ratio": 0.5,
+   "travel_time_proxy_norm": 0.6875,
+   "energy_proxy_ratio": 0.6975,
+   "projected_wind_proxy": 0.91,
+   "corridor_terrain_relief_norm": 0.8425,
+   "corridor_obstructed_fraction": 0.59125,
+   "payload_mass_ratio": 0.5
+  },
+  "would_have_reported": [
+   "climb_demand_ratio",
+   "corridor_terrain_relief_norm",
+   "projected_wind_proxy"
+  ]
+ },
+ "scenarios_audited": 11,
+ "errors": []
+}

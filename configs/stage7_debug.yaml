@@ -1,0 +1,23 @@
+# =============================================================================
+# Stage 7.1 -- pipeline validation run. NOT a training run.
+#
+# Five epochs, only to prove the loop is wired correctly end to end: data ->
+# model -> loss -> optimiser -> scheduler -> validation -> checkpoint. Nothing
+# here is tuned for accuracy, and no result from this file belongs in a paper.
+#
+# USE IT AS AN OVERRIDE, NOT AS A BASE CONFIG:
+#
+#     python main.py train-allocator -o configs/stage7_debug.yaml --run-name stage7_debug
+#
+# `--config` REPLACES the base file, so passing this as `--config` would throw
+# away every other setting in configs/default.yaml. `-o/--override` deep-merges
+# on top of it, which is the inheritance this file is written for -- and it means
+# this file only ever needs to state its differences, so it cannot drift out of
+# step with the defaults it inherits.
+#
+# Everything not listed below is exactly configs/default.yaml.
+# =============================================================================
+
+training:
+  allocator:
+    epochs: 5

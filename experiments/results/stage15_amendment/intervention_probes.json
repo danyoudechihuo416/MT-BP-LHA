@@ -1,0 +1,77 @@
+[
+ {
+  "ordinal": 53306,
+  "city": "shenzhen",
+  "subarea": 0,
+  "n_obstacles": 12,
+  "swept_masked_voxels_with": 9189,
+  "swept_masked_voxels_without": 0,
+  "intervention_changes_the_planner_view": true,
+  "phi_identical_under_intervention": true,
+  "max_abs_delta_by_feature": {
+   "horizontal_distance_norm": 0.0,
+   "euclidean_distance_norm": 0.0,
+   "signed_altitude_difference_agl_norm": 0.0,
+   "climb_demand_ratio": 0.0,
+   "descent_demand_ratio": 0.0,
+   "travel_time_proxy_norm": 0.0,
+   "energy_proxy_ratio": 0.0,
+   "projected_wind_proxy": 0.0,
+   "corridor_terrain_relief_norm": 0.0,
+   "corridor_obstructed_fraction": 0.0,
+   "payload_mass_ratio": 0.0
+  },
+  "env_dynamic_obstacle_density": 1.0,
+  "env_dynamic_channel_note": "environment_summary()[11] is min(1.0, len(scenario.obstacles) / (20 * area_km2)) -- a scenario-level COUNT with no location, and it is CLIPPED AT 1.0 here, so it does not even vary across these scenarios"
+ },
+ {
+  "ordinal": 53342,
+  "city": "shenzhen",
+  "subarea": 0,
+  "n_obstacles": 12,
+  "swept_masked_voxels_with": 9189,
+  "swept_masked_voxels_without": 0,
+  "intervention_changes_the_planner_view": true,
+  "phi_identical_under_intervention": true,
+  "max_abs_delta_by_feature": {
+   "horizontal_distance_norm": 0.0,
+   "euclidean_distance_norm": 0.0,
+   "signed_altitude_difference_agl_norm": 0.0,
+   "climb_demand_ratio": 0.0,
+   "descent_demand_ratio": 0.0,
+   "travel_time_proxy_norm": 0.0,
+   "energy_proxy_ratio": 0.0,
+   "projected_wind_proxy": 0.0,
+   "corridor_terrain_relief_norm": 0.0,
+   "corridor_obstructed_fraction": 0.0,
+   "payload_mass_ratio": 0.0
+  },
+  "env_dynamic_obstacle_density": 1.0,
+  "env_dynamic_channel_note": "environment_summary()[11] is min(1.0, len(scenario.obstacles) / (20 * area_km2)) -- a scenario-level COUNT with no location, and it is CLIPPED AT 1.0 here, so it does not even vary across these scenarios"
+ },
+ {
+  "ordinal": 53360,
+  "city": "shenzhen",
+  "subarea": 0,
+  "n_obstacles": 12,
+  "swept_masked_voxels_with": 9189,
+  "swept_masked_voxels_without": 0,
+  "intervention_changes_the_planner_view": true,
+  "phi_identical_under_intervention": true,
+  "max_abs_delta_by_feature": {
+   "horizontal_distance_norm": 0.0,
+   "euclidean_distance_norm": 0.0,
+   "signed_altitude_difference_agl_norm": 0.0,
+   "climb_demand_ratio": 0.0,
+   "descent_demand_ratio": 0.0,
+   "travel_time_proxy_norm": 0.0,
+   "energy_proxy_ratio": 0.0,
+   "projected_wind_proxy": 0.0,
+   "corridor_terrain_relief_norm": 0.0,
+   "corridor_obstructed_fraction": 0.0,
+   "payload_mass_ratio": 0.0
+  },
+  "env_dynamic_obstacle_density": 1.0,
+  "env_dynamic_channel_note": "environment_summary()[11] is min(1.0, len(scenario.obstacles) / (20 * area_km2)) -- a scenario-level COUNT with no location, and it is CLIPPED AT 1.0 here, so it does not even vary across these scenarios"
+ }
+]

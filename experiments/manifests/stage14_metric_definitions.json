@@ -1,0 +1,64 @@
+{
+ "primary": {
+  "task_completion_rate_assigned": {
+   "numerator": "delivered missions",
+   "denominator": "ASSIGNED tasks",
+   "population": "all assigned tasks",
+   "comparable_across_arms": true,
+   "note": "THE primary completion metric, and the only cross-allocator one"
+  },
+  "workload_imbalance": {
+   "numerator": "spread of assigned missions per UAV",
+   "denominator": "n/a",
+   "comparable_across_arms": true,
+   "note": "counts ASSIGNED missions, so it is not throughput-conditional"
+  },
+  "avg_delivery_time_s": {
+   "denominator": "delivered missions",
+   "comparable_across_arms": true
+  },
+  "deadline_violations": {
+   "denominator": "count",
+   "comparable_across_arms": true
+  },
+  "lateness_s": {
+   "denominator": "delivered missions",
+   "comparable_across_arms": true
+  },
+  "energy_per_task_wh": {
+   "numerator": "total mission energy over ALL missions, INCLUDING FAILED ONES",
+   "denominator": "number of DELIVERED tasks",
+   "population": "MIXED -- numerator and denominator cover different sets",
+   "comparable_across_arms": "only when both arms deliver nearly everything",
+   "note": "a failed mission is charged to the numerator without crediting the denominator. Reported because C1R reported it; ALWAYS read beside energy_per_assigned_task_wh"
+  },
+  "total_energy_wh": {
+   "numerator": "all missions",
+   "denominator": "n/a",
+   "comparable_across_arms": "confounded with throughput"
+  }
+ },
+ "shared_denominator_companion": {
+  "energy_per_assigned_task_wh": {
+   "numerator": "total mission energy over ALL missions",
+   "denominator": "ASSIGNED tasks",
+   "population": "shared",
+   "comparable_across_arms": true
+  }
+ },
+ "secondary_diagnostic": {
+  "attempt_success_rate": {
+   "numerator": "delivered",
+   "denominator": "ATTEMPTED missions",
+   "comparable_across_arms": false,
+   "note": "NEVER a cross-allocator completion metric -- the denominators differ between arms"
+  }
+ },
+ "planner_outcomes_kept_distinct": [
+  "budget_exhausted",
+  "no_path",
+  "resource_infeasible",
+  "invalid_path"
+ ],
+ "never": "budget_exhausted -> infeasible"
+}

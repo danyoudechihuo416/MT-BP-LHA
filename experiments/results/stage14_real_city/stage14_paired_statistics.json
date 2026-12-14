@@ -1,0 +1,920 @@
+{
+ "stage": "14 paired statistics",
+ "n_rows": 90,
+ "n_paired": 90,
+ "n_refused": 0,
+ "n_errored": 0,
+ "refused": [],
+ "errored": [],
+ "unavailable_metrics": {
+  "lateness_s": "not emitted by evaluation/metrics.py::episode_metrics; not recomputed here, because a second scoring path is how a paper becomes unreproducible (CLAUDE.md rule 7). Deadline adherence is reported via deadline_violations and deadline_violation_rate."
+ },
+ "per_city": {
+  "shenzhen": {
+   "n_paired": 30,
+   "metrics": {
+    "task_completion_rate_assigned": {
+     "n": 30,
+     "transformer_mean": 0.98,
+     "transformer_median": 1.0,
+     "greedy_mean": 0.9766666666666667,
+     "greedy_median": 1.0,
+     "paired_mean_difference": 0.0033333333333333327,
+     "wins": 7,
+     "ties": 20,
+     "losses": 3,
+     "higher_is_better": true,
+     "cliffs_delta": 0.13333333333333333,
+     "cliffs_magnitude": "negligible",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 23.5,
+      "p_value": 0.6791156892928161,
+      "n_nonzero": 10,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "workload_imbalance": {
+     "n": 30,
+     "transformer_mean": 1.4862128239411356,
+     "transformer_median": 1.1055415967851334,
+     "greedy_mean": 0.9939954102311953,
+     "greedy_median": 0.7453559924999298,
+     "paired_mean_difference": 0.4922174137099404,
+     "wins": 8,
+     "ties": 2,
+     "losses": 20,
+     "higher_is_better": false,
+     "cliffs_delta": 0.4,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 102.5,
+      "p_value": 0.02207659823581104,
+      "n_nonzero": 28,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "average_delivery_time_s": {
+     "n": 30,
+     "transformer_mean": 387.55303294113565,
+     "transformer_median": 329.55839781538896,
+     "greedy_mean": 308.8403313052399,
+     "greedy_median": 295.6643612696178,
+     "paired_mean_difference": 78.71270163589571,
+     "wins": 8,
+     "ties": 0,
+     "losses": 22,
+     "higher_is_better": false,
+     "cliffs_delta": 0.4666666666666667,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 91.0,
+      "p_value": 0.0027663204818964005,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "deadline_violations": {
+     "n": 30,
+     "transformer_mean": 1.5,
+     "transformer_median": 0.0,
+     "greedy_mean": 0.3,
+     "greedy_median": 0.0,
+     "paired_mean_difference": 1.2,
+     "wins": 3,
+     "ties": 13,
+     "losses": 14,
+     "higher_is_better": false,
+     "cliffs_delta": 0.36666666666666664,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 21.5,
+      "p_value": 0.008674237218909196,
+      "n_nonzero": 17,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "deadline_violation_rate": {
+     "n": 30,
+     "transformer_mean": 0.07633528265107213,
+     "transformer_median": 0.0,
+     "greedy_mean": 0.015000000000000001,
+     "greedy_median": 0.0,
+     "paired_mean_difference": 0.061335282651072125,
+     "wins": 3,
+     "ties": 13,
+     "losses": 14,
+     "higher_is_better": false,
+     "cliffs_delta": 0.36666666666666664,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 19.0,
+      "p_value": 0.006370776580967572,
+      "n_nonzero": 17,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "makespan_s": {
+     "n": 30,
+     "transformer_mean": 972.3022191699605,
+     "transformer_median": 916.8595840180109,
+     "greedy_mean": 779.9380609090688,
+     "greedy_median": 734.0438780383815,
+     "paired_mean_difference": 192.36415826089186,
+     "wins": 8,
+     "ties": 0,
+     "losses": 22,
+     "higher_is_better": false,
+     "cliffs_delta": 0.4666666666666667,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 81.0,
+      "p_value": 0.0012321043759584427,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "energy_per_task_wh": {
+     "n": 30,
+     "transformer_mean": 28.424281805285645,
+     "transformer_median": 28.343736876983645,
+     "greedy_mean": 26.364027618230935,
+     "greedy_median": 26.101500097921082,
+     "paired_mean_difference": 2.0602541870547073,
+     "wins": 2,
+     "ties": 0,
+     "losses": 28,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8666666666666667,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 18.0,
+      "p_value": 4.7124922275543213e-07,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "energy_per_assigned_task_wh": {
+     "n": 30,
+     "transformer_mean": 27.80814933160862,
+     "transformer_median": 27.55003751861357,
+     "greedy_mean": 25.70249690331887,
+     "greedy_median": 25.606583963415876,
+     "paired_mean_difference": 2.1056524282897535,
+     "wins": 3,
+     "ties": 0,
+     "losses": 27,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 26.0,
+      "p_value": 1.991167664527893e-06,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "total_energy_wh": {
+     "n": 30,
+     "transformer_mean": 556.1629866321724,
+     "transformer_median": 551.0007503722715,
+     "greedy_mean": 514.0499380663774,
+     "greedy_median": 512.1316792683175,
+     "paired_mean_difference": 42.11304856579509,
+     "wins": 3,
+     "ties": 0,
+     "losses": 27,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 26.0,
+      "p_value": 1.991167664527893e-06,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "attempt_success_rate": {
+     "n": 30,
+     "transformer_mean": 0.9866666666666667,
+     "transformer_median": 1.0,
+     "greedy_mean": 0.9766666666666667,
+     "greedy_median": 1.0,
+     "paired_mean_difference": 0.010000000000000002,
+     "wins": 8,
+     "ties": 19,
+     "losses": 3,
+     "higher_is_better": true,
+     "cliffs_delta": 0.16666666666666666,
+     "cliffs_magnitude": "small",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 22.5,
+      "p_value": 0.344499008068768,
+      "n_nonzero": 11,
+      "method": "scipy.stats.wilcoxon"
+     }
+    }
+   }
+  },
+  "chongqing": {
+   "n_paired": 30,
+   "metrics": {
+    "task_completion_rate_assigned": {
+     "n": 30,
+     "transformer_mean": 0.9933333333333334,
+     "transformer_median": 1.0,
+     "greedy_mean": 0.9966666666666666,
+     "greedy_median": 1.0,
+     "paired_mean_difference": -0.00333333333333334,
+     "wins": 1,
+     "ties": 25,
+     "losses": 4,
+     "higher_is_better": true,
+     "cliffs_delta": -0.1,
+     "cliffs_magnitude": "negligible",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 5.0,
+      "p_value": 0.4795001221869535,
+      "n_nonzero": 5,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "workload_imbalance": {
+     "n": 30,
+     "transformer_mean": 2.924968284470295,
+     "transformer_median": 3.3499585403736303,
+     "greedy_mean": 0.8212765471541948,
+     "greedy_median": 0.7453559924999298,
+     "paired_mean_difference": 2.1036917373161,
+     "wins": 1,
+     "ties": 1,
+     "losses": 28,
+     "higher_is_better": false,
+     "cliffs_delta": 0.9,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 2.0,
+      "p_value": 2.808257000840102e-06,
+      "n_nonzero": 29,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "average_delivery_time_s": {
+     "n": 30,
+     "transformer_mean": 587.3433587955018,
+     "transformer_median": 635.6973534169217,
+     "greedy_mean": 291.7532180739102,
+     "greedy_median": 290.72972169144924,
+     "paired_mean_difference": 295.5901407215915,
+     "wins": 1,
+     "ties": 0,
+     "losses": 29,
+     "higher_is_better": false,
+     "cliffs_delta": 0.9333333333333333,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 2.0,
+      "p_value": 5.587935447692871e-09,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "deadline_violations": {
+     "n": 30,
+     "transformer_mean": 5.066666666666666,
+     "transformer_median": 6.0,
+     "greedy_mean": 0.06666666666666667,
+     "greedy_median": 0.0,
+     "paired_mean_difference": 5.0,
+     "wins": 0,
+     "ties": 4,
+     "losses": 26,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8666666666666667,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 7.238169022339925e-06,
+      "n_nonzero": 26,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "deadline_violation_rate": {
+     "n": 30,
+     "transformer_mean": 0.2556140350877193,
+     "transformer_median": 0.3,
+     "greedy_mean": 0.0033333333333333335,
+     "greedy_median": 0.0,
+     "paired_mean_difference": 0.25228070175438594,
+     "wins": 0,
+     "ties": 4,
+     "losses": 26,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8666666666666667,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 7.580617964540108e-06,
+      "n_nonzero": 26,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "makespan_s": {
+     "n": 30,
+     "transformer_mean": 1322.1565407641926,
+     "transformer_median": 1361.8091332676072,
+     "greedy_mean": 730.2379715808769,
+     "greedy_median": 713.9247280553637,
+     "paired_mean_difference": 591.9185691833155,
+     "wins": 0,
+     "ties": 0,
+     "losses": 30,
+     "higher_is_better": false,
+     "cliffs_delta": 1.0,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 1.862645149230957e-09,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "energy_per_task_wh": {
+     "n": 30,
+     "transformer_mean": 29.138824626352474,
+     "transformer_median": 28.305887336311763,
+     "greedy_mean": 25.654470778399418,
+     "greedy_median": 25.15232160557055,
+     "paired_mean_difference": 3.4843538479530567,
+     "wins": 1,
+     "ties": 0,
+     "losses": 29,
+     "higher_is_better": false,
+     "cliffs_delta": 0.9333333333333333,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 1.0,
+      "p_value": 3.725290298461914e-09,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "energy_per_assigned_task_wh": {
+     "n": 30,
+     "transformer_mean": 28.930937409439917,
+     "transformer_median": 28.214843970000732,
+     "greedy_mean": 25.575539964183935,
+     "greedy_median": 25.15232160557055,
+     "paired_mean_difference": 3.3553974452559783,
+     "wins": 2,
+     "ties": 0,
+     "losses": 28,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8666666666666667,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 5.0,
+      "p_value": 1.862645149230957e-08,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "total_energy_wh": {
+     "n": 30,
+     "transformer_mean": 578.6187481887983,
+     "transformer_median": 564.2968794000146,
+     "greedy_mean": 511.5107992836787,
+     "greedy_median": 503.046432111411,
+     "paired_mean_difference": 67.10794890511957,
+     "wins": 2,
+     "ties": 0,
+     "losses": 28,
+     "higher_is_better": false,
+     "cliffs_delta": 0.8666666666666667,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 5.0,
+      "p_value": 1.862645149230957e-08,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "attempt_success_rate": {
+     "n": 30,
+     "transformer_mean": 0.995,
+     "transformer_median": 1.0,
+     "greedy_mean": 1.0,
+     "greedy_median": 1.0,
+     "paired_mean_difference": -0.0050000000000000044,
+     "wins": 0,
+     "ties": 27,
+     "losses": 3,
+     "higher_is_better": true,
+     "cliffs_delta": -0.1,
+     "cliffs_magnitude": "negligible",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.0832645166635504,
+      "n_nonzero": 3,
+      "method": "scipy.stats.wilcoxon"
+     }
+    }
+   }
+  },
+  "shanghai": {
+   "n_paired": 30,
+   "metrics": {
+    "task_completion_rate_assigned": {
+     "n": 30,
+     "transformer_mean": 0.9833333333333333,
+     "transformer_median": 1.0,
+     "greedy_mean": 0.9983333333333333,
+     "greedy_median": 1.0,
+     "paired_mean_difference": -0.015000000000000003,
+     "wins": 0,
+     "ties": 24,
+     "losses": 6,
+     "higher_is_better": true,
+     "cliffs_delta": -0.2,
+     "cliffs_magnitude": "small",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.023544102412552784,
+      "n_nonzero": 6,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "workload_imbalance": {
+     "n": 30,
+     "transformer_mean": 0.7265576543219262,
+     "transformer_median": 0.4714045207910317,
+     "greedy_mean": 0.7810471618858607,
+     "greedy_median": 0.7453559924999298,
+     "paired_mean_difference": -0.05448950756393446,
+     "wins": 13,
+     "ties": 10,
+     "losses": 7,
+     "higher_is_better": false,
+     "cliffs_delta": -0.2,
+     "cliffs_magnitude": "small",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 81.0,
+      "p_value": 0.3677457479216528,
+      "n_nonzero": 20,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "average_delivery_time_s": {
+     "n": 30,
+     "transformer_mean": 292.42506753517426,
+     "transformer_median": 280.2540805052984,
+     "greedy_mean": 287.8022627619773,
+     "greedy_median": 278.3237860072198,
+     "paired_mean_difference": 4.622804773196984,
+     "wins": 16,
+     "ties": 0,
+     "losses": 14,
+     "higher_is_better": false,
+     "cliffs_delta": -0.06666666666666667,
+     "cliffs_magnitude": "negligible",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 219.0,
+      "p_value": 0.7921590935438871,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "deadline_violations": {
+     "n": 30,
+     "transformer_mean": 0.2,
+     "transformer_median": 0.0,
+     "greedy_mean": 0.13333333333333333,
+     "greedy_median": 0.0,
+     "paired_mean_difference": 0.06666666666666667,
+     "wins": 1,
+     "ties": 28,
+     "losses": 1,
+     "higher_is_better": false,
+     "cliffs_delta": 0.0,
+     "cliffs_magnitude": "negligible",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 1.0,
+      "p_value": 0.6547208460185769,
+      "n_nonzero": 2,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "deadline_violation_rate": {
+     "n": 30,
+     "transformer_mean": 0.01,
+     "transformer_median": 0.0,
+     "greedy_mean": 0.006666666666666667,
+     "greedy_median": 0.0,
+     "paired_mean_difference": 0.0033333333333333327,
+     "wins": 1,
+     "ties": 28,
+     "losses": 1,
+     "higher_is_better": false,
+     "cliffs_delta": 0.0,
+     "cliffs_magnitude": "negligible",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 1.0,
+      "p_value": 0.6547208460185769,
+      "n_nonzero": 2,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "makespan_s": {
+     "n": 30,
+     "transformer_mean": 722.4215110346918,
+     "transformer_median": 693.05052318729,
+     "greedy_mean": 720.4998763699667,
+     "greedy_median": 685.378922112625,
+     "paired_mean_difference": 1.9216346647248883,
+     "wins": 18,
+     "ties": 0,
+     "losses": 12,
+     "higher_is_better": false,
+     "cliffs_delta": -0.2,
+     "cliffs_magnitude": "small",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 226.0,
+      "p_value": 0.9032264724373817,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "energy_per_task_wh": {
+     "n": 30,
+     "transformer_mean": 26.479477130454345,
+     "transformer_median": 25.639839427320407,
+     "greedy_mean": 25.268750786991372,
+     "greedy_median": 24.267000475391995,
+     "paired_mean_difference": 1.2107263434629714,
+     "wins": 6,
+     "ties": 0,
+     "losses": 24,
+     "higher_is_better": false,
+     "cliffs_delta": 0.6,
+     "cliffs_magnitude": "large",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 50.0,
+      "p_value": 5.5925920605659485e-05,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "energy_per_assigned_task_wh": {
+     "n": 30,
+     "transformer_mean": 25.996282266814323,
+     "transformer_median": 25.06888871282911,
+     "greedy_mean": 25.21192547653035,
+     "greedy_median": 24.267000475391995,
+     "paired_mean_difference": 0.7843567902839716,
+     "wins": 8,
+     "ties": 0,
+     "losses": 22,
+     "higher_is_better": false,
+     "cliffs_delta": 0.4666666666666667,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 102.0,
+      "p_value": 0.0061949919909238815,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "total_energy_wh": {
+     "n": 30,
+     "transformer_mean": 519.9256453362864,
+     "transformer_median": 501.3777742565822,
+     "greedy_mean": 504.238509530607,
+     "greedy_median": 485.3400095078399,
+     "paired_mean_difference": 15.687135805679436,
+     "wins": 8,
+     "ties": 0,
+     "losses": 22,
+     "higher_is_better": false,
+     "cliffs_delta": 0.4666666666666667,
+     "cliffs_magnitude": "medium",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 102.0,
+      "p_value": 0.0061949919909238815,
+      "n_nonzero": 30,
+      "method": "scipy.stats.wilcoxon"
+     }
+    },
+    "attempt_success_rate": {
+     "n": 30,
+     "transformer_mean": 0.9880392156862745,
+     "transformer_median": 1.0,
+     "greedy_mean": 0.9983333333333333,
+     "greedy_median": 1.0,
+     "paired_mean_difference": -0.010294117647058827,
+     "wins": 0,
+     "ties": 24,
+     "losses": 6,
+     "higher_is_better": true,
+     "cliffs_delta": -0.2,
+     "cliffs_magnitude": "small",
+     "cliffs_sign_convention": "positive = Transformer LARGER",
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.023544102412552784,
+      "n_nonzero": 6,
+      "method": "scipy.stats.wilcoxon"
+     }
+    }
+   }
+  }
+ },
+ "pooled": {
+  "task_completion_rate_assigned": {
+   "n": 90,
+   "transformer_mean": 0.9855555555555556,
+   "transformer_median": 1.0,
+   "greedy_mean": 0.9905555555555556,
+   "greedy_median": 1.0,
+   "paired_mean_difference": -0.005000000000000004,
+   "wins": 8,
+   "ties": 69,
+   "losses": 13,
+   "higher_is_better": true,
+   "cliffs_delta": -0.05555555555555555,
+   "cliffs_magnitude": "negligible",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 74.0,
+    "p_value": 0.13751585151346318,
+    "n_nonzero": 21,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "workload_imbalance": {
+   "n": 90,
+   "transformer_mean": 1.7125795875777856,
+   "transformer_median": 1.1055415967851334,
+   "greedy_mean": 0.8654397064237503,
+   "greedy_median": 0.7453559924999298,
+   "paired_mean_difference": 0.8471398811540353,
+   "wins": 22,
+   "ties": 13,
+   "losses": 55,
+   "higher_is_better": false,
+   "cliffs_delta": 0.36666666666666664,
+   "cliffs_magnitude": "medium",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 518.5,
+    "p_value": 5.890747978491778e-07,
+    "n_nonzero": 77,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "average_delivery_time_s": {
+   "n": 90,
+   "transformer_mean": 422.4404864239372,
+   "transformer_median": 327.92671283761433,
+   "greedy_mean": 296.1319373803758,
+   "greedy_median": 291.02518938659034,
+   "paired_mean_difference": 126.30854904356138,
+   "wins": 25,
+   "ties": 0,
+   "losses": 65,
+   "higher_is_better": false,
+   "cliffs_delta": 0.4444444444444444,
+   "cliffs_magnitude": "medium",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 674.0,
+    "p_value": 3.2661424805610296e-08,
+    "n_nonzero": 90,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "deadline_violations": {
+   "n": 90,
+   "transformer_mean": 2.2555555555555555,
+   "transformer_median": 0.0,
+   "greedy_mean": 0.16666666666666666,
+   "greedy_median": 0.0,
+   "paired_mean_difference": 2.088888888888889,
+   "wins": 4,
+   "ties": 45,
+   "losses": 41,
+   "higher_is_better": false,
+   "cliffs_delta": 0.4111111111111111,
+   "cliffs_magnitude": "medium",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 41.0,
+    "p_value": 6.747580760285932e-08,
+    "n_nonzero": 45,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "deadline_violation_rate": {
+   "n": 90,
+   "transformer_mean": 0.11398310591293047,
+   "transformer_median": 0.0,
+   "greedy_mean": 0.008333333333333333,
+   "greedy_median": 0.0,
+   "paired_mean_difference": 0.10564977257959714,
+   "wins": 4,
+   "ties": 45,
+   "losses": 41,
+   "higher_is_better": false,
+   "cliffs_delta": 0.4111111111111111,
+   "cliffs_magnitude": "medium",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 38.5,
+    "p_value": 6.11477509229461e-08,
+    "n_nonzero": 45,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "makespan_s": {
+   "n": 90,
+   "transformer_mean": 1005.6267569896149,
+   "transformer_median": 913.4820602467836,
+   "greedy_mean": 743.5586362866375,
+   "greedy_median": 705.6762033382892,
+   "paired_mean_difference": 262.0681207029774,
+   "wins": 26,
+   "ties": 0,
+   "losses": 64,
+   "higher_is_better": false,
+   "cliffs_delta": 0.4222222222222222,
+   "cliffs_magnitude": "medium",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 654.0,
+    "p_value": 2.0585138898446633e-08,
+    "n_nonzero": 90,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "energy_per_task_wh": {
+   "n": 90,
+   "transformer_mean": 28.014194520697487,
+   "transformer_median": 27.887183700350242,
+   "greedy_mean": 25.762416394540576,
+   "greedy_median": 25.351662773959884,
+   "paired_mean_difference": 2.251778126156912,
+   "wins": 9,
+   "ties": 0,
+   "losses": 81,
+   "higher_is_better": false,
+   "cliffs_delta": 0.8,
+   "cliffs_magnitude": "large",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 145.0,
+    "p_value": 1.932101094735527e-14,
+    "n_nonzero": 90,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "energy_per_assigned_task_wh": {
+   "n": 90,
+   "transformer_mean": 27.578456335954286,
+   "transformer_median": 27.646433928536972,
+   "greedy_mean": 25.496654114677717,
+   "greedy_median": 25.119755305760858,
+   "paired_mean_difference": 2.081802221276568,
+   "wins": 13,
+   "ties": 0,
+   "losses": 77,
+   "higher_is_better": false,
+   "cliffs_delta": 0.7111111111111111,
+   "cliffs_magnitude": "large",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 320.0,
+    "p_value": 3.629055261474963e-12,
+    "n_nonzero": 90,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "total_energy_wh": {
+   "n": 90,
+   "transformer_mean": 551.5691267190857,
+   "transformer_median": 552.9286785707394,
+   "greedy_mean": 509.9330822935544,
+   "greedy_median": 502.3951061152172,
+   "paired_mean_difference": 41.63604442553136,
+   "wins": 13,
+   "ties": 0,
+   "losses": 77,
+   "higher_is_better": false,
+   "cliffs_delta": 0.7111111111111111,
+   "cliffs_magnitude": "large",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 320.0,
+    "p_value": 3.629055261474963e-12,
+    "n_nonzero": 90,
+    "method": "scipy.stats.wilcoxon"
+   }
+  },
+  "attempt_success_rate": {
+   "n": 90,
+   "transformer_mean": 0.9899019607843138,
+   "transformer_median": 1.0,
+   "greedy_mean": 0.9916666666666667,
+   "greedy_median": 1.0,
+   "paired_mean_difference": -0.0017647058823529436,
+   "wins": 8,
+   "ties": 70,
+   "losses": 12,
+   "higher_is_better": true,
+   "cliffs_delta": -0.044444444444444446,
+   "cliffs_magnitude": "negligible",
+   "cliffs_sign_convention": "positive = Transformer LARGER",
+   "wilcoxon": {
+    "statistic": 88.5,
+    "p_value": 0.5270133611989245,
+    "n_nonzero": 20,
+    "method": "scipy.stats.wilcoxon"
+   }
+  }
+ },
+ "city_verdicts": {
+  "shenzhen": {
+   "principal_metrics": {
+    "workload_imbalance": false,
+    "average_delivery_time_s": false,
+    "deadline_violations": false
+   },
+   "principal_pattern_holds": false,
+   "any_principal_effect": false
+  },
+  "chongqing": {
+   "principal_metrics": {
+    "workload_imbalance": false,
+    "average_delivery_time_s": false,
+    "deadline_violations": false
+   },
+   "principal_pattern_holds": false,
+   "any_principal_effect": false
+  },
+  "shanghai": {
+   "principal_metrics": {
+    "workload_imbalance": true,
+    "average_delivery_time_s": true,
+    "deadline_violations": null
+   },
+   "principal_pattern_holds": false,
+   "any_principal_effect": true
+  }
+ },
+ "verdict": "PARTIAL_TRANSFER",
+ "verdict_rule": {
+  "principal_pattern": "better balance and timeliness; energy per delivered task is allowed to be worse",
+  "principal_metrics": [
+   "workload_imbalance",
+   "average_delivery_time_s",
+   "deadline_violations"
+  ],
+  "STRONG_TRANSFER": "the principal pattern holds in all three cities",
+  "PARTIAL_TRANSFER": "some effects transfer, or effects are city-dependent",
+  "NO_TRANSFER": "the principal pattern is not reproduced",
+  "success_is_not": "the Transformer winning every metric"
+ },
+ "correctness": {
+  "path_validity_rate": null,
+  "reserve_violations": 0,
+  "budget_exhausted_legs": 27,
+  "no_path_legs": 45,
+  "note": "budget_exhausted and no_path are DISTINCT; neither is infeasibility. Reported as a system interaction, and no scenario was dropped for having them."
+ }
+}

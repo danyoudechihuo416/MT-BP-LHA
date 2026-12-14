@@ -1,0 +1,111 @@
+# configs/final_path_planner.yaml
+# =============================================================================
+# THE FINAL PATH-PLANNING CONFIGURATION.
+#
+# Frozen at Stage 10-D1 (`D1_NOT_SUPPORTED`, commit 4971b9f), tag
+# `stage10-final-classical-planner`.
+#
+# This is a CLASSICAL planner freeze. It is deliberately NOT a BP-LHA* or
+# learned-heuristic freeze: no operating point involving `h_theta` ever passed a
+# pre-registered guardrail, and Stage 10-D1 showed learned guidance is actively
+# harmful once the A1 anchor is present. Do not read this file as a selection of
+# BP-LHA*; nothing here contains a learned component.
+#
+# Purpose: pin the planner for downstream real-city and final-system experiments
+# so those results are attributable to one fixed search.
+#
+# Evidence, Stage 10-D1, 200 scenarios, [36000, 36200):
+#   this configuration (A1 Corrected A*) : 100% certified, 2.67 s, 227 expansions
+#   A0 Corrected A* (previous default)   :  48.5% solved, 104.09 s, 400 000
+#   A1-Certified BP-LHA* (learned)       :  74.0% certified, 41.73 s, 101 290
+#   Direct learned (no guarantee)        :  81.0% reach, 22.27 s
+# =============================================================================
+
+final_path_planner:
+  version: stage10.final_classical.v1
+  frozen_at_commit: 4971b9f
+  tag: stage10-final-classical-planner
+  learned_components: none          # explicit: h_theta is NOT part of this planner
+
+  # ---- provenance ---------------------------------------------------------
+  # Hashes pin the exact code whose behaviour was validated. A change to any of
+  # these invalidates the freeze and requires a new validation, not an edit here.
+  provenance:
+    a1_source_sha256: 52e2229e84e5d230f23619ab1324ff5f08617949d2ec007d4020fbfba068586d
+    a1_module: evaluation/stage10d_anchors.build_a1
+    planner_module_sha256_prefix:
+      planner/astar3d.py: 8ab8540554cdd33d
+      planner/resource_frontier.py: ac09ddfffddcc8a0
+      planner/resource_labels.py: f41d67bcadcb28ae
+      evaluation/stage10d_anchors.py: c091f02a946dc2bf
+      evaluation/finite_battery_protocol.py: 8cc39865d720e24f
+    d1_manifest_sha256: fdd7b032fd70504ab57e3e47c0d18fee3da038faba1c1e19e3f74242c1cd644f
+    d1_validation_split: [36000, 36200]
+
+  # ---- search -------------------------------------------------------------
+  search:
+    algorithm: finite_battery_resource_aware_astar
+    state_key_mode: voxel_heading   # NOT legacy_voxel: that closed set is
+                                    # heading-blind and not optimal for its own
+                                    # cost while w_turn > 0 (Stage 8.5)
+    resource_dominance: true        # Pareto labels over (g, remaining_energy)
+    allow_reopen: true              # REQUIRED: a better g at an expanded
+                                    # structural state must be admitted
+    max_expansions: 400000          # operational cap; not raised to flatter a
+                                    # solve rate
+    dynamic_collision_mode: ignore  # static scope -- resource dominance is
+                                    # proved for time-free views only
+    forbid_corner_cutting: true
+
+  # ---- admissible anchor (A1) --------------------------------------------
+  anchor:
+    tier: A1
+    kind: voxel_only_backward_reverse_potential
+    edge_weight: step_cost(u, v, previous=None)
+    relaxation: turn term omitted via previous=None
+    edge_set: identical to the forward search, corner-cutting rule included
+    battery_in_anchor: false        # energy never enters the potential
+    admissibility: |
+      turn_coeff * turn >= 0, so the relaxed weight is pointwise <= the true
+      edge cost on the same edge set. Hence
+      A1 <= J*_static_unbounded <= J*_finite_battery, for ANY battery.
+    measured_tightness_vs_optimum: 0.9986   # median A1/J*, D1 audit, n=20
+    build_cost_note: |
+      The build IS most of the planning work (2.58 s build against 0.08 s
+      search). That is the point, not a defect: the relaxed problem is cheap
+      backwards -- voxels only, no heading, no battery -- while the real one is
+      expensive forwards over (voxel x heading) with ~5.5 resource labels per
+      state.
+
+  # ---- objective, unchanged since Stage 4 --------------------------------
+  cost_weights:
+    w_distance: 0.0
+    w_energy: 1.0
+    w_time: 0.2
+    w_risk: 0.4
+    w_turn: 0.05
+
+  # ---- battery ------------------------------------------------------------
+  battery:
+    capacity_wh: 520.0
+    reserve_soc: 0.20               # 104 Wh hard reserve, never planned into
+    finite_start_energy: required   # start_energy_wh=None is UNBOUNDED energy
+                                    # and is not a deployment configuration
+    feasibility: E_out + E_return + E_reserve <= E_available
+    evaluation_protocol: stage10b2.finite_battery.v1
+    evaluation_kappa: {tight: 1.15, moderate: 1.50, loose: 2.50}
+
+  # ---- what this freeze does NOT contain ----------------------------------
+  excluded_and_why:
+    learned_heuristic: |
+      Rejected by pre-registered criteria at Stage 10-D1: 74.0% certified
+      against 100%, 41.73 s against 2.67 s. The learned priority displaces the
+      near-exact A1 ordering rather than adding to it.
+    bounded_focal: |
+      No operating point satisfied the Stage 10-B2 guardrail; Weighted A*
+      dominated it at every matched level.
+    a2_exact_anchor: |
+      Tighter per expansion but its 17.68 s build does not repay against A1's
+      2.58 s (59.04 s total against 41.73 s / 2.67 s).
+    scalar_best_g: |
+      Unsound under a finite battery -- Stage 10-B2.1 section 16 counterexample.

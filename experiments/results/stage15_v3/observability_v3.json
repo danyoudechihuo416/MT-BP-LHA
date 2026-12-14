@@ -1,0 +1,11 @@
+{
+ "verdict": "OBSERVABILITY_SUPPORTED",
+ "decided_by": "causal intervention; no AUC is used",
+ "diagnosed_cases": 11,
+ "cases_where_the_planner_view_moved": 11,
+ "cases_where_a_dynamic_feature_moved": 11,
+ "static_features_unchanged_everywhere": true,
+ "sealed_depot_exposed_in_every_case": true,
+ "mechanically_degenerate_features": [],
+ "non_degeneracy_scenarios": 18
+}

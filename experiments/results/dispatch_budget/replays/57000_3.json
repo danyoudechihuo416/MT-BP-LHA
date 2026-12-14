@@ -1,0 +1,93 @@
+{
+  "ordinal": 57000,
+  "queues": {
+    "0": [
+      8,
+      12,
+      17
+    ],
+    "1": [
+      1,
+      9,
+      10
+    ],
+    "2": [
+      5,
+      6,
+      7,
+      11
+    ],
+    "3": [
+      2,
+      13,
+      14
+    ],
+    "4": [
+      0,
+      4,
+      16,
+      18
+    ],
+    "5": [
+      3,
+      15,
+      19
+    ]
+  },
+  "source": "alns_city",
+  "metrics": {
+    "tasks_total": 20,
+    "tasks_completed": 20,
+    "tasks_delivered": 20,
+    "tasks_failed": 0,
+    "task_completion_rate": 1.0,
+    "delivery_rate": 1.0,
+    "total_energy_wh": 491.2140197779417,
+    "total_flight_time_s": 1375.5242287344408,
+    "total_distance_m": 10091.293432369437,
+    "makespan_s": 588.4213667797236,
+    "average_delivery_time_s": 259.0535414713362,
+    "average_turnaround_time_s": 68.77621143672204,
+    "battery_violations": 0,
+    "battery_violation_rate": 0.0,
+    "stranded_uavs": 0,
+    "deadline_violations": 0,
+    "deadline_violation_rate": 0.0,
+    "energy_per_task_wh": 24.560700988897086,
+    "energy_per_kg_km": 31.823617871747842,
+    "mean_soc_at_home": 0.9527678827136595,
+    "workload_imbalance": 0.4714045207910317,
+    "expanded_nodes_total": 285009,
+    "planning_ms_total": 73103.8974000694,
+    "replans_total": 20,
+    "fleet_energy_used_wh": 491.2140197779417,
+    "energy_bookkeeping_error_wh": 0.0,
+    "tasks_in_manager": 20,
+    "workload": {
+      "0": 3,
+      "1": 3,
+      "2": 4,
+      "3": 3,
+      "4": 4,
+      "5": 3
+    },
+    "assigned": 20,
+    "attempted": 20,
+    "delivered": 20,
+    "failed": 0,
+    "unassigned": 0,
+    "task_completion_rate_assigned": 1.0,
+    "attempt_success_rate": 1.0,
+    "energy_per_assigned_task_wh": 24.560700988897086,
+    "allocator_runtime_ms": 1140.4208000021754,
+    "total_runtime_ms": 232014.47429999826,
+    "planner_runtime_ms_total": 73103.8974000694,
+    "planner_outcomes": {
+      "budget_exhausted": 0,
+      "no_path": 0,
+      "resource_infeasible": 0,
+      "invalid_path": 0,
+      "legs": 60
+    }
+  }
+}

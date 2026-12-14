@@ -1,0 +1,178 @@
+{
+ "stage": "15 PRE-TRAINING FREEZE: online geometry feature schema v2",
+ "supersedes": {
+  "version": "v1",
+  "sha256_prefix": "330b155dd5b2115f",
+  "status": "RETAINED AS HISTORICAL PROVENANCE -- the schema the section-9 proxy audit ran under; pair_features still computes it bit-for-bit"
+ },
+ "revision_permitted_because": [
+  "only training cities were used in the audit that motivated it",
+  "no Guangzhou model-selection outcome was read",
+  "Beijing and Chengdu remain sealed",
+  "no model has been trained"
+ ],
+ "removal_grounds_permitted": [
+  "mechanical duplication",
+  "semantic redundancy"
+ ],
+ "removal_grounds_forbidden": [
+  "low correlation",
+  "small apparent importance",
+  "a model performing better without it",
+  "reaching a predetermined feature count"
+ ],
+ "dimension": 11,
+ "features": [
+  {
+   "i": 0,
+   "name": "horizontal_distance_norm",
+   "classification": "KEEP",
+   "note": "varies across pairs in every scenario"
+  },
+  {
+   "i": 1,
+   "name": "euclidean_distance_norm",
+   "classification": "KEEP",
+   "note": "varies across pairs in every scenario"
+  },
+  {
+   "i": 2,
+   "name": "signed_altitude_difference_agl_norm",
+   "classification": "KEEP_SCENARIO_CONTEXT",
+   "note": "constant within 90/90 audited scenarios, but rule A fails (a DIFFERENCE of two tokens, not pair-invariant by definition -- constant only because the placement policy fixes task and UAV AGL) and rule B fails (the base tokens carry the two altitudes separately; forming their difference is exactly the pairwise combination the allocator has no stage to compute). phi passes through a NONLINEAR MLP, where a scenario-constant input still modulates the response to pair-varying ones, so it is not architecturally null either. Default applies: retain."
+  },
+  {
+   "i": 3,
+   "name": "climb_demand_ratio",
+   "classification": "KEEP",
+   "note": "1061 distinct values over 1080 pairs"
+  },
+  {
+   "i": 4,
+   "name": "descent_demand_ratio",
+   "classification": "KEEP",
+   "note": "0 on 1060/1080 pairs and constant within 82/90 scenarios, but it VARIES within the other 8 and becomes non-zero whenever a task sits below a UAV. Low incidence is not a removal ground under this freeze."
+  },
+  {
+   "i": 5,
+   "name": "travel_time_proxy_norm",
+   "classification": "KEEP",
+   "note": "varies across pairs in every scenario"
+  },
+  {
+   "i": 6,
+   "name": "energy_proxy_ratio",
+   "classification": "KEEP",
+   "note": "varies across pairs in every scenario; the representative kept from the {energy_proxy_ratio, battery_slack_proxy} group"
+  },
+  {
+   "i": 7,
+   "name": "projected_wind_proxy",
+   "classification": "KEEP",
+   "note": "the most-varying feature (sd 0.520) and the strongest no_path separator alongside obstruction"
+  },
+  {
+   "i": 8,
+   "name": "corridor_terrain_relief_norm",
+   "classification": "KEEP",
+   "note": "955 distinct values"
+  },
+  {
+   "i": 9,
+   "name": "corridor_obstructed_fraction",
+   "classification": "KEEP",
+   "note": "quantised to k/16 by construction, but varies within 85/90 scenarios; AUC 0.702 on no_path, the single strongest signal"
+  },
+  {
+   "i": 10,
+   "name": "payload_mass_ratio",
+   "classification": "KEEP",
+   "note": "540 distinct values; varies per task"
+  }
+ ],
+ "removed": {
+  "battery_slack_proxy": {
+   "classification": "REMOVE_EXACT_DUPLICATE",
+   "duplicate_of": "energy_proxy_ratio",
+   "evidence": "Pearson r = -1.000000000000 over 1080 pairs",
+   "why": "(remaining - energy_proxy - reserve) / capacity is an affine function of energy_proxy_ratio whenever remaining energy and reserve are shared across the fleet, which the scenario construction guarantees -- every UAV starts at the same charge. energy_proxy_ratio is kept as the representative because it is the primitive the other is derived FROM, and because keeping a feature named battery_slack invites exactly the misuse the freeze forbids: it is NOT a feasibility test.",
+   "information_retained_in": "the UAV token still carries soc and remaining capacity, so nothing about the battery leaves the model input",
+   "not_duplicate_if": "a future protocol starts UAVs at DIFFERING charge. The duplication is a property of the initial-state policy, not of the definition."
+  },
+  "deadline_slack_proxy": {
+   "classification": "REMOVE_EXACT_DUPLICATE",
+   "duplicate_of": "travel_time_proxy_norm",
+   "evidence": "Pearson r = -1.000000000000 over 1080 pairs",
+   "why": "(deadline - release - t_proxy) / horizon is an affine function of travel_time_proxy_norm whenever deadline and release time are shared across the tasks of a scenario, which they are.",
+   "information_retained_in": "the task token carries release_time and deadline directly",
+   "not_duplicate_if": "tasks carry differing release times or deadlines"
+  },
+  "task_clearance_norm": {
+   "classification": "REMOVE_ARCHITECTURALLY_NULL",
+   "rule": "B",
+   "evidence": "constant across all 12 pairs in 90 of 90 audited scenarios; 8 distinct values in the entire audit",
+   "why": "agl_task / band involves the TASK ALONE -- the UAV appears nowhere in it. It is a per-token quantity wearing a pairwise feature's coat. Under rule B the same information already sits in the base task token, which under the M2b/M3 coordinate repair carries the task's AGL height directly; band is scenario-constant, so the two differ by a scenario-constant factor and carry the same ordering.",
+   "depends_on": "the coordinate repair. Under M2's absolute-z tokens rule B would NOT hold -- but M2 receives no geometry vector at all, so the removal is sound for every model that sees phi."
+  }
+ },
+ "kept_scenario_context": [
+  "signed_altitude_difference_agl_norm"
+ ],
+ "kept_despite_collinearity": {
+  "features": [
+   "horizontal_distance_norm",
+   "euclidean_distance_norm"
+  ],
+  "pearson_r": 0.9991,
+  "why": "the freeze bars removal on correlation, and 0.9991 is not 1.000000000000: a 3-D and a horizontal distance differ exactly when a leg is vertical, which is the case a payload-sensitive allocator most needs to see"
+ },
+ "v1_names": [
+  "horizontal_distance_norm",
+  "euclidean_distance_norm",
+  "signed_altitude_difference_agl_norm",
+  "climb_demand_ratio",
+  "descent_demand_ratio",
+  "travel_time_proxy_norm",
+  "energy_proxy_ratio",
+  "battery_slack_proxy",
+  "deadline_slack_proxy",
+  "projected_wind_proxy",
+  "corridor_terrain_relief_norm",
+  "corridor_obstructed_fraction",
+  "task_clearance_norm",
+  "payload_mass_ratio"
+ ],
+ "v2_from_v1_indices": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  9,
+  10,
+  11,
+  13
+ ],
+ "implementation": "task_planning.geometry_features.pair_features_v2 is a SELECTION from pair_features, never a reimplementation, so every retained value is bit-identical to what the section-9 audit measured",
+ "sampling": {
+  "corridor_samples": 16,
+  "rule": "uniform along the straight segment, endpoints included"
+ },
+ "normalisation": {
+  "source": "TRAINING CITIES ONLY (shenzhen, chongqing, shanghai)",
+  "fitted_before": "training, and frozen",
+  "rule": "all cheap proxy quantities are CONTINUOUS / RANKING / REPRESENTATION features only"
+ },
+ "magnitude_rule": {
+  "measured": "the energy proxy under-estimates planner leg energy on 1030 of 1031 solved audit pairs, median ratio 1.692, p95 3.268",
+  "status": "DIAGNOSTIC ONLY",
+  "forbidden": [
+   "multiplying the proxy by a post-hoc calibration factor",
+   "turning any proxy quantity into a hard feasibility test"
+  ],
+  "note": "battery_slack_proxy is removed from the vector partly so its name cannot invite that misuse. Feasibility stays with ConstraintChecker and the planner."
+ },
+ "sha256": "5f874d3c6c22cb5f0a75a834a5974b661367c87914e7150869e6b2276144da7a"
+}

@@ -1,0 +1,85 @@
+{
+ "manifest": {
+  "stage": "13-D: final certified planner promotion audit",
+  "candidate_commit": "be3aacb",
+  "candidate": {
+   "name": "certified resource-activity screening with energy-feasibility-pruned resource-aware search",
+   "components": [
+    "full-leg battery semantic closure (Stage 13-C)",
+    "certified resource-inactivity screen (Stage 12-B)",
+    "exact A1 relaxed search",
+    "ACCEPT: return the exact relaxed optimum (Proposition 1)",
+    "REJECT: corrected finite-battery Pareto A*",
+    "fallback: admissible energy-feasibility pruning (Proposition 3)"
+   ],
+   "operational_cap": 400000,
+   "learned_path_component": null
+  },
+  "split": [
+   49000,
+   49045
+  ],
+  "split_status": "FRESH -- disjoint from every registered block",
+  "split_purpose": "promotion / correctness / affordability ONLY. NOT allocator comparison, NOT scale selection, NOT method selection.",
+  "extent_m": 900.0,
+  "extent_status": "the frozen Stage 12-C selection; NOT reopened",
+  "operational_cap_raised": false,
+  "battery": {
+   "start_energy_wh": 520.0,
+   "reserve_wh": 104.0,
+   "note": "the shipped capacity and reserve. No artificial binding budget is constructed on this cohort -- that is what the frozen Shanghai-west REJECT-branch case is for."
+  },
+  "immediate_do_not_promote": {
+   "A": "invalid returned path",
+   "B": "reserve violation beyond the frozen tolerance",
+   "C": "certificate accepts a full-leg-infeasible relaxed solution",
+   "D": "the energy-feasibility bound overestimates the exact minimum remaining energy on any audited exact case",
+   "E": "exact-cost disagreement where an independent exact reference completes",
+   "F": "planner / certificate / execution use different full-leg battery predicates",
+   "G": "operational budget exhaustion is systematic"
+  },
+  "systematic": {
+   "definition": "budget exhaustion dominates unsolved failures AND repeats across >= 2 cities OR >= 2 subareas within one city",
+   "single_isolated_capped_leg": "must not become BLOCKED and must not become READY"
+  },
+  "outcomes": [
+   "CORRECTNESS_FAILURE -- any of gates A-F",
+   "FORMAL_EXPERIMENT_BLOCKED_BY_COMPUTE -- exhaustion is systematic",
+   "FORMAL_V2_READY -- no correctness failure and no budget exhaustion",
+   "AFFORDABILITY_INCONCLUSIVE -- anything else"
+  ],
+  "speed_is_not_evidence": "promotion may NOT rest on 36 879 < 400 000, nor on being faster than v1. No gate in this module reads a runtime or an expansion count as evidence of correctness.",
+  "energy_bound_interpretation": "largely inactive when the battery is slack, decisive when the resource constraint binds. The synthetic median expansion reduction of 0.0% is reported as measured. Regime-dependent behaviour, not a defect, and NOT universal acceleration.",
+  "unchanged": [
+   "CostWeights",
+   "objective J",
+   "_vertical_leg",
+   "terminal wind=None convention",
+   "TransitionModel",
+   "the 400 000 cap",
+   "the 900 m extent",
+   "stage10-final-classical-planner"
+  ]
+ },
+ "sources": {
+  "planner/astar3d.py": "d252a6ef6a00e344b3cb65b8f26e16ddaec9521839e6ba112f88070df865062b",
+  "planner/path_planner.py": "06f06be1ac4c1d1e17914faf6d8f2589bf99e6cffebd3a1ca3760bb9e8e6b462",
+  "planner/energy_bound.py": "717bcf0bf5f4cde4359f44880aa684319d0e530b24aa46cbe3fc105aac5b32e1",
+  "planner/incumbent_bound.py": "076829b05d47634f1aa2e2a5e63b9089e9495adfb4020a9db4cf32f7a5b93e03",
+  "planner/min_energy.py": "38b7dc78580c9f45fcc1417f5e96847cf3c1a13a798df934ee9913a28b852fda",
+  "planner/resource_certificate.py": "1f42bf8b5a4e477aea984fc99f19d509d0ade50901626a311f04fd2af7168c6f",
+  "planner/resource_frontier.py": "ac09ddfffddcc8a0b6b7bc9fe95291e256cefc362f493ae327617760e7a94b20",
+  "planner/resource_labels.py": "f41d67bcadcb28ae191fbc8524d01d8a593cb2579f35ed295f4daa7c4da24156",
+  "planner/constraints.py": "736d7546990732d5caf3d70f19692d6c3d17e49e19dc8a5b724f1a0995f481b8",
+  "planner/experiment_gate.py": "ccc45795b390fc1bf87b0b2953e0fdd266e7838a637ff34df96716353b5365eb",
+  "evaluation/stage10d_anchors.py": "c091f02a946dc2bf38902975f1bbd0dea04134138770e85cadb43835a4e78152",
+  "evaluation/path_validity.py": "1ee9325ec1131e2399fe4a09c93d6228aff0f48f1730187671bfac9696ebbd0d",
+  "evaluation/resource_exact_reference.py": "13c17482e02530634c2b583b5b7477b4f394036174907ee0ce50799d98c6a452",
+  "configs/default.yaml": "6ed3b63c6c46d828f5bee84eea3d3301cb0b848f510f8586c50adfe2551a004b",
+  "configs/final_path_planner.yaml": "4b3c4c901c4a6f692d32b2b933f9b8bb84f8255e064155bf5da84df1b280ff88",
+  "docs/STAGE13C_FULL_LEG_BATTERY_CONTRACT.md": "95179f35c685ae6ebc734fc6137c3de6db97b9abcff337bf6a10bea3c947edea",
+  "docs/STAGE13B_ENERGY_FEASIBILITY_BOUND_AUDIT.md": "adda6af669bb975afefcbc8342bfddef9b9f2ae01641fb2458c73d9ecfdefdc3",
+  "docs/STAGE12B_RESOURCE_INACTIVITY_CERTIFICATE.md": "c0ee25854561db901b007fffbb897063a023a1a046bf897a1e4bd8522851b8a8"
+ },
+ "sha256": "ab705deedb07a2c0cd4ef203d094e81ef5b54860ded2009469b9c0737808d27e"
+}

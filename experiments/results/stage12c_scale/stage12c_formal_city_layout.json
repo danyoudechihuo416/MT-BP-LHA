@@ -1,0 +1,63 @@
+{
+ "stage": "12-C Part D: formal city experiment layout",
+ "status": "PREPARED, NOT EXECUTED -- no allocator comparison was run",
+ "scientific_question": "Does the Transformer allocator's balance / timeliness / energy trade-off, observed in the corrected synthetic Stage 11-C1R, persist across three geographically and morphologically distinct urban environments driven by real geospatial data?",
+ "not_the_question": [
+  "which city is easiest",
+  "can the planner draw a path"
+ ],
+ "extent_m": 900.0,
+ "extent_rationale": "largest extent eligible under the frozen Stage 12-C rule; 1200 m failed probe completion at 0.822 < 0.90",
+ "subareas_per_city": 5,
+ "subarea_rule": "the frozen Stage 12-C rule: city centre plus 1500 m N/E/S/W in the city's own UTM metres",
+ "why_subareas_not_one_big_map": "five independent subareas give replication, per-city variance and a paired structure; one monolithic map gives a single sample per city and cannot support an interval or a paired test",
+ "arms": [
+  {
+   "id": "S1",
+   "allocator": "transformer",
+   "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt"
+  },
+  {
+   "id": "S2",
+   "allocator": "greedy_nearest"
+  }
+ ],
+ "planner": "the FROZEN stage10-final-classical-planner; the Stage 12-B screen is NOT adopted and is not used in the formal run",
+ "pairing": "both arms on one shared scenario build per ordinal",
+ "metrics": {
+  "source": "the corrected Stage 11-M definitions",
+  "primary": [
+   "task_completion_rate_assigned",
+   "attempt_success_rate",
+   "total operational energy",
+   "energy per delivered task, with its numerator stated",
+   "energy_per_assigned_task_wh",
+   "average delivery time",
+   "makespan",
+   "deadline violations",
+   "workload imbalance",
+   "allocator runtime",
+   "planner runtime",
+   "path validity, only if measured"
+  ],
+  "forbidden": "the ambiguous historical `delivery_rate` is NOT a primary cross-allocator metric -- it divides by missions ATTEMPTED, which each arm controls"
+ },
+ "still_to_freeze_before_any_run": [
+  "scenarios per subarea",
+  "fleet sizes and task counts",
+  "battery rule",
+  "seeds and a fresh formal split",
+  "the three energy-per-task numerators (per assigned / per delivered / per successful mission)",
+  "real-city task and depot placement, which is still INTERFACE ONLY"
+ ],
+ "budget_projection": {
+  "median_screen_probe_s_at_900m": 21.1,
+  "worst_observed_probe_s": 118.9,
+  "note": "a paired mission is 2 arms x 2 legs; import and allocator time are additional. Measured with the screen -- the frozen v1 planner will differ and must be re-profiled before the formal budget is committed."
+ },
+ "blockers_remaining": [
+  "planner v2 is NOT promoted, so the formal run uses v1",
+  "v1's own feasibility at 900 m was not profiled (the profile used the screen); this must be measured before committing a budget",
+  "task/depot generation for real cities does not exist yet"
+ ]
+}

@@ -1,0 +1,2694 @@
+{
+ "pins": {
+  "feature_schema_v2": "5f874d3c6c22cb5f",
+  "teacher_protocol": "c564c3cf058d00a1",
+  "dataset_manifest": "b1c26a8c9f711be9",
+  "city_split": "6e35d8f6f6c4f366",
+  "pre_training_freeze_commit": "cf4d815"
+ },
+ "per_city": {
+  "chongqing": {
+   "A_scenarios": 600,
+   "B_examples": {
+    "uav_task_pairs": 72000,
+    "allocation_decisions": 12000,
+    "uavs_per_scenario": 6,
+    "tasks_per_scenario": 20
+   },
+   "C_teacher_legs": {
+    "distinct_legs": 48000,
+    "reachable": 47712,
+    "unreachable_in_relaxation": 288,
+    "terminal_unresolvable": 0
+   },
+   "D_no_path": {
+    "count": 288,
+    "note": "the teacher's only no-path channel is a COMPLETED, uncapped reverse Dijkstra, recorded as unreachable_in_relaxation"
+   },
+   "E_budget_exhausted": {
+    "count": 0,
+    "note": "no source in this pipeline can emit one: build_reverse_energy runs with budget=None and no forward capped search is run. Never read as infeasible."
+   },
+   "F_label_distribution": {
+    "assigned_tasks": 11978,
+    "unassigned_tasks": 22,
+    "fully_assigned_scenarios": 578,
+    "feasible_scenarios": 578,
+    "task_order_min": -1,
+    "task_order_max": 6
+   },
+   "G_tasks_per_uav": {
+    "n": 3600,
+    "min": 0.0,
+    "p05": 3.0,
+    "median": 3.0,
+    "p95": 4.0,
+    "max": 7.0,
+    "mean": 3.3272222222222223,
+    "std": 0.5922021572585905
+   },
+   "H_teacher_objective": {
+    "n": 600,
+    "min": 443.4469797890131,
+    "p05": 500.8212733777985,
+    "median": 552.1388262292204,
+    "p95": 696.701905706311,
+    "max": 1542.6668741705946,
+    "mean": 595.3713233946223,
+    "std": 189.90677397163935
+   },
+   "I_E_rev_energy_wh": {
+    "n": 600,
+    "min": 8.298454456639147,
+    "p05": 9.315264203820783,
+    "median": 11.066316589301714,
+    "p95": 12.709211987545771,
+    "max": 14.428686950942813,
+    "mean": 11.053680793581915,
+    "std": 1.0246759114277717
+   },
+   "J_scenario_inputs": {
+    "payload_kg": {
+     "n": 12000,
+     "min": 0.5000452399253845,
+     "p05": 0.7208859860897064,
+     "median": 2.7531524896621704,
+     "p95": 4.79467134475708,
+     "max": 4.999198913574219,
+     "mean": 2.755385385448734,
+     "std": 1.3044265061099205
+    },
+    "release_time_s": {
+     "n": 12000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "deadline_s": {
+     "n": 12000,
+     "min": 900.0,
+     "p05": 900.0,
+     "median": 900.0,
+     "p95": 900.0,
+     "max": 900.0,
+     "mean": 900.0,
+     "std": 0.0
+    },
+    "uav_soc": {
+     "n": 3600,
+     "min": 1.0,
+     "p05": 1.0,
+     "median": 1.0,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "distance_to_home_m": {
+     "n": 3600,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "K_geometry_features": {
+    "horizontal_distance_norm": {
+     "n": 72000,
+     "min": 0.0005103201838210225,
+     "p05": 0.07467996701598169,
+     "median": 0.277931272983551,
+     "p95": 0.4869453057646753,
+     "max": 0.6600189208984375,
+     "mean": 0.278664179173822,
+     "std": 0.12955402926225082
+    },
+    "euclidean_distance_norm": {
+     "n": 72000,
+     "min": 0.028023051097989082,
+     "p05": 0.07840569838881496,
+     "median": 0.265026718378067,
+     "p95": 0.4621052011847498,
+     "max": 0.6360833048820496,
+     "mean": 0.266824636784615,
+     "std": 0.12077166090997488
+    },
+    "signed_altitude_difference_agl_norm": {
+     "n": 72000,
+     "min": 0.07500000298023224,
+     "p05": 0.07500000298023224,
+     "median": 0.10941644757986069,
+     "p95": 0.11999999731779099,
+     "max": 0.11999999731779099,
+     "mean": 0.10290880128741264,
+     "std": 0.016319235546067686
+    },
+    "climb_demand_ratio": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.1365659385919571,
+     "p95": 0.5386714428663256,
+     "max": 3.223092555999756,
+     "mean": 0.1956800786486085,
+     "std": 0.2307407977883257
+    },
+    "descent_demand_ratio": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0394547713920475,
+     "max": 0.431659996509552,
+     "mean": 0.008214529266835295,
+     "std": 0.03817324742386081
+    },
+    "travel_time_proxy_norm": {
+     "n": 72000,
+     "min": 0.0019472556887194514,
+     "p05": 0.005229454045183957,
+     "median": 0.01770228147506714,
+     "p95": 0.030860186927020555,
+     "max": 0.04169292747974396,
+     "mean": 0.01781275571969551,
+     "std": 0.008064498561807028
+    },
+    "energy_proxy_ratio": {
+     "n": 72000,
+     "min": 0.0018526846542954445,
+     "p05": 0.005612899968400598,
+     "median": 0.012813776265829802,
+     "p95": 0.02286524241790176,
+     "max": 0.04609149694442749,
+     "mean": 0.013319583560635995,
+     "std": 0.0055414672689956266
+    },
+    "projected_wind_proxy": {
+     "n": 72000,
+     "min": -1.012251853942871,
+     "p05": -0.7910125821828842,
+     "median": 0.009373612701892853,
+     "p95": 0.8121354788541797,
+     "max": 0.9630627632141113,
+     "mean": 0.006752421502313496,
+     "std": 0.5193922857676068
+    },
+    "corridor_terrain_relief_norm": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.03514019772410393,
+     "p95": 0.1756221055984497,
+     "max": 0.41131842136383057,
+     "mean": 0.05230789401452769,
+     "std": 0.05882990388043621
+    },
+    "corridor_obstructed_fraction": {
+     "n": 72000,
+     "min": 0.125,
+     "p05": 0.5625,
+     "median": 0.8125,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 0.8119322916666667,
+     "std": 0.12908684939378964
+    },
+    "payload_mass_ratio": {
+     "n": 72000,
+     "min": 0.10000905394554138,
+     "p05": 0.14417720586061478,
+     "median": 0.5506304800510406,
+     "p95": 0.9589342892169955,
+     "max": 0.9998397827148438,
+     "mean": 0.5510770769044757,
+     "std": 0.260885300949953
+    },
+    "dynamic_egress_block_fraction": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.4391544118524561,
+     "max": 1.0,
+     "mean": 0.1053650900690506,
+     "std": 0.1831155320398912
+    },
+    "dynamic_corridor_block_fraction": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.1875,
+     "p95": 0.6875,
+     "max": 1.0,
+     "mean": 0.22472916666666667,
+     "std": 0.23741718311193394
+    }
+   },
+   "K2_dynamic_state_prevalence": {
+    "pairs": 72000,
+    "egress_gt_0_fraction": 0.33416666666666667,
+    "egress_eq_1_fraction": 0.004166666666666667,
+    "corridor_gt_0_fraction": 0.688875,
+    "scenarios_with_a_fully_sealed_uav_fraction": 0.008333333333333333,
+    "scenarios": 600,
+    "status": "DESCRIPTIVE ONLY -- no resampling, no rebalancing"
+   },
+   "K3_operational_blockage": {
+    "scenarios_with_a_blocked_depot": 5,
+    "depots_that_can_leave_total": 1195,
+    "depots_total": 1200,
+    "note": "Decision B: a swept-mask blockage is an OPERATIONAL OUTCOME recorded as a label. It rejects nothing, and no depot was redrawn because of it."
+   },
+   "L_agl": {
+    "uav_agl_m": {
+     "n": 3600,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 5.0,
+     "p95": 5.0,
+     "max": 5.0,
+     "mean": 5.0,
+     "std": 0.0
+    },
+    "task_agl_m": {
+     "n": 12000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 35.0,
+     "p95": 35.0,
+     "max": 35.0,
+     "mean": 35.0,
+     "std": 0.0
+    },
+    "uav_absolute_z_m": {
+     "n": 3600,
+     "min": 173.0,
+     "p05": 173.0,
+     "median": 266.1128845214844,
+     "p95": 328.65167236328125,
+     "max": 336.8946228027344,
+     "mean": 260.3852244949341,
+     "std": 48.865384337743116
+    },
+    "task_absolute_z_m": {
+     "n": 12000,
+     "min": 203.0,
+     "p05": 203.0,
+     "median": 295.7231903076172,
+     "p95": 358.60870361328125,
+     "max": 398.5615539550781,
+     "mean": 290.2826787516276,
+     "std": 49.636349574066465
+    }
+   },
+   "expert_effort": {
+    "iterations": {
+     "n": 600,
+     "min": 1500.0,
+     "p05": 1500.0,
+     "median": 1501.0,
+     "p95": 1502.0,
+     "max": 1502.0,
+     "mean": 1501.0483333333334,
+     "std": 0.4033161153349676
+    },
+    "accepted_moves": {
+     "n": 600,
+     "min": 1.0,
+     "p05": 3.0,
+     "median": 7.0,
+     "p95": 19.0,
+     "max": 28.0,
+     "mean": 9.093333333333334,
+     "std": 5.204929287597372
+    }
+   },
+   "split": "train"
+  },
+  "shanghai": {
+   "A_scenarios": 600,
+   "B_examples": {
+    "uav_task_pairs": 72000,
+    "allocation_decisions": 12000,
+    "uavs_per_scenario": 6,
+    "tasks_per_scenario": 20
+   },
+   "C_teacher_legs": {
+    "distinct_legs": 48000,
+    "reachable": 47768,
+    "unreachable_in_relaxation": 232,
+    "terminal_unresolvable": 0
+   },
+   "D_no_path": {
+    "count": 232,
+    "note": "the teacher's only no-path channel is a COMPLETED, uncapped reverse Dijkstra, recorded as unreachable_in_relaxation"
+   },
+   "E_budget_exhausted": {
+    "count": 0,
+    "note": "no source in this pipeline can emit one: build_reverse_energy runs with budget=None and no forward capped search is run. Never read as infeasible."
+   },
+   "F_label_distribution": {
+    "assigned_tasks": 11942,
+    "unassigned_tasks": 58,
+    "fully_assigned_scenarios": 551,
+    "feasible_scenarios": 551,
+    "task_order_min": -1,
+    "task_order_max": 4
+   },
+   "G_tasks_per_uav": {
+    "n": 3600,
+    "min": 1.0,
+    "p05": 3.0,
+    "median": 3.0,
+    "p95": 4.0,
+    "max": 5.0,
+    "mean": 3.317222222222222,
+    "std": 0.5611823387134975
+   },
+   "H_teacher_objective": {
+    "n": 600,
+    "min": 450.9369514234088,
+    "p05": 477.8199925489207,
+    "median": 545.3045632219494,
+    "p95": 1630.4497777226434,
+    "max": 3641.4761203615053,
+    "mean": 659.423034185925,
+    "std": 372.8077482639245
+   },
+   "I_E_rev_energy_wh": {
+    "n": 600,
+    "min": 8.082447527529766,
+    "p05": 8.74754581354849,
+    "median": 10.65758815470133,
+    "p95": 15.671385494258548,
+    "max": 18.56557752817943,
+    "mean": 11.253725536527538,
+    "std": 2.1272283534527245
+   },
+   "J_scenario_inputs": {
+    "payload_kg": {
+     "n": 12000,
+     "min": 0.5009070634841919,
+     "p05": 0.7159521132707596,
+     "median": 2.7290260791778564,
+     "p95": 4.768034791946411,
+     "max": 4.999992847442627,
+     "mean": 2.734015954658389,
+     "std": 1.298623968197477
+    },
+    "release_time_s": {
+     "n": 12000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "deadline_s": {
+     "n": 12000,
+     "min": 900.0,
+     "p05": 900.0,
+     "median": 900.0,
+     "p95": 900.0,
+     "max": 900.0,
+     "mean": 900.0,
+     "std": 0.0
+    },
+    "uav_soc": {
+     "n": 3600,
+     "min": 1.0,
+     "p05": 1.0,
+     "median": 1.0,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "distance_to_home_m": {
+     "n": 3600,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "K_geometry_features": {
+    "horizontal_distance_norm": {
+     "n": 72000,
+     "min": 0.0014958975370973349,
+     "p05": 0.07623944692313672,
+     "median": 0.275476336479187,
+     "p95": 0.48873719573020935,
+     "max": 0.6585293412208557,
+     "mean": 0.27882649223089295,
+     "std": 0.12975558459729458
+    },
+    "euclidean_distance_norm": {
+     "n": 72000,
+     "min": 0.03416798636317253,
+     "p05": 0.0814076252281666,
+     "median": 0.2688426375389099,
+     "p95": 0.474291552603245,
+     "max": 0.6383703947067261,
+     "mean": 0.27294681607823196,
+     "std": 0.12369890514186316
+    },
+    "signed_altitude_difference_agl_norm": {
+     "n": 72000,
+     "min": 0.13636364042758942,
+     "p05": 0.13636364042758942,
+     "median": 0.13636364042758942,
+     "p95": 0.13636364042758942,
+     "max": 0.13636364042758942,
+     "mean": 0.13636364042758942,
+     "std": 0.0
+    },
+    "climb_demand_ratio": {
+     "n": 72000,
+     "min": 0.05003196746110916,
+     "p05": 0.07216685637831688,
+     "median": 0.12889975309371948,
+     "p95": 0.46146317571401596,
+     "max": 3.011775016784668,
+     "mean": 0.18796217385291433,
+     "std": 0.21456822383380678
+    },
+    "descent_demand_ratio": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "travel_time_proxy_norm": {
+     "n": 72000,
+     "min": 0.0022186015266925097,
+     "p05": 0.005285973963327707,
+     "median": 0.0174565352499485,
+     "p95": 0.03079677894711496,
+     "max": 0.04145077243447304,
+     "mean": 0.017723028761955598,
+     "std": 0.008032038200051913
+    },
+    "energy_proxy_ratio": {
+     "n": 72000,
+     "min": 0.004228677600622177,
+     "p05": 0.005855728639289737,
+     "median": 0.01258198032155633,
+     "p95": 0.0219398663379252,
+     "max": 0.0321992002427578,
+     "mean": 0.012995597764733248,
+     "std": 0.005052694080147245
+    },
+    "projected_wind_proxy": {
+     "n": 72000,
+     "min": -0.931132972240448,
+     "p05": -0.810513824224472,
+     "median": -0.021453484892845154,
+     "p95": 0.820861202478409,
+     "max": 0.9321280717849731,
+     "mean": -0.010984074350461014,
+     "std": 0.5438669473363097
+    },
+    "corridor_terrain_relief_norm": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0021950886584818363,
+     "p95": 0.011269412236288195,
+     "max": 0.021190987899899483,
+     "mean": 0.0032611817520896203,
+     "std": 0.003498454194733768
+    },
+    "corridor_obstructed_fraction": {
+     "n": 72000,
+     "min": 0.6875,
+     "p05": 0.75,
+     "median": 0.8125,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 0.8207213541666667,
+     "std": 0.08271291472768666
+    },
+    "payload_mass_ratio": {
+     "n": 72000,
+     "min": 0.10018141567707062,
+     "p05": 0.1431904226541519,
+     "median": 0.5458052158355713,
+     "p95": 0.9536069571971897,
+     "max": 0.9999985098838806,
+     "mean": 0.5468031911725799,
+     "std": 0.2597247937479829
+    },
+    "dynamic_egress_block_fraction": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.6470588445663452,
+     "max": 0.8823529481887817,
+     "mean": 0.14637764524668456,
+     "std": 0.23480060312531417
+    },
+    "dynamic_corridor_block_fraction": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0625,
+     "p95": 0.5625,
+     "max": 0.875,
+     "mean": 0.14830729166666667,
+     "std": 0.19146603906045132
+    }
+   },
+   "K2_dynamic_state_prevalence": {
+    "pairs": 72000,
+    "egress_gt_0_fraction": 0.37666666666666665,
+    "egress_eq_1_fraction": 0.0,
+    "corridor_gt_0_fraction": 0.5352083333333333,
+    "scenarios_with_a_fully_sealed_uav_fraction": 0.0,
+    "scenarios": 600,
+    "status": "DESCRIPTIVE ONLY -- no resampling, no rebalancing"
+   },
+   "K3_operational_blockage": {
+    "scenarios_with_a_blocked_depot": 0,
+    "depots_that_can_leave_total": 1200,
+    "depots_total": 1200,
+    "note": "Decision B: a swept-mask blockage is an OPERATIONAL OUTCOME recorded as a label. It rejects nothing, and no depot was redrawn because of it."
+   },
+   "L_agl": {
+    "uav_agl_m": {
+     "n": 3600,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 5.0,
+     "p95": 5.0,
+     "max": 5.0,
+     "mean": 5.0,
+     "std": 0.0
+    },
+    "task_agl_m": {
+     "n": 12000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 35.0,
+     "p95": 35.0,
+     "max": 35.0,
+     "mean": 35.0,
+     "std": 0.0
+    },
+    "uav_absolute_z_m": {
+     "n": 3600,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 6.390901565551758,
+     "p95": 8.873430252075195,
+     "max": 9.328725814819336,
+     "mean": 6.431040153900782,
+     "std": 1.2536629956680987
+    },
+    "task_absolute_z_m": {
+     "n": 12000,
+     "min": 34.987815856933594,
+     "p05": 35.0,
+     "median": 36.40577697753906,
+     "p95": 38.8880126953125,
+     "max": 39.95878601074219,
+     "mean": 36.507748412768045,
+     "std": 1.3056203658173513
+    }
+   },
+   "expert_effort": {
+    "iterations": {
+     "n": 600,
+     "min": 1500.0,
+     "p05": 1500.0,
+     "median": 1501.0,
+     "p95": 1502.0,
+     "max": 1502.0,
+     "mean": 1501.0533333333333,
+     "std": 0.39220176213553937
+    },
+    "accepted_moves": {
+     "n": 600,
+     "min": 1.0,
+     "p05": 3.0,
+     "median": 9.0,
+     "p95": 19.0,
+     "max": 31.0,
+     "mean": 9.311666666666667,
+     "std": 4.938069517084137
+    }
+   },
+   "split": "train"
+  },
+  "shenzhen": {
+   "A_scenarios": 600,
+   "B_examples": {
+    "uav_task_pairs": 72000,
+    "allocation_decisions": 12000,
+    "uavs_per_scenario": 6,
+    "tasks_per_scenario": 20
+   },
+   "C_teacher_legs": {
+    "distinct_legs": 48000,
+    "reachable": 45668,
+    "unreachable_in_relaxation": 2332,
+    "terminal_unresolvable": 0
+   },
+   "D_no_path": {
+    "count": 2332,
+    "note": "the teacher's only no-path channel is a COMPLETED, uncapped reverse Dijkstra, recorded as unreachable_in_relaxation"
+   },
+   "E_budget_exhausted": {
+    "count": 0,
+    "note": "no source in this pipeline can emit one: build_reverse_energy runs with budget=None and no forward capped search is run. Never read as infeasible."
+   },
+   "F_label_distribution": {
+    "assigned_tasks": 11816,
+    "unassigned_tasks": 184,
+    "fully_assigned_scenarios": 450,
+    "feasible_scenarios": 450,
+    "task_order_min": -1,
+    "task_order_max": 6
+   },
+   "G_tasks_per_uav": {
+    "n": 3600,
+    "min": 0.0,
+    "p05": 1.0,
+    "median": 3.0,
+    "p95": 5.0,
+    "max": 7.0,
+    "mean": 3.2822222222222224,
+    "std": 1.1386227331276422
+   },
+   "H_teacher_objective": {
+    "n": 600,
+    "min": 446.15902282405966,
+    "p05": 501.4141250687451,
+    "median": 607.6612160305409,
+    "p95": 1677.044619298656,
+    "max": 20000.0,
+    "mean": 931.8065535795254,
+    "std": 933.3971375313806
+   },
+   "I_E_rev_energy_wh": {
+    "n": 599,
+    "min": 8.475069709363108,
+    "p05": 9.272960080058386,
+    "median": 11.490859420897555,
+    "p95": 15.217203622921016,
+    "max": 17.939835256013424,
+    "mean": 11.854083607653065,
+    "std": 1.8972935188221145
+   },
+   "J_scenario_inputs": {
+    "payload_kg": {
+     "n": 12000,
+     "min": 0.5002039670944214,
+     "p05": 0.7245930343866348,
+     "median": 2.751059889793396,
+     "p95": 4.789107823371887,
+     "max": 4.998846530914307,
+     "mean": 2.752591008916497,
+     "std": 1.303312298138887
+    },
+    "release_time_s": {
+     "n": 12000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "deadline_s": {
+     "n": 12000,
+     "min": 900.0,
+     "p05": 900.0,
+     "median": 900.0,
+     "p95": 900.0,
+     "max": 900.0,
+     "mean": 900.0,
+     "std": 0.0
+    },
+    "uav_soc": {
+     "n": 3600,
+     "min": 1.0,
+     "p05": 1.0,
+     "median": 1.0,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "distance_to_home_m": {
+     "n": 3600,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "K_geometry_features": {
+    "horizontal_distance_norm": {
+     "n": 72000,
+     "min": 0.0020412560552358627,
+     "p05": 0.07490164637565615,
+     "median": 0.2785850614309311,
+     "p95": 0.4875165104866028,
+     "max": 0.6575680375099182,
+     "mean": 0.28028249432169833,
+     "std": 0.13000334058340832
+    },
+    "euclidean_distance_norm": {
+     "n": 72000,
+     "min": 0.03292164206504822,
+     "p05": 0.07990862838923932,
+     "median": 0.2708980590105057,
+     "p95": 0.4715423941612244,
+     "max": 0.6358267068862915,
+     "mean": 0.27343284283842273,
+     "std": 0.12350848759383928
+    },
+    "signed_altitude_difference_agl_norm": {
+     "n": 72000,
+     "min": 0.125,
+     "p05": 0.125,
+     "median": 0.1304347813129425,
+     "p95": 0.13636364042758942,
+     "max": 0.13636364042758942,
+     "mean": 0.12961133072773615,
+     "std": 0.003876352259592554
+    },
+    "climb_demand_ratio": {
+     "n": 72000,
+     "min": 0.03482117876410484,
+     "p05": 0.06800462119281292,
+     "median": 0.1278751939535141,
+     "p95": 0.4737591505050665,
+     "max": 3.099390745162964,
+     "mean": 0.1878030633359837,
+     "std": 0.21971392810276083
+    },
+    "descent_demand_ratio": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "travel_time_proxy_norm": {
+     "n": 72000,
+     "min": 0.002150432439520955,
+     "p05": 0.005201510456390679,
+     "median": 0.017648140899837017,
+     "p95": 0.03071759659796955,
+     "max": 0.04140632227063179,
+     "mean": 0.01781545623773127,
+     "std": 0.00804620460346452
+    },
+    "energy_proxy_ratio": {
+     "n": 72000,
+     "min": 0.0032520052045583725,
+     "p05": 0.00581217419821769,
+     "median": 0.012674221768975258,
+     "p95": 0.021826125774532572,
+     "max": 0.032918792217969894,
+     "mean": 0.013067614350885074,
+     "std": 0.0050512898864581044
+    },
+    "projected_wind_proxy": {
+     "n": 72000,
+     "min": -0.9413013458251953,
+     "p05": -0.7412676602602005,
+     "median": -0.014913545921444893,
+     "p95": 0.7466105401515964,
+     "max": 0.9378899931907654,
+     "mean": -0.010197754110061926,
+     "std": 0.4835033550188696
+    },
+    "corridor_terrain_relief_norm": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.001553469686768949,
+     "median": 0.00924926158040762,
+     "p95": 0.036860291287302976,
+     "max": 0.09718063473701477,
+     "mean": 0.013247092240981376,
+     "std": 0.012016862220450399
+    },
+    "corridor_obstructed_fraction": {
+     "n": 72000,
+     "min": 0.5,
+     "p05": 0.6875,
+     "median": 0.8125,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 0.8249479166666667,
+     "std": 0.10645200109592298
+    },
+    "payload_mass_ratio": {
+     "n": 72000,
+     "min": 0.10004079341888428,
+     "p05": 0.14491861835122108,
+     "median": 0.5502119660377502,
+     "p95": 0.9578215658664706,
+     "max": 0.9997693300247192,
+     "mean": 0.5505182018068929,
+     "std": 0.26066245975548796
+    },
+    "dynamic_egress_block_fraction": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.8823529481887817,
+     "max": 1.0,
+     "mean": 0.19521621228816607,
+     "std": 0.29726821442680934
+    },
+    "dynamic_corridor_block_fraction": {
+     "n": 72000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.125,
+     "p95": 0.625,
+     "max": 1.0,
+     "mean": 0.17752864583333333,
+     "std": 0.21146735726781307
+    }
+   },
+   "K2_dynamic_state_prevalence": {
+    "pairs": 72000,
+    "egress_gt_0_fraction": 0.38166666666666665,
+    "egress_eq_1_fraction": 0.035,
+    "corridor_gt_0_fraction": 0.596375,
+    "scenarios_with_a_fully_sealed_uav_fraction": 0.06833333333333333,
+    "scenarios": 600,
+    "status": "DESCRIPTIVE ONLY -- no resampling, no rebalancing"
+   },
+   "K3_operational_blockage": {
+    "scenarios_with_a_blocked_depot": 31,
+    "depots_that_can_leave_total": 1168,
+    "depots_total": 1200,
+    "note": "Decision B: a swept-mask blockage is an OPERATIONAL OUTCOME recorded as a label. It rejects nothing, and no depot was redrawn because of it."
+   },
+   "L_agl": {
+    "uav_agl_m": {
+     "n": 3600,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 5.0,
+     "p95": 5.0,
+     "max": 5.0,
+     "mean": 5.0,
+     "std": 0.0
+    },
+    "task_agl_m": {
+     "n": 12000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 35.0,
+     "p95": 35.0,
+     "max": 35.0,
+     "mean": 35.0,
+     "std": 0.0
+    },
+    "uav_absolute_z_m": {
+     "n": 3600,
+     "min": 8.444709777832031,
+     "p05": 10.582454681396484,
+     "median": 16.380645751953125,
+     "p95": 31.634519863128535,
+     "max": 43.61188507080078,
+     "mean": 18.787210371494293,
+     "std": 7.063492947948024
+    },
+    "task_absolute_z_m": {
+     "n": 12000,
+     "min": 37.89549255371094,
+     "p05": 40.23124389648437,
+     "median": 46.80469512939453,
+     "p95": 61.61184768676757,
+     "max": 75.05462646484375,
+     "mean": 48.810032243410745,
+     "std": 7.024120378317575
+    }
+   },
+   "expert_effort": {
+    "iterations": {
+     "n": 600,
+     "min": 0.0,
+     "p05": 1500.0,
+     "median": 1501.0,
+     "p95": 1502.0,
+     "max": 1502.0,
+     "mean": 1498.5316666666668,
+     "std": 61.22966871179002
+    },
+    "accepted_moves": {
+     "n": 600,
+     "min": 0.0,
+     "p05": 3.950000000000003,
+     "median": 8.0,
+     "p95": 19.0,
+     "max": 34.0,
+     "mean": 9.258333333333333,
+     "std": 5.244832112555072
+    }
+   },
+   "split": "train"
+  },
+  "guangzhou": {
+   "A_scenarios": 200,
+   "B_examples": {
+    "uav_task_pairs": 24000,
+    "allocation_decisions": 4000,
+    "uavs_per_scenario": 6,
+    "tasks_per_scenario": 20
+   },
+   "C_teacher_legs": {
+    "distinct_legs": 16000,
+    "reachable": 15864,
+    "unreachable_in_relaxation": 136,
+    "terminal_unresolvable": 0
+   },
+   "D_no_path": {
+    "count": 136,
+    "note": "the teacher's only no-path channel is a COMPLETED, uncapped reverse Dijkstra, recorded as unreachable_in_relaxation"
+   },
+   "E_budget_exhausted": {
+    "count": 0,
+    "note": "no source in this pipeline can emit one: build_reverse_energy runs with budget=None and no forward capped search is run. Never read as infeasible."
+   },
+   "F_label_distribution": {
+    "assigned_tasks": 3986,
+    "unassigned_tasks": 14,
+    "fully_assigned_scenarios": 187,
+    "feasible_scenarios": 187,
+    "task_order_min": -1,
+    "task_order_max": 7
+   },
+   "G_tasks_per_uav": {
+    "n": 1200,
+    "min": 0.0,
+    "p05": 3.0,
+    "median": 3.0,
+    "p95": 4.0,
+    "max": 8.0,
+    "mean": 3.3216666666666668,
+    "std": 0.6866808250967515
+   },
+   "H_teacher_objective": {
+    "n": 200,
+    "min": 469.93340882069845,
+    "p05": 516.3572363686416,
+    "median": 585.1615961623752,
+    "p95": 1534.0998335389977,
+    "max": 2504.6189824262647,
+    "mean": 667.5567584243591,
+    "std": 287.34344659075254
+   },
+   "I_E_rev_energy_wh": {
+    "n": 200,
+    "min": 8.431609693398823,
+    "p05": 9.54561998083108,
+    "median": 11.40689327168688,
+    "p95": 14.82300879575227,
+    "max": 17.29938393583284,
+    "mean": 11.78720331973812,
+    "std": 1.6308237220414348
+   },
+   "J_scenario_inputs": {
+    "payload_kg": {
+     "n": 4000,
+     "min": 0.5015120506286621,
+     "p05": 0.7082983314990998,
+     "median": 2.724066972732544,
+     "p95": 4.784491753578185,
+     "max": 4.996890544891357,
+     "mean": 2.730711326807737,
+     "std": 1.3018580167953437
+    },
+    "release_time_s": {
+     "n": 4000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "deadline_s": {
+     "n": 4000,
+     "min": 900.0,
+     "p05": 900.0,
+     "median": 900.0,
+     "p95": 900.0,
+     "max": 900.0,
+     "mean": 900.0,
+     "std": 0.0
+    },
+    "uav_soc": {
+     "n": 1200,
+     "min": 1.0,
+     "p05": 1.0,
+     "median": 1.0,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "distance_to_home_m": {
+     "n": 1200,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "K_geometry_features": {
+    "horizontal_distance_norm": {
+     "n": 24000,
+     "min": 0.002542471745982766,
+     "p05": 0.07599256485700608,
+     "median": 0.27560652792453766,
+     "p95": 0.4908948376774786,
+     "max": 0.656248152256012,
+     "mean": 0.27960046144158696,
+     "std": 0.1304752467101626
+    },
+    "euclidean_distance_norm": {
+     "n": 24000,
+     "min": 0.03295399248600006,
+     "p05": 0.08071387447416782,
+     "median": 0.26751843094825745,
+     "p95": 0.47312742620706555,
+     "max": 0.6303358674049377,
+     "mean": 0.27190502630360425,
+     "std": 0.12354470173767491
+    },
+    "signed_altitude_difference_agl_norm": {
+     "n": 24000,
+     "min": 0.10000000149011612,
+     "p05": 0.10000000149011612,
+     "median": 0.1304347813129425,
+     "p95": 0.13636364042758942,
+     "max": 0.13636364042758942,
+     "mean": 0.12546739157289266,
+     "std": 0.01178905382995305
+    },
+    "climb_demand_ratio": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.049405114352703096,
+     "median": 0.1253732293844223,
+     "p95": 0.4845526307821271,
+     "max": 3.1379756927490234,
+     "mean": 0.18348612530284528,
+     "std": 0.21801781485330124
+    },
+    "descent_demand_ratio": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.13009881973266602,
+     "mean": 0.0009289545641404402,
+     "std": 0.007605888569496968
+    },
+    "travel_time_proxy_norm": {
+     "n": 24000,
+     "min": 0.0021460307762026787,
+     "p05": 0.005261969589628279,
+     "median": 0.017475332133471966,
+     "p95": 0.0309573515318334,
+     "max": 0.04140248894691467,
+     "mean": 0.017776975988643244,
+     "std": 0.008077843747153703
+    },
+    "energy_proxy_ratio": {
+     "n": 24000,
+     "min": 0.0029855729080736637,
+     "p05": 0.00569590104278177,
+     "median": 0.012554333079606295,
+     "p95": 0.021840494312345974,
+     "max": 0.03267913684248924,
+     "mean": 0.012974594003695529,
+     "std": 0.0050973348083628075
+    },
+    "projected_wind_proxy": {
+     "n": 24000,
+     "min": -0.9475855231285095,
+     "p05": -0.7833978146314621,
+     "median": -0.05001434125006199,
+     "p95": 0.7570715278387067,
+     "max": 0.9916761517524719,
+     "mean": -0.022870395837538127,
+     "std": 0.4889716305571094
+    },
+    "corridor_terrain_relief_norm": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.001014915981795639,
+     "median": 0.015547137707471848,
+     "p95": 0.13008061796426762,
+     "max": 0.25585126876831055,
+     "mean": 0.028638915082143286,
+     "std": 0.03993298696339694
+    },
+    "corridor_obstructed_fraction": {
+     "n": 24000,
+     "min": 0.1875,
+     "p05": 0.6875,
+     "median": 0.875,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 0.86109375,
+     "std": 0.12161018907121846
+    },
+    "payload_mass_ratio": {
+     "n": 24000,
+     "min": 0.10030240565538406,
+     "p05": 0.14165966883301737,
+     "median": 0.5448133945465088,
+     "p95": 0.956898340582847,
+     "max": 0.9993780851364136,
+     "mean": 0.5461422656755894,
+     "std": 0.26037160292687384
+    },
+    "dynamic_egress_block_fraction": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.5714285969734192,
+     "max": 1.0,
+     "mean": 0.12641481761820614,
+     "std": 0.20720655722655784
+    },
+    "dynamic_corridor_block_fraction": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.125,
+     "p95": 0.6875,
+     "max": 1.0,
+     "mean": 0.2047421875,
+     "std": 0.22774598638387647
+    }
+   },
+   "K2_dynamic_state_prevalence": {
+    "pairs": 24000,
+    "egress_gt_0_fraction": 0.34,
+    "egress_eq_1_fraction": 0.005,
+    "corridor_gt_0_fraction": 0.642,
+    "scenarios_with_a_fully_sealed_uav_fraction": 0.01,
+    "scenarios": 200,
+    "status": "DESCRIPTIVE ONLY -- no resampling, no rebalancing"
+   },
+   "K3_operational_blockage": {
+    "scenarios_with_a_blocked_depot": 1,
+    "depots_that_can_leave_total": 399,
+    "depots_total": 400,
+    "note": "Decision B: a swept-mask blockage is an OPERATIONAL OUTCOME recorded as a label. It rejects nothing, and no depot was redrawn because of it."
+   },
+   "L_agl": {
+    "uav_agl_m": {
+     "n": 1200,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 5.0,
+     "p95": 5.0,
+     "max": 5.0,
+     "mean": 5.0,
+     "std": 0.0
+    },
+    "task_agl_m": {
+     "n": 4000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 35.0,
+     "p95": 35.0,
+     "max": 35.0,
+     "mean": 35.0,
+     "std": 0.0
+    },
+    "uav_absolute_z_m": {
+     "n": 1200,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 15.555391311645508,
+     "p95": 67.05581665039062,
+     "max": 92.2271499633789,
+     "mean": 23.504251968860626,
+     "std": 18.38414443865491
+    },
+    "task_absolute_z_m": {
+     "n": 4000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 45.91264724731445,
+     "p95": 92.79788856506346,
+     "max": 129.88116455078125,
+     "mean": 52.48316349983215,
+     "std": 17.44120110591226
+    }
+   },
+   "expert_effort": {
+    "iterations": {
+     "n": 200,
+     "min": 1500.0,
+     "p05": 1500.0,
+     "median": 1501.0,
+     "p95": 1501.05,
+     "max": 1502.0,
+     "mean": 1500.97,
+     "std": 0.3593048844644336
+    },
+    "accepted_moves": {
+     "n": 200,
+     "min": 2.0,
+     "p05": 3.0,
+     "median": 9.0,
+     "p95": 19.0,
+     "max": 27.0,
+     "mean": 9.255,
+     "std": 4.971918643743077
+    }
+   },
+   "split": "validation"
+  }
+ },
+ "pooled": {
+  "train": {
+   "A_scenarios": 1800,
+   "B_examples": {
+    "uav_task_pairs": 216000,
+    "allocation_decisions": 36000,
+    "uavs_per_scenario": 6,
+    "tasks_per_scenario": 20
+   },
+   "C_teacher_legs": {
+    "distinct_legs": 144000,
+    "reachable": 141148,
+    "unreachable_in_relaxation": 2852,
+    "terminal_unresolvable": 0
+   },
+   "D_no_path": {
+    "count": 2852,
+    "note": "the teacher's only no-path channel is a COMPLETED, uncapped reverse Dijkstra, recorded as unreachable_in_relaxation"
+   },
+   "E_budget_exhausted": {
+    "count": 0,
+    "note": "no source in this pipeline can emit one: build_reverse_energy runs with budget=None and no forward capped search is run. Never read as infeasible."
+   },
+   "F_label_distribution": {
+    "assigned_tasks": 35736,
+    "unassigned_tasks": 264,
+    "fully_assigned_scenarios": 1579,
+    "feasible_scenarios": 1579,
+    "task_order_min": -1,
+    "task_order_max": 6
+   },
+   "G_tasks_per_uav": {
+    "n": 10800,
+    "min": 0.0,
+    "p05": 2.0,
+    "median": 3.0,
+    "p95": 4.0,
+    "max": 7.0,
+    "mean": 3.3088888888888888,
+    "std": 0.8089514627811748
+   },
+   "H_teacher_objective": {
+    "n": 1800,
+    "min": 443.4469797890131,
+    "p05": 491.65594973225404,
+    "median": 561.996251851892,
+    "p95": 1598.6389134032922,
+    "max": 20000.0,
+    "mean": 728.8669703866909,
+    "std": 608.305964348281
+   },
+   "I_E_rev_energy_wh": {
+    "n": 1799,
+    "min": 8.082447527529766,
+    "p05": 9.077512707154504,
+    "median": 11.06684580565406,
+    "p95": 14.938398439668394,
+    "max": 18.56557752817943,
+    "mean": 11.386903768232273,
+    "std": 1.7814545445923804
+   },
+   "J_scenario_inputs": {
+    "payload_kg": {
+     "n": 36000,
+     "min": 0.5000452399253845,
+     "p05": 0.7211252838373184,
+     "median": 2.7444499731063843,
+     "p95": 4.784851884841919,
+     "max": 4.999992847442627,
+     "mean": 2.7473307830078735,
+     "std": 1.3021578883210527
+    },
+    "release_time_s": {
+     "n": 36000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "deadline_s": {
+     "n": 36000,
+     "min": 900.0,
+     "p05": 900.0,
+     "median": 900.0,
+     "p95": 900.0,
+     "max": 900.0,
+     "mean": 900.0,
+     "std": 0.0
+    },
+    "uav_soc": {
+     "n": 10800,
+     "min": 1.0,
+     "p05": 1.0,
+     "median": 1.0,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "distance_to_home_m": {
+     "n": 10800,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "K_geometry_features": {
+    "horizontal_distance_norm": {
+     "n": 216000,
+     "min": 0.0005103201838210225,
+     "p05": 0.07539636269211769,
+     "median": 0.2773934006690979,
+     "p95": 0.487691456079483,
+     "max": 0.6600189208984375,
+     "mean": 0.27925772190880443,
+     "std": 0.12977315490966929
+    },
+    "euclidean_distance_norm": {
+     "n": 216000,
+     "min": 0.028023051097989082,
+     "p05": 0.07991006448864937,
+     "median": 0.2682189643383026,
+     "p95": 0.4696547776460645,
+     "max": 0.6383703947067261,
+     "mean": 0.2710680985670899,
+     "std": 0.12270382808864326
+    },
+    "signed_altitude_difference_agl_norm": {
+     "n": 216000,
+     "min": 0.07500000298023224,
+     "p05": 0.07500000298023224,
+     "median": 0.1304347813129425,
+     "p95": 0.13636364042758942,
+     "max": 0.13636364042758942,
+     "mean": 0.12296125748091274,
+     "std": 0.017390532844800105
+    },
+    "climb_demand_ratio": {
+     "n": 216000,
+     "min": 0.0,
+     "p05": 0.05123517736792565,
+     "median": 0.13082287460565567,
+     "p95": 0.4957670882344241,
+     "max": 3.223092555999756,
+     "mean": 0.19048177194583552,
+     "std": 0.22180742014374785
+    },
+    "descent_demand_ratio": {
+     "n": 216000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.431659996509552,
+     "mean": 0.0027381764222784316,
+     "std": 0.022376941104631377
+    },
+    "travel_time_proxy_norm": {
+     "n": 216000,
+     "min": 0.0019472556887194514,
+     "p05": 0.005239887163043022,
+     "median": 0.017604648135602474,
+     "p95": 0.03080343930050729,
+     "max": 0.04169292747974396,
+     "mean": 0.017783746906460795,
+     "std": 0.008047706027336848
+    },
+    "energy_proxy_ratio": {
+     "n": 216000,
+     "min": 0.0018526846542954445,
+     "p05": 0.005769157619215548,
+     "median": 0.012691490817815065,
+     "p95": 0.02215303378179669,
+     "max": 0.04609149694442749,
+     "mean": 0.01312759855875144,
+     "std": 0.0052221000575663114
+    },
+    "projected_wind_proxy": {
+     "n": 216000,
+     "min": -1.012251853942871,
+     "p05": -0.7896289050579071,
+     "median": -0.009477951098233461,
+     "p95": 0.8010298430919647,
+     "max": 0.9630627632141113,
+     "mean": -0.004809802319403148,
+     "std": 0.5162479810819712
+    },
+    "corridor_terrain_relief_norm": {
+     "n": 216000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.007906620390713215,
+     "p95": 0.09357581287622452,
+     "max": 0.41131842136383057,
+     "mean": 0.022938722669199562,
+     "std": 0.04066646158024343
+    },
+    "corridor_obstructed_fraction": {
+     "n": 216000,
+     "min": 0.125,
+     "p05": 0.6875,
+     "median": 0.8125,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 0.8192005208333333,
+     "std": 0.10789662048245202
+    },
+    "payload_mass_ratio": {
+     "n": 216000,
+     "min": 0.10000905394554138,
+     "p05": 0.14422505348920825,
+     "median": 0.5488900244235992,
+     "p95": 0.9569704085588452,
+     "max": 0.9999985098838806,
+     "mean": 0.5494661566279828,
+     "std": 0.2604315776508765
+    },
+    "dynamic_egress_block_fraction": {
+     "n": 216000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.7307692170143127,
+     "max": 1.0,
+     "mean": 0.14898631586796707,
+     "std": 0.2456812517853163
+    },
+    "dynamic_corridor_block_fraction": {
+     "n": 216000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.125,
+     "p95": 0.625,
+     "max": 1.0,
+     "mean": 0.1835217013888889,
+     "std": 0.21657841743945191
+    }
+   },
+   "K2_dynamic_state_prevalence": {
+    "pairs": 216000,
+    "egress_gt_0_fraction": 0.3641666666666667,
+    "egress_eq_1_fraction": 0.013055555555555556,
+    "corridor_gt_0_fraction": 0.6068194444444445,
+    "scenarios_with_a_fully_sealed_uav_fraction": 0.025555555555555557,
+    "scenarios": 1800,
+    "status": "DESCRIPTIVE ONLY -- no resampling, no rebalancing"
+   },
+   "K3_operational_blockage": {
+    "scenarios_with_a_blocked_depot": 36,
+    "depots_that_can_leave_total": 3563,
+    "depots_total": 3600,
+    "note": "Decision B: a swept-mask blockage is an OPERATIONAL OUTCOME recorded as a label. It rejects nothing, and no depot was redrawn because of it."
+   },
+   "L_agl": {
+    "uav_agl_m": {
+     "n": 10800,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 5.0,
+     "p95": 5.0,
+     "max": 5.0,
+     "mean": 5.0,
+     "std": 0.0
+    },
+    "task_agl_m": {
+     "n": 36000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 35.0,
+     "p95": 35.0,
+     "max": 35.0,
+     "mean": 35.0,
+     "std": 0.0
+    },
+    "uav_absolute_z_m": {
+     "n": 10800,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 16.380645751953125,
+     "p95": 319.6665954589844,
+     "max": 336.8946228027344,
+     "mean": 95.20115834010971,
+     "std": 120.33881533458344
+    },
+    "task_absolute_z_m": {
+     "n": 36000,
+     "min": 34.987815856933594,
+     "p05": 35.0,
+     "median": 46.80469512939453,
+     "p95": 348.13830108642577,
+     "max": 398.5615539550781,
+     "mean": 125.20015313593547,
+     "std": 120.37281476019406
+    }
+   },
+   "expert_effort": {
+    "iterations": {
+     "n": 1800,
+     "min": 0.0,
+     "p05": 1500.0,
+     "median": 1501.0,
+     "p95": 1502.0,
+     "max": 1502.0,
+     "mean": 1500.2111111111112,
+     "std": 35.37239804155037
+    },
+    "accepted_moves": {
+     "n": 1800,
+     "min": 0.0,
+     "p05": 3.0,
+     "median": 9.0,
+     "p95": 19.0,
+     "max": 34.0,
+     "mean": 9.221111111111112,
+     "std": 5.131926093787669
+    }
+   }
+  },
+  "validation": {
+   "A_scenarios": 200,
+   "B_examples": {
+    "uav_task_pairs": 24000,
+    "allocation_decisions": 4000,
+    "uavs_per_scenario": 6,
+    "tasks_per_scenario": 20
+   },
+   "C_teacher_legs": {
+    "distinct_legs": 16000,
+    "reachable": 15864,
+    "unreachable_in_relaxation": 136,
+    "terminal_unresolvable": 0
+   },
+   "D_no_path": {
+    "count": 136,
+    "note": "the teacher's only no-path channel is a COMPLETED, uncapped reverse Dijkstra, recorded as unreachable_in_relaxation"
+   },
+   "E_budget_exhausted": {
+    "count": 0,
+    "note": "no source in this pipeline can emit one: build_reverse_energy runs with budget=None and no forward capped search is run. Never read as infeasible."
+   },
+   "F_label_distribution": {
+    "assigned_tasks": 3986,
+    "unassigned_tasks": 14,
+    "fully_assigned_scenarios": 187,
+    "feasible_scenarios": 187,
+    "task_order_min": -1,
+    "task_order_max": 7
+   },
+   "G_tasks_per_uav": {
+    "n": 1200,
+    "min": 0.0,
+    "p05": 3.0,
+    "median": 3.0,
+    "p95": 4.0,
+    "max": 8.0,
+    "mean": 3.3216666666666668,
+    "std": 0.6866808250967515
+   },
+   "H_teacher_objective": {
+    "n": 200,
+    "min": 469.93340882069845,
+    "p05": 516.3572363686416,
+    "median": 585.1615961623752,
+    "p95": 1534.0998335389977,
+    "max": 2504.6189824262647,
+    "mean": 667.5567584243591,
+    "std": 287.34344659075254
+   },
+   "I_E_rev_energy_wh": {
+    "n": 200,
+    "min": 8.431609693398823,
+    "p05": 9.54561998083108,
+    "median": 11.40689327168688,
+    "p95": 14.82300879575227,
+    "max": 17.29938393583284,
+    "mean": 11.78720331973812,
+    "std": 1.6308237220414348
+   },
+   "J_scenario_inputs": {
+    "payload_kg": {
+     "n": 4000,
+     "min": 0.5015120506286621,
+     "p05": 0.7082983314990998,
+     "median": 2.724066972732544,
+     "p95": 4.784491753578185,
+     "max": 4.996890544891357,
+     "mean": 2.730711326807737,
+     "std": 1.3018580167953437
+    },
+    "release_time_s": {
+     "n": 4000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "deadline_s": {
+     "n": 4000,
+     "min": 900.0,
+     "p05": 900.0,
+     "median": 900.0,
+     "p95": 900.0,
+     "max": 900.0,
+     "mean": 900.0,
+     "std": 0.0
+    },
+    "uav_soc": {
+     "n": 1200,
+     "min": 1.0,
+     "p05": 1.0,
+     "median": 1.0,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "distance_to_home_m": {
+     "n": 1200,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "K_geometry_features": {
+    "horizontal_distance_norm": {
+     "n": 24000,
+     "min": 0.002542471745982766,
+     "p05": 0.07599256485700608,
+     "median": 0.27560652792453766,
+     "p95": 0.4908948376774786,
+     "max": 0.656248152256012,
+     "mean": 0.27960046144158696,
+     "std": 0.1304752467101626
+    },
+    "euclidean_distance_norm": {
+     "n": 24000,
+     "min": 0.03295399248600006,
+     "p05": 0.08071387447416782,
+     "median": 0.26751843094825745,
+     "p95": 0.47312742620706555,
+     "max": 0.6303358674049377,
+     "mean": 0.27190502630360425,
+     "std": 0.12354470173767491
+    },
+    "signed_altitude_difference_agl_norm": {
+     "n": 24000,
+     "min": 0.10000000149011612,
+     "p05": 0.10000000149011612,
+     "median": 0.1304347813129425,
+     "p95": 0.13636364042758942,
+     "max": 0.13636364042758942,
+     "mean": 0.12546739157289266,
+     "std": 0.01178905382995305
+    },
+    "climb_demand_ratio": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.049405114352703096,
+     "median": 0.1253732293844223,
+     "p95": 0.4845526307821271,
+     "max": 3.1379756927490234,
+     "mean": 0.18348612530284528,
+     "std": 0.21801781485330124
+    },
+    "descent_demand_ratio": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.13009881973266602,
+     "mean": 0.0009289545641404402,
+     "std": 0.007605888569496968
+    },
+    "travel_time_proxy_norm": {
+     "n": 24000,
+     "min": 0.0021460307762026787,
+     "p05": 0.005261969589628279,
+     "median": 0.017475332133471966,
+     "p95": 0.0309573515318334,
+     "max": 0.04140248894691467,
+     "mean": 0.017776975988643244,
+     "std": 0.008077843747153703
+    },
+    "energy_proxy_ratio": {
+     "n": 24000,
+     "min": 0.0029855729080736637,
+     "p05": 0.00569590104278177,
+     "median": 0.012554333079606295,
+     "p95": 0.021840494312345974,
+     "max": 0.03267913684248924,
+     "mean": 0.012974594003695529,
+     "std": 0.0050973348083628075
+    },
+    "projected_wind_proxy": {
+     "n": 24000,
+     "min": -0.9475855231285095,
+     "p05": -0.7833978146314621,
+     "median": -0.05001434125006199,
+     "p95": 0.7570715278387067,
+     "max": 0.9916761517524719,
+     "mean": -0.022870395837538127,
+     "std": 0.4889716305571094
+    },
+    "corridor_terrain_relief_norm": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.001014915981795639,
+     "median": 0.015547137707471848,
+     "p95": 0.13008061796426762,
+     "max": 0.25585126876831055,
+     "mean": 0.028638915082143286,
+     "std": 0.03993298696339694
+    },
+    "corridor_obstructed_fraction": {
+     "n": 24000,
+     "min": 0.1875,
+     "p05": 0.6875,
+     "median": 0.875,
+     "p95": 1.0,
+     "max": 1.0,
+     "mean": 0.86109375,
+     "std": 0.12161018907121846
+    },
+    "payload_mass_ratio": {
+     "n": 24000,
+     "min": 0.10030240565538406,
+     "p05": 0.14165966883301737,
+     "median": 0.5448133945465088,
+     "p95": 0.956898340582847,
+     "max": 0.9993780851364136,
+     "mean": 0.5461422656755894,
+     "std": 0.26037160292687384
+    },
+    "dynamic_egress_block_fraction": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.0,
+     "p95": 0.5714285969734192,
+     "max": 1.0,
+     "mean": 0.12641481761820614,
+     "std": 0.20720655722655784
+    },
+    "dynamic_corridor_block_fraction": {
+     "n": 24000,
+     "min": 0.0,
+     "p05": 0.0,
+     "median": 0.125,
+     "p95": 0.6875,
+     "max": 1.0,
+     "mean": 0.2047421875,
+     "std": 0.22774598638387647
+    }
+   },
+   "K2_dynamic_state_prevalence": {
+    "pairs": 24000,
+    "egress_gt_0_fraction": 0.34,
+    "egress_eq_1_fraction": 0.005,
+    "corridor_gt_0_fraction": 0.642,
+    "scenarios_with_a_fully_sealed_uav_fraction": 0.01,
+    "scenarios": 200,
+    "status": "DESCRIPTIVE ONLY -- no resampling, no rebalancing"
+   },
+   "K3_operational_blockage": {
+    "scenarios_with_a_blocked_depot": 1,
+    "depots_that_can_leave_total": 399,
+    "depots_total": 400,
+    "note": "Decision B: a swept-mask blockage is an OPERATIONAL OUTCOME recorded as a label. It rejects nothing, and no depot was redrawn because of it."
+   },
+   "L_agl": {
+    "uav_agl_m": {
+     "n": 1200,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 5.0,
+     "p95": 5.0,
+     "max": 5.0,
+     "mean": 5.0,
+     "std": 0.0
+    },
+    "task_agl_m": {
+     "n": 4000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 35.0,
+     "p95": 35.0,
+     "max": 35.0,
+     "mean": 35.0,
+     "std": 0.0
+    },
+    "uav_absolute_z_m": {
+     "n": 1200,
+     "min": 5.0,
+     "p05": 5.0,
+     "median": 15.555391311645508,
+     "p95": 67.05581665039062,
+     "max": 92.2271499633789,
+     "mean": 23.504251968860626,
+     "std": 18.38414443865491
+    },
+    "task_absolute_z_m": {
+     "n": 4000,
+     "min": 35.0,
+     "p05": 35.0,
+     "median": 45.91264724731445,
+     "p95": 92.79788856506346,
+     "max": 129.88116455078125,
+     "mean": 52.48316349983215,
+     "std": 17.44120110591226
+    }
+   },
+   "expert_effort": {
+    "iterations": {
+     "n": 200,
+     "min": 1500.0,
+     "p05": 1500.0,
+     "median": 1501.0,
+     "p95": 1501.05,
+     "max": 1502.0,
+     "mean": 1500.97,
+     "std": 0.3593048844644336
+    },
+    "accepted_moves": {
+     "n": 200,
+     "min": 2.0,
+     "p05": 3.0,
+     "median": 9.0,
+     "p95": 19.0,
+     "max": 27.0,
+     "mean": 9.255,
+     "std": 4.971918643743077
+    }
+   }
+  }
+ },
+ "M_zero_variance": {
+  "train": {
+   "uav_tokens": [
+    "soc",
+    "payload_utilisation",
+    "remaining_capacity_kg",
+    "assigned_task_count",
+    "mission_state_code",
+    "distance_to_home_m"
+   ],
+   "uav_tokens_agl": [
+    "z",
+    "soc",
+    "payload_utilisation",
+    "remaining_capacity_kg",
+    "assigned_task_count",
+    "mission_state_code",
+    "distance_to_home_m"
+   ],
+   "task_tokens": [
+    "release_time",
+    "deadline",
+    "status_code"
+   ],
+   "task_tokens_agl": [
+    "z",
+    "release_time",
+    "deadline",
+    "status_code"
+   ],
+   "phi": [],
+   "env": [
+    11
+   ]
+  },
+  "validation": {
+   "uav_tokens": [
+    "soc",
+    "payload_utilisation",
+    "remaining_capacity_kg",
+    "assigned_task_count",
+    "mission_state_code",
+    "distance_to_home_m"
+   ],
+   "uav_tokens_agl": [
+    "z",
+    "soc",
+    "payload_utilisation",
+    "remaining_capacity_kg",
+    "assigned_task_count",
+    "mission_state_code",
+    "distance_to_home_m"
+   ],
+   "task_tokens": [
+    "release_time",
+    "deadline",
+    "status_code"
+   ],
+   "task_tokens_agl": [
+    "z",
+    "release_time",
+    "deadline",
+    "status_code"
+   ],
+   "phi": [],
+   "env": [
+    11
+   ]
+  }
+ },
+ "N_nan_inf": {
+  "train": {
+   "uav_tokens": {
+    "nan": 0,
+    "inf": 0
+   },
+   "task_tokens": {
+    "nan": 0,
+    "inf": 0
+   },
+   "uav_tokens_agl": {
+    "nan": 0,
+    "inf": 0
+   },
+   "task_tokens_agl": {
+    "nan": 0,
+    "inf": 0
+   },
+   "env": {
+    "nan": 0,
+    "inf": 0
+   },
+   "phi": {
+    "nan": 0,
+    "inf": 0
+   }
+  },
+  "validation": {
+   "uav_tokens": {
+    "nan": 0,
+    "inf": 0
+   },
+   "task_tokens": {
+    "nan": 0,
+    "inf": 0
+   },
+   "uav_tokens_agl": {
+    "nan": 0,
+    "inf": 0
+   },
+   "task_tokens_agl": {
+    "nan": 0,
+    "inf": 0
+   },
+   "env": {
+    "nan": 0,
+    "inf": 0
+   },
+   "phi": {
+    "nan": 0,
+    "inf": 0
+   }
+  }
+ },
+ "O_duplicate_ids": {
+  "train": [],
+  "validation": []
+ },
+ "P_split_overlap": {
+  "train_validation_shared_ordinals": [],
+  "train_validation_shared_ids": [],
+  "historical_overlap": {
+   "stage14_formal": [],
+   "stage14_pilot": [],
+   "stage15_proxy_audit": [],
+   "stage15_offline_teacher": []
+  }
+ },
+ "normalisation": {
+  "source_cities": [
+   "shenzhen",
+   "chongqing",
+   "shanghai"
+  ],
+  "statistics": {
+   "uav_tokens": {
+    "mean": [
+     301.0833435058594,
+     301.98333740234375,
+     95.20101928710938,
+     1.0,
+     0.0,
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "std": [
+     112.75386047363281,
+     111.80393981933594,
+     120.33971405029297,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "raw_std": [
+     112.75386047363281,
+     111.80393981933594,
+     120.33971405029297,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zero_variance_columns": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "n_rows": 10800
+   },
+   "task_tokens": {
+    "mean": [
+     299.4817199707031,
+     298.8542785644531,
+     125.20014953613281,
+     2.7473325729370117,
+     1.6897777318954468,
+     0.0,
+     900.0,
+     0.0
+    ],
+    "std": [
+     147.18045043945312,
+     146.9510040283203,
+     120.36974334716797,
+     1.3021581172943115,
+     0.7792415022850037,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "raw_std": [
+     147.18045043945312,
+     146.9510040283203,
+     120.36974334716797,
+     1.3021581172943115,
+     0.7792415022850037,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zero_variance_columns": [
+     5,
+     6,
+     7
+    ],
+    "n_rows": 36000
+   },
+   "uav_tokens_agl": {
+    "mean": [
+     301.0833435058594,
+     301.98333740234375,
+     5.0,
+     1.0,
+     0.0,
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "std": [
+     112.75386047363281,
+     111.80393981933594,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "raw_std": [
+     112.75386047363281,
+     111.80393981933594,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zero_variance_columns": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "n_rows": 10800
+   },
+   "task_tokens_agl": {
+    "mean": [
+     299.4817199707031,
+     298.8542785644531,
+     35.0,
+     2.7473325729370117,
+     1.6897777318954468,
+     0.0,
+     900.0,
+     0.0
+    ],
+    "std": [
+     147.18045043945312,
+     146.9510040283203,
+     1.0,
+     1.3021581172943115,
+     0.7792415022850037,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "raw_std": [
+     147.18045043945312,
+     146.9510040283203,
+     0.0,
+     1.3021581172943115,
+     0.7792415022850037,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zero_variance_columns": [
+     2,
+     5,
+     6,
+     7
+    ],
+    "n_rows": 36000
+   },
+   "env": {
+    "mean": [
+     0.14046990871429443,
+     0.764636754989624,
+     0.5756177306175232,
+     0.28428706526756287,
+     1.2243181467056274,
+     0.3457157611846924,
+     0.2999946177005768,
+     0.7559701204299927,
+     0.6546207666397095,
+     0.3019539713859558,
+     0.08313150703907013,
+     1.0
+    ],
+    "std": [
+     0.07551252841949463,
+     0.05747693404555321,
+     0.33256620168685913,
+     0.21971680223941803,
+     0.9775588512420654,
+     0.4737781584262848,
+     5.394161689764587e-06,
+     1.5497207641601562e-05,
+     3.2782554626464844e-06,
+     0.020418360829353333,
+     0.047346800565719604,
+     1.0
+    ],
+    "raw_std": [
+     0.07551252841949463,
+     0.05747693404555321,
+     0.33256620168685913,
+     0.21971680223941803,
+     0.9775588512420654,
+     0.4737781584262848,
+     5.394161689764587e-06,
+     1.5497207641601562e-05,
+     3.2782554626464844e-06,
+     0.020418360829353333,
+     0.047346800565719604,
+     0.0
+    ],
+    "zero_variance_columns": [
+     11
+    ],
+    "n_rows": 1800
+   },
+   "phi": {
+    "mean": [
+     0.2792561948299408,
+     0.2710677683353424,
+     0.12316504120826721,
+     0.19048312306404114,
+     0.0027381693944334984,
+     0.017783518880605698,
+     0.013127462938427925,
+     -0.0048098075203597546,
+     0.022939007729291916,
+     0.8192005157470703,
+     0.5494787096977234,
+     0.14899499714374542,
+     0.18352170288562775
+    ],
+    "std": [
+     0.1297697275876999,
+     0.12270309776067734,
+     0.01740766316652298,
+     0.2218010574579239,
+     0.022379757836461067,
+     0.008047522976994514,
+     0.005221964325755835,
+     0.516240119934082,
+     0.04065893217921257,
+     0.10788090527057648,
+     0.26042646169662476,
+     0.24571660161018372,
+     0.21652637422084808
+    ],
+    "raw_std": [
+     0.1297697275876999,
+     0.12270309776067734,
+     0.01740766316652298,
+     0.2218010574579239,
+     0.022379757836461067,
+     0.008047522976994514,
+     0.005221964325755835,
+     0.516240119934082,
+     0.04065893217921257,
+     0.10788090527057648,
+     0.26042646169662476,
+     0.24571660161018372,
+     0.21652637422084808
+    ],
+    "zero_variance_columns": [],
+    "n_rows": 216000
+   }
+  },
+  "sha256": "001abf61464456a3797436e1ea3001129080402e2d27fa2bb5aa1eb1747beb99",
+  "leakage_guard": {
+   "rule": "refitting WITH Guangzhou must move the statistics; if it did not, the frozen values might already contain it",
+   "differs_from_train_only": true,
+   "max_abs_mean_shift": 7.271827697753906
+  }
+ },
+ "model_label_identity": {
+  "shared_arrays": [
+   "env",
+   "phi",
+   "assignment",
+   "task_order",
+   "ordinal"
+  ],
+  "representation_arrays": [
+   "uav_tokens",
+   "task_tokens",
+   "uav_tokens_agl",
+   "task_tokens_agl"
+  ],
+  "rule": "M2 reads (uav_tokens, task_tokens); M2b and M3 read (uav_tokens_agl, task_tokens_agl). Labels, phi, env and ordinals are one copy, read by all three.",
+  "one_label_array_per_scenario": true,
+  "raw_and_agl_differ_only_in_z": true
+ },
+ "generation": {
+  "train": {
+   "split": "train",
+   "workers": 12,
+   "wall_seconds": 19424.1784462,
+   "cities": {
+    "shenzhen": {
+     "block": [
+      53000,
+      53660
+     ],
+     "target": 600,
+     "attempted": 600,
+     "admitted": 600,
+     "rejected": 0,
+     "rejection_reasons": {},
+     "kept": 600,
+     "surplus_discarded": 0,
+     "ordinals_drawn": 600,
+     "top_up_passes": 1,
+     "generation_seconds": 54113.31100360001
+    },
+    "chongqing": {
+     "block": [
+      53700,
+      54360
+     ],
+     "target": 600,
+     "attempted": 600,
+     "admitted": 600,
+     "rejected": 0,
+     "rejection_reasons": {},
+     "kept": 600,
+     "surplus_discarded": 0,
+     "ordinals_drawn": 600,
+     "top_up_passes": 1,
+     "generation_seconds": 94351.40518640002
+    },
+    "shanghai": {
+     "block": [
+      54400,
+      55060
+     ],
+     "target": 600,
+     "attempted": 600,
+     "admitted": 600,
+     "rejected": 0,
+     "rejection_reasons": {},
+     "kept": 600,
+     "surplus_discarded": 0,
+     "ordinals_drawn": 600,
+     "top_up_passes": 1,
+     "generation_seconds": 74128.90953859985
+    }
+   },
+   "scenario_metadata": ".\\experiments\\results\\stage15_dataset\\train_scenarios.jsonl",
+   "refusal_log": ".\\experiments\\results\\stage15_dataset\\train_refusals.jsonl"
+  },
+  "validation": {
+   "split": "validation",
+   "workers": 12,
+   "wall_seconds": 3140.570067599998,
+   "cities": {
+    "guangzhou": {
+     "block": [
+      55100,
+      55320
+     ],
+     "target": 200,
+     "attempted": 200,
+     "admitted": 200,
+     "rejected": 0,
+     "rejection_reasons": {},
+     "kept": 200,
+     "surplus_discarded": 0,
+     "ordinals_drawn": 200,
+     "top_up_passes": 1,
+     "generation_seconds": 18275.415015600018
+    }
+   },
+   "scenario_metadata": ".\\experiments\\results\\stage15_dataset\\validation_scenarios.jsonl",
+   "refusal_log": ".\\experiments\\results\\stage15_dataset\\validation_refusals.jsonl"
+  }
+ },
+ "coverage": {
+  "status": "DESCRIPTIVE_ONLY",
+  "axes": {
+   "terrain_relief": {
+    "median_by_city": {
+     "chongqing": 0.03514019772410393,
+     "shanghai": 0.0021950886584818363,
+     "shenzhen": 0.00924926158040762,
+     "guangzhou": 0.015547137707471848
+    },
+    "train_span": [
+     0.0021950886584818363,
+     0.03514019772410393
+    ],
+    "train_ratio": 16.008555093354424
+   },
+   "obstruction": {
+    "median_by_city": {
+     "chongqing": 0.8125,
+     "shanghai": 0.8125,
+     "shenzhen": 0.8125,
+     "guangzhou": 0.875
+    },
+    "train_span": [
+     0.8125,
+     0.8125
+    ],
+    "train_ratio": 1.0
+   },
+   "wind": {
+    "median_by_city": {
+     "chongqing": 0.009373612701892853,
+     "shanghai": -0.021453484892845154,
+     "shenzhen": -0.014913545921444893,
+     "guangzhou": -0.05001434125006199
+    },
+    "train_span": [
+     -0.021453484892845154,
+     0.009373612701892853
+    ],
+    "train_ratio": -0.4369272753919341
+   },
+   "payload": {
+    "median_by_city": {
+     "chongqing": 2.7531524896621704,
+     "shanghai": 2.7290260791778564,
+     "shenzhen": 2.751059889793396,
+     "guangzhou": 2.724066972732544
+    },
+    "train_span": [
+     2.7290260791778564,
+     2.7531524896621704
+    ],
+    "train_ratio": 1.008840666884203
+   },
+   "deadlines": {
+    "median_by_city": {
+     "chongqing": 900.0,
+     "shanghai": 900.0,
+     "shenzhen": 900.0,
+     "guangzhou": 900.0
+    },
+    "train_span": [
+     900.0,
+     900.0
+    ],
+    "train_ratio": 1.0
+   },
+   "feasible_assignment_pairs": {
+    "assigned_by_city": {
+     "chongqing": 11978,
+     "shanghai": 11942,
+     "shenzhen": 11816,
+     "guangzhou": 3986
+    },
+    "unassigned_by_city": {
+     "chongqing": 22,
+     "shanghai": 58,
+     "shenzhen": 184,
+     "guangzhou": 14
+    }
+   }
+  }
+ },
+ "teacher_reproducibility": {
+  "subset_rule": "the first 2 admitted ordinals of each training city -- positional, not chosen by value",
+  "n_checked": 6,
+  "all_identical": true,
+  "all_label_shas_match": true,
+  "max_objective_delta": 0.0,
+  "model_specific_labels_possible": false,
+  "why": "scenario_record takes no model argument and writes one label array per scenario; M2/M2b/M3 differ only in which stored token array they read",
+  "checks": [
+   {
+    "scenario_id": "shenzhen-53000",
+    "identical": true,
+    "arrays": {
+     "uav_tokens": true,
+     "task_tokens": true,
+     "uav_tokens_agl": true,
+     "task_tokens_agl": true,
+     "env": true,
+     "phi": true,
+     "assignment": true,
+     "task_order": true
+    },
+    "scenario_sha_matches": true,
+    "label_sha_matches": true,
+    "objective_delta": 0.0
+   },
+   {
+    "scenario_id": "shenzhen-53001",
+    "identical": true,
+    "arrays": {
+     "uav_tokens": true,
+     "task_tokens": true,
+     "uav_tokens_agl": true,
+     "task_tokens_agl": true,
+     "env": true,
+     "phi": true,
+     "assignment": true,
+     "task_order": true
+    },
+    "scenario_sha_matches": true,
+    "label_sha_matches": true,
+    "objective_delta": 0.0
+   },
+   {
+    "scenario_id": "chongqing-53700",
+    "identical": true,
+    "arrays": {
+     "uav_tokens": true,
+     "task_tokens": true,
+     "uav_tokens_agl": true,
+     "task_tokens_agl": true,
+     "env": true,
+     "phi": true,
+     "assignment": true,
+     "task_order": true
+    },
+    "scenario_sha_matches": true,
+    "label_sha_matches": true,
+    "objective_delta": 0.0
+   },
+   {
+    "scenario_id": "chongqing-53701",
+    "identical": true,
+    "arrays": {
+     "uav_tokens": true,
+     "task_tokens": true,
+     "uav_tokens_agl": true,
+     "task_tokens_agl": true,
+     "env": true,
+     "phi": true,
+     "assignment": true,
+     "task_order": true
+    },
+    "scenario_sha_matches": true,
+    "label_sha_matches": true,
+    "objective_delta": 0.0
+   },
+   {
+    "scenario_id": "shanghai-54400",
+    "identical": true,
+    "arrays": {
+     "uav_tokens": true,
+     "task_tokens": true,
+     "uav_tokens_agl": true,
+     "task_tokens_agl": true,
+     "env": true,
+     "phi": true,
+     "assignment": true,
+     "task_order": true
+    },
+    "scenario_sha_matches": true,
+    "label_sha_matches": true,
+    "objective_delta": 0.0
+   },
+   {
+    "scenario_id": "shanghai-54401",
+    "identical": true,
+    "arrays": {
+     "uav_tokens": true,
+     "task_tokens": true,
+     "uav_tokens_agl": true,
+     "task_tokens_agl": true,
+     "env": true,
+     "phi": true,
+     "assignment": true,
+     "task_order": true
+    },
+    "scenario_sha_matches": true,
+    "label_sha_matches": true,
+    "objective_delta": 0.0
+   }
+  ]
+ },
+ "gate": {
+  "verdict": "DATASET_READY",
+  "clauses": {
+   "train_1800_complete": true,
+   "validation_200_complete": true,
+   "no_cross_split_overlap": true,
+   "no_nan_or_inf": true,
+   "no_duplicate_ids": true,
+   "teacher_reproducible": true,
+   "models_share_labels_and_ids": true,
+   "training_only_normalisation_frozen": true,
+   "no_undeclared_admission_rule": true
+  },
+  "failed": [],
+  "declared_admission_reasons": [],
+  "observed_rejection_reasons": [],
+  "undeclared": []
+ }
+}

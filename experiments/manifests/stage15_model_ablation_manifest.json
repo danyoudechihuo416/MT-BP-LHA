@@ -1,0 +1,198 @@
+{
+ "stage": "15 PRE-TRAINING FREEZE: model identities and causal comparisons",
+ "frozen_before": "any training, any Guangzhou selection, any Beijing or Chengdu result",
+ "models": {
+  "M0": {
+   "id": "GREEDY_NEAREST",
+   "learned": false,
+   "note": "the application-level baseline"
+  },
+  "M1": {
+   "id": "ORIGINAL_STAGE7_TRANSFORMER",
+   "learned": true,
+   "training": "NONE -- the frozen historical checkpoint",
+   "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt"
+  },
+  "M2": {
+   "id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+   "architecture": "Stage 7, unchanged",
+   "features": "Stage 7 token semantics, ABSOLUTE z retained",
+   "normalisation": "recomputed from Stage 15 TRAINING CITIES only",
+   "geometry": "none"
+  },
+  "M2b": {
+   "id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+   "architecture": "identical to M2",
+   "features": "Stage 7 token semantics with the frozen coordinate repair applied to the z channel",
+   "geometry": "none",
+   "budget": "identical to M2"
+  },
+  "M3": {
+   "id": "GEOMETRY_AWARE_TRANSFORMER",
+   "base_tokens": "IDENTICAL to M2b",
+   "data_labels_budget": "IDENTICAL to M2b",
+   "only_method_difference": "a pairwise geometry encoder over the frozen v2 vector, added as a logit bias"
+  }
+ },
+ "coordinate_repair": {
+  "version": "stage15.agl.1",
+  "applies_to": {
+   "uav_token_z_index": 2,
+   "task_token_z_index": 2
+  },
+  "definition": "z_agl = z_world - voxel_map.terrain_height_at(x, y)",
+  "not_repaired": {
+   "x": "real-city maps use spec.origin = (0.0, 0.0, origin_z); the horizontal origin is already city-local",
+   "y": "same as x",
+   "distance_to_home_m": "norm of a DIFFERENCE, position - home_base, so a uniform datum shift cancels exactly",
+   "soc": "not spatial",
+   "payload_utilisation": "not spatial",
+   "remaining_capacity_kg": "not spatial",
+   "assigned_task_count": "not spatial",
+   "mission_state_code": "not spatial",
+   "payload_weight": "not spatial",
+   "priority": "not spatial",
+   "release_time": "not spatial",
+   "deadline": "not spatial",
+   "status_code": "not spatial"
+  },
+  "why_x_y_untouched": "measured: real-city maps use spec.origin = (0.0, 0.0, origin_z) -- a Chongqing 600 m map reads (0.0, 0.0, 195.0) -- so x and y are already city-local. The freeze forbids changing them for symmetry.",
+  "why_distance_to_home_untouched": "it is ||position - home_base||, the norm of a difference, so a uniform datum shift cancels exactly",
+  "no_test_city_statistic_required": true,
+  "measured_effect": {
+   "uav_z_score_before": {
+    "shenzhen": 14.9,
+    "chongqing": 248.5,
+    "shanghai": 0.0
+   },
+   "uav_z_score_after": {
+    "shenzhen": 0.0,
+    "chongqing": 0.0,
+    "shanghai": 0.0
+   },
+   "uav_agl_after_m": 5.0,
+   "task_agl_after_m": 35.0,
+   "buffers_used": {
+    "uav_mean_z": 5.0,
+    "uav_std_z": 1.0
+   },
+   "note": "this also explains why signed_altitude_difference_agl_norm and task_clearance_norm were constant in every audited scenario: the placement policy fixes UAV AGL at 5 m and task AGL at 35 m"
+  }
+ },
+ "identical_across_M2_M2b_M3": [
+  "training scenarios",
+  "expert labels",
+  "E_rev-derived teacher information",
+  "training/validation split",
+  "optimiser family",
+  "batch budget",
+  "early stopping rule",
+  "training seeds"
+ ],
+ "forbidden": [
+  "giving M3 a better teacher than M2 or M2b",
+  "an M3-only E_rev auxiliary loss in the primary experiment",
+  "city-specific fine-tuning"
+ ],
+ "why": "otherwise M3 vs M2b would confound geometry INPUT with stronger SUPERVISION",
+ "seeds": [
+  17,
+  43,
+  79
+ ],
+ "initialisation": {
+  "shared_transformer_weights": "all three initialise from the same frozen Stage 7 checkpoint",
+  "geometry_encoder": "M3 only, newly initialised"
+ },
+ "device": "CUDA (bp-lha-star)",
+ "causal_comparisons": {
+  "M2_vs_M1": {
+   "isolates": "REAL-CITY TRAINING EFFECT",
+   "caveat": "normalisation statistics are fitted on the training cities, so this is not a pure architecture-held-fixed contrast"
+  },
+  "M2b_vs_M2": {
+   "isolates": "COORDINATE-REPRESENTATION REPAIR EFFECT"
+  },
+  "M3_vs_M2b": {
+   "isolates": "PAIRWISE GEOMETRY-AWARENESS EFFECT",
+   "role": "THE PRIMARY Stage 15 methodological comparison"
+  },
+  "M3_vs_M0": {
+   "isolates": "APPLICATION-LEVEL COMPARISON"
+  }
+ },
+ "primary_comparison": "M3_vs_M2b",
+ "primary_comparison_note": "NOT M3 vs M2. Frozen now, before any Guangzhou selection and before any Beijing or Chengdu result is read.",
+ "primary_metrics": {
+  "workload_imbalance": {
+   "direction": "lower is better",
+   "why": "the quantity Stage 7 actually optimised and the cleanest Stage 11-C1R result; Stage 11-M established it counts ASSIGNED missions, so it is not throughput-conditional"
+  },
+  "average_delivery_time_s": {
+   "direction": "lower is better",
+   "why": "the downstream operational metric"
+  }
+ },
+ "secondary_metrics": [
+  "deadline_violations",
+  "task_completion_rate_assigned",
+  "allocator_inference_ms"
+ ],
+ "trade_off_metric": {
+  "energy_per_assigned_task_wh": {
+   "status": "EXPLICIT TRADE-OFF, never a hidden veto. Stage 14 measured the energy regression transferring cleanly to all three cities, so it is reported beside every result.",
+   "why_this_denominator": "Stage 11-M: energy_per_task_wh mixes populations -- all missions in the numerator, delivered ones in the denominator"
+  }
+ },
+ "barred_metrics": {
+  "delivery_rate": "Stage 11-M: divides by missions ATTEMPTED and is NOT comparable across allocators. Never a primary cross-allocator metric."
+ },
+ "checkpoint_selection": {
+  "metric": "val_total_cost -- mean score_plan J over the Guangzhou split",
+  "direction": "lower is better",
+  "why": "a single scalar from EXISTING machinery, and the quantity the model is trained to approximate. Rule 7 forbids a second scoring path. It is deliberately NOT one of the primary metrics.",
+  "per_seed": "the epoch with the lowest val_total_cost; ties to the earlier epoch",
+  "across_seeds": "report all 3. If the protocol needs ONE checkpoint, take the seed NEAREST THE MEDIAN of the three -- the Stage 7 rule, not the best",
+  "forbidden": "inspecting Beijing or Chengdu during selection"
+ },
+ "training_stage_stop_condition": {
+  "rule": "training and Guangzhou results may decide whether the model is stable enough to proceed to final unseen testing, and NOTHING else",
+  "forbidden": "declaring GEOMETRY_AWARE_SUPPORTED from training or from Guangzhou. That verdict is reserved for Beijing and Chengdu."
+ },
+ "final_test_criterion": {
+  "comparison": "M3 vs M2b",
+  "GEOMETRY_AWARE_SUPPORTED": {
+   "A": "M3 improves BOTH pooled primary metrics relative to M2b in the intended direction",
+   "B": "paired pooled effects pass the preregistered statistical rule",
+   "C": "neither Beijing nor Chengdu shows a statistically supported reversal on either primary metric",
+   "D": "no new correctness failure is introduced"
+  },
+  "GEOMETRY_AWARE_PARTIAL_TRANSFER": "if mixed by city",
+  "GEOMETRY_AWARE_NOT_SUPPORTED": "otherwise",
+  "statistical_rule": {
+   "test": "Wilcoxon signed-rank on paired scenarios, two-sided",
+   "alpha": 0.05,
+   "materiality": "|Cliff's delta| >= 0.147 (small)",
+   "implementation": "evaluation/stage14_statistics.py -- the same instruments Stage 14 used, not a new one",
+   "reversal": "p < 0.05 AND |Cliff| >= 0.147 with the effect in the WRONG direction",
+   "lesson_applied": "Stage 14's verdict fired on bare win counts with NO significance gate. This rule has one."
+  },
+  "correctness_failure": [
+   "a battery reserve violation",
+   "an invalid path where validity is instrumented",
+   "a watchdog firing"
+  ]
+ },
+ "leakage_guards": [
+  "normalisation statistics fitted on TRAINING CITIES only, frozen before training",
+  "Guangzhou used ONLY for checkpoint selection, early stopping and seed selection",
+  "Beijing and Chengdu SEALED -- CRS resolved from coordinates, nothing imported",
+  "Stage 14 formal [51000,51090) and pilot [50000,50015) excluded from training",
+  "Stage 15 audit blocks [52000,52090) and [52100,52112) excluded from training",
+  "no feature reads a planner result, an executed route or a realised outcome",
+  "A1 and E_rev never reach inference; E_rev is OFFLINE label generation only",
+  "the checkpoint metric is not a primary metric",
+  "the final-test criterion is frozen BEFORE any training run exists"
+ ],
+ "sha256": "06e8516d7349e0d80b5c745f832b3693e699043317adfb308243262a6b50aef4"
+}

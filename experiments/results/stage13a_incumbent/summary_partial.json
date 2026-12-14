@@ -1,0 +1,23 @@
+{
+ "stage": "13-A independent exact audit (TERMINATED INCOMPLETE)",
+ "status": "the session ended while the run was in progress; 14 of 30 ordinals completed",
+ "not_a_rate": "14/30 is a stopping point, not a sample -- quote counts, never rates",
+ "split": [
+  48000,
+  48030
+ ],
+ "planned": 30,
+ "completed": 14,
+ "n_scored": 14,
+ "n_compared": 11,
+ "reference_timeouts": 2,
+ "cost_disagreements": 0,
+ "invalid_paths": 0,
+ "reserve_violations": 0,
+ "false_no_paths": 0,
+ "total_violations": 0,
+ "max_abs_cost_difference": 3.552713678800501e-15,
+ "candidate_hit_400k": 3,
+ "verdict": "NO_VIOLATIONS_ON_THE_COMPLETED_SUBSET",
+ "does_not_change": "the Stage 13-A Shanghai-west verdict stands unchanged"
+}

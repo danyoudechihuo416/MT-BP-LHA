@@ -1,0 +1,3836 @@
+{
+ "stage": "12-B",
+ "kind": "hardened external-data smoke (FABDEM + certified screen)",
+ "not_an_experiment": "600 m sub-areas; no formal split consumed; may not tune any algorithm parameter",
+ "max_expansions": 400000,
+ "cities": {
+  "shenzhen": {
+   "city": "shenzhen",
+   "extent_m": 600.0,
+   "projected_crs": "EPSG:32650",
+   "bbox_south_west_north_east": [
+    22.540340050531096,
+    114.05492876609452,
+    22.545859909950345,
+    114.06087112058697
+   ],
+   "osm": {
+    "raw_bytes": 36236,
+    "sha256": "0fec1391a059f67b086da9a1a54dbda55a0dffdc872af5f66a8d5f904b92d9d1",
+    "features_parsed": 27,
+    "rejected": {
+     "too_few_vertices": 0,
+     "no_geometry": 0,
+     "empty_outer": 0,
+     "unsupported_type": 0
+    }
+   },
+   "gba": {
+    "provider": "Technical University of Munich / DLR (zhu-xlab)",
+    "product": "GBA.LoD1 heights joined through GBA.ODbLPolygon geometry; GBA.Height (the raster) is gated and is not used",
+    "estimation": "satellite-derived global estimate",
+    "match_statistic": "footprint_median",
+    "lod1_match_radius_m": 15.0,
+    "wording_rule": "satellite-derived, globally estimated building height (GlobalBuildingAtlas) -- an estimate, not ground truth, not surveyed and not cadastral",
+    "attached": true,
+    "cell": {
+     "region": "asiaeast",
+     "cell": "e110_n25_e115_n20",
+     "polygon_repo": "zhu-xlab/GBA.ODbLPolygon",
+     "polygon_file": "asiaeast/e110_n25_e115_n20.geojson",
+     "lod1_repo": "zhu-xlab/GBA.LoD1",
+     "lod1_file": "LoD1/asiaeast/e110_n25_e115_n20.json"
+    },
+    "matching_rule": "max_overlap_above_min_fraction",
+    "matching_rule_version": "stage12b.1",
+    "min_overlap_fraction": 0.3,
+    "cache_stats": {
+     "polygons_in_extent": 26,
+     "polygon_sources": {
+      "osm": 26
+     },
+     "polygon_lines_scanned": 293937,
+     "polygon_features_parsed": 401,
+     "polygon_fetch_s": 10.059981999918818,
+     "heights_found": 26,
+     "heights_nodata": 0,
+     "lod1_bytes_scanned": 574922429,
+     "height_fetch_s": 36.91051460010931
+    },
+    "match_stats": {
+     "source": "gba_lod1_polygon_overlap",
+     "rule": "max_overlap_above_min_fraction",
+     "rule_version": "stage12b.1",
+     "min_overlap_fraction": 0.3,
+     "polygons_available": 26,
+     "heights_available": 26,
+     "hits": 15,
+     "misses": 0,
+     "below_overlap": 0,
+     "matched_but_no_height": 0
+    }
+   },
+   "gba_matches": [
+    {
+     "osm_id": "way/617162835",
+     "height_m": 48.334,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm617162835CHN",
+      "overlap_fraction": 0.9999999998433209,
+      "height_m": 48.333641052246094,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/617162836",
+     "height_m": 51.48,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm617162836CHN",
+      "overlap_fraction": 0.9999999999082594,
+      "height_m": 51.47968292236328,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/776141697",
+     "height_m": 95.2,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm776141697CHN",
+      "overlap_fraction": 0.8434026130752338,
+      "height_m": 95.19990539550781,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/776141701",
+     "height_m": 131.356,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm776141701CHN",
+      "overlap_fraction": 0.9999999999895056,
+      "height_m": 131.35610961914062,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/776141702",
+     "height_m": 121.747,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm776141702CHN",
+      "overlap_fraction": 0.9999999999712591,
+      "height_m": 121.74700164794922,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/776141703",
+     "height_m": 97.711,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm776141703CHN",
+      "overlap_fraction": 0.9999999999482052,
+      "height_m": 97.71128845214844,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/776141704",
+     "height_m": 134.374,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm776141704CHN",
+      "overlap_fraction": 0.9999999999460194,
+      "height_m": 134.37448120117188,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/776141705",
+     "height_m": 129.349,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm776141705CHN",
+      "overlap_fraction": 0.9999999999777656,
+      "height_m": 129.3487548828125,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/777201413",
+     "height_m": 94.622,
+     "height_source": "gba_estimated",
+     "vertices": 14,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm777201413CHN",
+      "overlap_fraction": 0.9999999999974603,
+      "height_m": 94.62222290039062,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/777201427",
+     "height_m": 21.734,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm777201427CHN",
+      "overlap_fraction": 0.9999999999547673,
+      "height_m": 21.734302520751953,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/864705250",
+     "height_m": 9.474,
+     "height_source": "gba_estimated",
+     "vertices": 57,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm864705250CHN",
+      "overlap_fraction": 0.9999999999833858,
+      "height_m": 9.474040985107422,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/925221213",
+     "height_m": 114.957,
+     "height_source": "gba_estimated",
+     "vertices": 27,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm925221213CHN",
+      "overlap_fraction": 0.9999999999870605,
+      "height_m": 114.95702362060547,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/925221214",
+     "height_m": 143.499,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm925221214CHN",
+      "overlap_fraction": 0.9999999999789368,
+      "height_m": 143.49896240234375,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "relation/10837975#0",
+     "height_m": 66.568,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm10837975CHN",
+      "overlap_fraction": 0.9999999999912683,
+      "height_m": 66.56764221191406,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "relation/10837975#1",
+     "height_m": 66.568,
+     "height_source": "gba_estimated",
+     "vertices": 36,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm10837975CHN",
+      "overlap_fraction": 0.9999999999912683,
+      "height_m": 66.56764221191406,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "relation/15525717",
+     "height_m": 108.286,
+     "height_source": "gba_estimated",
+     "vertices": 137,
+     "holes": 1,
+     "match": {
+      "gba_id": "osm15525717CHN",
+      "overlap_fraction": 0.9934236494743477,
+      "height_m": 108.28614044189453,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    }
+   ],
+   "import_s": 0.8300948000978678,
+   "dem": {
+    "provider": "fabdem_v1-2",
+    "tiles": [
+     "N22E114_FABDEM_V1-2.tif"
+    ],
+    "sha256": [
+     "328281e83e64814004dc602bac865caf8d5a5bc143aca49bb96cc26226a4b94d"
+    ],
+    "native_resolution_m": 30.0
+   },
+   "cache_identity": "beb3796e05ae8380ff215fc4071cff6865353a5bdba7ee5406a62e4c39ef969e",
+   "quality": {
+    "city": "shenzhen",
+    "display_name": "\u6df1\u5733 Shenzhen",
+    "morphology_note_is_descriptive_only": "high-density coastal high-rise, strong sea breeze",
+    "requested_area": {
+     "extent_m": 600.0,
+     "area_km2": 0.36,
+     "center_lat": 22.5431,
+     "center_lon": 114.0579
+    },
+    "crs": {
+     "source_crs": "EPSG:4326",
+     "projected_crs": "EPSG:32650",
+     "transformation_direction": "WGS84 (lon, lat) -> projected (E, N) -> world (x, y) = projected - local_origin",
+     "local_origin_projected": [
+      197089.33118408715,
+      2495622.9411178874
+     ],
+     "local_origin_meaning": "planner world (0, 0); south-west map corner",
+     "extent_m": 600.0,
+     "projected_bounds": [
+      197089.33118408715,
+      2495622.9411178874,
+      197689.33118408715,
+      2496222.9411178874
+     ],
+     "wgs84_bbox_south_west_north_east": [
+      22.540340050531096,
+      114.05492876609452,
+      22.545859909950345,
+      114.06087112058697
+     ],
+     "units": "metre"
+    },
+    "vertical": {
+     "convention": "z is ABSOLUTE elevation, shared datum with terrain",
+     "altitude_of_layer": "origin_z + (iz + 0.5) * voxel_size",
+     "agl": "altitude - terrain_height[x, y]",
+     "origin_z": -6.0,
+     "size_z": 220.0,
+     "max_altitude_absolute": 214.0,
+     "min_agl_relative": 30.0,
+     "terrain_min_m": 4.890361785888672,
+     "terrain_max_m": 13.232471466064453,
+     "why_origin_z_is_not_zero": "max_altitude is absolute while min_agl is relative; anchoring the grid floor to the city's lowest ground keeps the flyable band non-empty on high terrain without changing any planner formula"
+    },
+    "map": {
+     "shape": [
+      60,
+      60,
+      22
+     ],
+     "voxel_size": 10.0,
+     "origin": [
+      0.0,
+      0.0,
+      -6.0
+     ],
+     "size_z": 220.0
+    },
+    "buildings": {
+     "source_features": 27,
+     "accepted": 27,
+     "rejected": {
+      "invalid_geometry": 0,
+      "empty_after_clip": 0,
+      "below_min_area": 0
+     },
+     "rejected_total": 0,
+     "clipped_out_of_extent": 0,
+     "height_source_counts": {
+      "osm_height": 8,
+      "osm_levels": 3,
+      "gba_estimated": 16,
+      "fallback": 0
+     },
+     "explicit_height_fraction": 0.2962962962962963,
+     "levels_derived_fraction": 0.1111111111111111,
+     "gba_estimated_fraction": 0.5925925925925926,
+     "fallback_height_fraction": 0.0,
+     "height_min_m": 9.474040985107422,
+     "height_median_m": 95.19990539550781,
+     "height_max_m": 193.2
+    },
+    "terrain": {
+     "provider": "University of Bristol (data.bris)",
+     "min_elevation_m": 4.89,
+     "median_elevation_m": 9.388,
+     "max_elevation_m": 13.232,
+     "relief_m": 8.342,
+     "nodata_fraction": 0.0,
+     "filled_cells": 0,
+     "source_path": ".\\data\\real_city\\shenzhen\\raw\\dem\\fabdem\\N22E114_FABDEM_V1-2.tif",
+     "source_crs": "EPSG:4326",
+     "source_resolution_m": [
+      0.0002777777777777778,
+      0.0002777777777777778
+     ],
+     "nodata_value": -9999.0,
+     "resampling": "bilinear",
+     "product": "FABDEM V1.2 (Forest And Buildings removed Copernicus DEM)",
+     "version": "V1-2",
+     "dataset_id": "s5hqmjcdj8yo2ibzi9b4ew3sn",
+     "nominal_resolution_m": 30.0,
+     "nominal_resolution_note": "~30 m / 1 arc-second",
+     "vertical_unit": "metre",
+     "vertical_datum": "EGM2008 geoid (inherited from Copernicus GLO-30)",
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "citation": "Hawker, L., Uhe, P., Paulo, L., Sosa, J., Savage, J., Sampson, C., Neal, J. (2022). A 30 m global map of elevation with forests and buildings removed. Environmental Research Letters 17, 024016.",
+     "terrain_model": "bare earth (DTM)",
+     "resolution_caveat": "native ~30 m; resampling onto the 10 m planner grid does not create 10 m terrain information",
+     "tiles": [
+      "N22E114_FABDEM_V1-2.tif"
+     ],
+     "tile_count": 1
+    },
+    "occupancy": {
+     "occupied_voxel_fraction": 0.2234469696969697,
+     "flyable_voxel_fraction": 0.6825126262626262,
+     "flyable_voxels": 54055,
+     "columns_with_a_building": 1218
+    },
+    "policies": {
+     "height": {
+      "priority": [
+       "osm_height",
+       "osm_levels",
+       "gba_estimated",
+       "fallback"
+      ],
+      "floor_height_m": 3.0,
+      "fallback_height_m": 9.0,
+      "clamp_m": [
+       2.0,
+       700.0
+      ],
+      "randomised": false
+     },
+     "terrain": {
+      "missing_data": "nearest",
+      "max_nodata_fraction": 0.2,
+      "vertical_unit": "metre"
+     },
+     "building_clearance_m": 10.0,
+     "inflation_note": "building_clearance is applied once during rasterisation, mirroring BuildingGenerator.stamp_into; ConstraintChecker's safety_clearance dilation is a separate later stage and is not duplicated here"
+    }
+   },
+   "terrain_contamination": {
+    "comparable": true,
+    "mean_elevation_under_buildings_m": 9.151724033167797,
+    "mean_elevation_open_ground_m": 9.478318953894448,
+    "delta_m": -0.32659492072665053,
+    "built_columns": 1218,
+    "open_columns": 2382,
+    "interpretation": "a large positive delta is the signature of a surface model whose 'terrain' already contains the buildings"
+   },
+   "probe": {
+    "candidates_scanned": 49,
+    "start_resolved": [
+     1,
+     1,
+     5
+    ],
+    "goal_resolved": [
+     53,
+     56,
+     4
+    ],
+    "screen": {
+     "accepted": true,
+     "fallback_used": false,
+     "relaxed_success": true,
+     "relaxed_cost": 47.8164309327969,
+     "relaxed_expanded": 190514,
+     "relaxed_runtime_s": 59.112192499917,
+     "fallback_expanded": 0,
+     "fallback_runtime_s": 0.0,
+     "total_expanded": 190514,
+     "total_runtime_s": 59.112192499917,
+     "replay": {
+      "feasible": true,
+      "total_energy_wh": 29.22292579268656,
+      "nodes": 72,
+      "first_violation_at": null,
+      "first_violation_reason": "",
+      "min_slack_wh": 386.77707420731326
+     },
+     "reason": "the relaxed optimum is finite-battery feasible, so by Proposition 1 it is the finite-battery optimum"
+    },
+    "screen_wall_s": 65.53862960007973,
+    "unbounded_a1_expansions": 190514,
+    "unbounded_a1_runtime_s": 59.112192499917,
+    "relaxed_path_finite_battery_feasible": true,
+    "certificate_accepted": true,
+    "pareto_fallback_needed": false,
+    "total_expansions": 190514,
+    "planned": true,
+    "replay": {
+     "feasible": true,
+     "total_energy_wh": 29.22292579268656,
+     "nodes": 72,
+     "first_violation_at": null,
+     "first_violation_reason": "",
+     "min_slack_wh": 386.77707420731326
+    },
+    "distance_m": 1093.2952812604726,
+    "energy_wh": 39.21872368582209,
+    "path_validity": {
+     "valid": true,
+     "interior_voxels": 72,
+     "takeoff_authorised": true,
+     "landing_authorised": true,
+     "violations": []
+    }
+   }
+  },
+  "chongqing": {
+   "city": "chongqing",
+   "extent_m": 600.0,
+   "projected_crs": "EPSG:32648",
+   "bbox_south_west_north_east": [
+    29.56025723019036,
+    106.54846283254525,
+    29.565742704462462,
+    106.55473733239953
+   ],
+   "osm": {
+    "raw_bytes": 115374,
+    "sha256": "7e1c0cd210a8231f9c0fe5b39f129cd9dda9085233fbc014fdc8d72f4eead76b",
+    "features_parsed": 127,
+    "rejected": {
+     "too_few_vertices": 0,
+     "no_geometry": 0,
+     "empty_outer": 0,
+     "unsupported_type": 0
+    }
+   },
+   "gba": {
+    "provider": "Technical University of Munich / DLR (zhu-xlab)",
+    "product": "GBA.LoD1 heights joined through GBA.ODbLPolygon geometry; GBA.Height (the raster) is gated and is not used",
+    "estimation": "satellite-derived global estimate",
+    "match_statistic": "footprint_median",
+    "lod1_match_radius_m": 15.0,
+    "wording_rule": "satellite-derived, globally estimated building height (GlobalBuildingAtlas) -- an estimate, not ground truth, not surveyed and not cadastral",
+    "attached": true,
+    "cell": {
+     "region": "asiawest",
+     "cell": "e105_n30_e110_n25",
+     "polygon_repo": "zhu-xlab/GBA.ODbLPolygon",
+     "polygon_file": "asiawest/e105_n30_e110_n25.geojson",
+     "lod1_repo": "zhu-xlab/GBA.LoD1",
+     "lod1_file": "LoD1/asiawest/e105_n30_e110_n25.json"
+    },
+    "matching_rule": "max_overlap_above_min_fraction",
+    "matching_rule_version": "stage12b.1",
+    "min_overlap_fraction": 0.3,
+    "cache_stats": {
+     "polygons_in_extent": 128,
+     "polygon_sources": {
+      "osm": 128
+     },
+     "polygon_lines_scanned": 42867,
+     "polygon_features_parsed": 605,
+     "polygon_fetch_s": 3.373016499914229,
+     "heights_found": 128,
+     "heights_nodata": 0,
+     "lod1_bytes_scanned": 489948790,
+     "height_fetch_s": 168.02458250010386
+    },
+    "match_stats": {
+     "source": "gba_lod1_polygon_overlap",
+     "rule": "max_overlap_above_min_fraction",
+     "rule_version": "stage12b.1",
+     "min_overlap_fraction": 0.3,
+     "polygons_available": 128,
+     "heights_available": 128,
+     "hits": 103,
+     "misses": 8,
+     "below_overlap": 8,
+     "matched_but_no_height": 0
+    }
+   },
+   "gba_matches": [
+    {
+     "osm_id": "way/302764526",
+     "height_m": 25.666,
+     "height_source": "gba_estimated",
+     "vertices": 14,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm302764526CHN",
+      "overlap_fraction": 0.9999832849819543,
+      "height_m": 25.666183471679688,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/749334281",
+     "height_m": 21.045,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm749334281CHN",
+      "overlap_fraction": 0.9999999999761465,
+      "height_m": 21.044580459594727,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/749334282",
+     "height_m": 18.608,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm749334282CHN",
+      "overlap_fraction": 0.9999999999672313,
+      "height_m": 18.607933044433594,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213840",
+     "height_m": 16.235,
+     "height_source": "gba_estimated",
+     "vertices": 29,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213840CHN",
+      "overlap_fraction": 0.9999999999563678,
+      "height_m": 16.23516845703125,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213841",
+     "height_m": 13.423,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213841CHN",
+      "overlap_fraction": 0.9999999999738678,
+      "height_m": 13.423049926757812,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213842",
+     "height_m": 15.212,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213842CHN",
+      "overlap_fraction": 0.9999999999516649,
+      "height_m": 15.212176322937012,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213843",
+     "height_m": 10.412,
+     "height_source": "gba_estimated",
+     "vertices": 16,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213843CHN",
+      "overlap_fraction": 0.9999999999671747,
+      "height_m": 10.412342071533203,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213844",
+     "height_m": 15.073,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213844CHN",
+      "overlap_fraction": 0.9999999999436454,
+      "height_m": 15.073202133178711,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213845",
+     "height_m": 15.671,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213845CHN",
+      "overlap_fraction": 0.9999999999450275,
+      "height_m": 15.671417236328125,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213850",
+     "height_m": 16.499,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213850CHN",
+      "overlap_fraction": 0.9999999999421486,
+      "height_m": 16.499433517456055,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213851",
+     "height_m": 14.538,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213851CHN",
+      "overlap_fraction": 0.9999999999252789,
+      "height_m": 14.537970542907715,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213852",
+     "height_m": 13.996,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213852CHN",
+      "overlap_fraction": 0.9999999999494787,
+      "height_m": 13.996420860290527,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213855",
+     "height_m": 12.516,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213855CHN",
+      "overlap_fraction": 0.9999999998370117,
+      "height_m": 12.515600204467773,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213856",
+     "height_m": 18.993,
+     "height_source": "gba_estimated",
+     "vertices": 29,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213856CHN",
+      "overlap_fraction": 0.9999999999537622,
+      "height_m": 18.99346923828125,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213857",
+     "height_m": 14.5,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213857CHN",
+      "overlap_fraction": 0.9999999999415127,
+      "height_m": 14.500263214111328,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213858",
+     "height_m": 19.482,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213858CHN",
+      "overlap_fraction": 0.9999999999239826,
+      "height_m": 19.482433319091797,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213859",
+     "height_m": 18.566,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213859CHN",
+      "overlap_fraction": 0.9999999999309246,
+      "height_m": 18.565505981445312,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213860",
+     "height_m": 4.363,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213860CHN",
+      "overlap_fraction": 0.9999999995947377,
+      "height_m": 4.363132476806641,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213861",
+     "height_m": 20.869,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213861CHN",
+      "overlap_fraction": 0.9999999999623681,
+      "height_m": 20.868858337402344,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213862",
+     "height_m": 10.647,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213862CHN",
+      "overlap_fraction": 0.9999999997611414,
+      "height_m": 10.646766662597656,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213863",
+     "height_m": 10.167,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213863CHN",
+      "overlap_fraction": 0.9999999997724903,
+      "height_m": 10.16675090789795,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213865",
+     "height_m": 14.721,
+     "height_source": "gba_estimated",
+     "vertices": 21,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213865CHN",
+      "overlap_fraction": 0.9999999999449696,
+      "height_m": 14.721012115478516,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213866",
+     "height_m": 16.176,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213866CHN",
+      "overlap_fraction": 0.9999999999779904,
+      "height_m": 16.17637825012207,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213867",
+     "height_m": 13.526,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213867CHN",
+      "overlap_fraction": 0.9999999999513751,
+      "height_m": 13.526141166687012,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213868",
+     "height_m": 11.936,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213868CHN",
+      "overlap_fraction": 0.9999999998510262,
+      "height_m": 11.936037063598633,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213869",
+     "height_m": 12.262,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213869CHN",
+      "overlap_fraction": 0.9999999999625975,
+      "height_m": 12.262126922607422,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213870",
+     "height_m": 12.767,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213870CHN",
+      "overlap_fraction": 0.9999999999370508,
+      "height_m": 12.766546249389648,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213871",
+     "height_m": 9.526,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213871CHN",
+      "overlap_fraction": 0.9999999999820612,
+      "height_m": 9.526421546936035,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213876",
+     "height_m": 13.673,
+     "height_source": "gba_estimated",
+     "vertices": 27,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213876CHN",
+      "overlap_fraction": 0.9999999999638883,
+      "height_m": 13.672895431518555,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213877",
+     "height_m": 15.332,
+     "height_source": "gba_estimated",
+     "vertices": 23,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213877CHN",
+      "overlap_fraction": 0.9999999999594795,
+      "height_m": 15.332388877868652,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213881",
+     "height_m": 19.521,
+     "height_source": "gba_estimated",
+     "vertices": 17,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213881CHN",
+      "overlap_fraction": 0.999999999953424,
+      "height_m": 19.520549774169922,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213882",
+     "height_m": 18.217,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213882CHN",
+      "overlap_fraction": 1.0,
+      "height_m": 18.217182159423828,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213883",
+     "height_m": 13.344,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213883CHN",
+      "overlap_fraction": 0.9999999998871136,
+      "height_m": 13.344218254089355,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213884",
+     "height_m": 11.183,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213884CHN",
+      "overlap_fraction": 0.9999999999189927,
+      "height_m": 11.182893753051758,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213885",
+     "height_m": 8.034,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213885CHN",
+      "overlap_fraction": 0.9999999999575074,
+      "height_m": 8.034074783325195,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213886",
+     "height_m": 22.732,
+     "height_source": "gba_estimated",
+     "vertices": 19,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213886CHN",
+      "overlap_fraction": 0.9999999999374627,
+      "height_m": 22.732215881347656,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213887",
+     "height_m": 17.967,
+     "height_source": "gba_estimated",
+     "vertices": 25,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213887CHN",
+      "overlap_fraction": 0.9999999999500885,
+      "height_m": 17.96674919128418,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213888",
+     "height_m": 23.349,
+     "height_source": "gba_estimated",
+     "vertices": 16,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213888CHN",
+      "overlap_fraction": 0.9999999999366784,
+      "height_m": 23.349000930786133,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213889",
+     "height_m": 26.192,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213889CHN",
+      "overlap_fraction": 0.9999999999123989,
+      "height_m": 26.192110061645508,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213890",
+     "height_m": 26.192,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213890CHN",
+      "overlap_fraction": 0.9999999999383199,
+      "height_m": 26.192110061645508,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213891",
+     "height_m": 22.456,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213891CHN",
+      "overlap_fraction": 0.9999999999092023,
+      "height_m": 22.45608901977539,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213892",
+     "height_m": 24.925,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213892CHN",
+      "overlap_fraction": 0.9999999999831387,
+      "height_m": 24.924697875976562,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213893",
+     "height_m": 17.223,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213893CHN",
+      "overlap_fraction": 0.9999999998780524,
+      "height_m": 17.222646713256836,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213894",
+     "height_m": 12.548,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213894CHN",
+      "overlap_fraction": 0.9999999999413987,
+      "height_m": 12.548006057739258,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213895",
+     "height_m": 27.353,
+     "height_source": "gba_estimated",
+     "vertices": 14,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213895CHN",
+      "overlap_fraction": 0.9999999999527506,
+      "height_m": 27.3526668548584,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213896",
+     "height_m": 16.501,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213896CHN",
+      "overlap_fraction": 0.9999999999650173,
+      "height_m": 16.50081443786621,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213897",
+     "height_m": 16.767,
+     "height_source": "gba_estimated",
+     "vertices": 23,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213897CHN",
+      "overlap_fraction": 0.9999999999374836,
+      "height_m": 16.767406463623047,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846213898",
+     "height_m": 24.669,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846213898CHN",
+      "overlap_fraction": 0.9999999999569952,
+      "height_m": 24.669326782226562,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585379",
+     "height_m": 18.817,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585379CHN",
+      "overlap_fraction": 0.9999999999877406,
+      "height_m": 18.816776275634766,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585380",
+     "height_m": 12.676,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585380CHN",
+      "overlap_fraction": 0.9999999999230652,
+      "height_m": 12.675861358642578,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585381",
+     "height_m": 11.948,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585381CHN",
+      "overlap_fraction": 0.9999999998862736,
+      "height_m": 11.948418617248535,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585382",
+     "height_m": 25.321,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585382CHN",
+      "overlap_fraction": 0.9999999999158535,
+      "height_m": 25.320573806762695,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585383",
+     "height_m": 35.35,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585383CHN",
+      "overlap_fraction": 0.9999999999598602,
+      "height_m": 35.35049819946289,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585384",
+     "height_m": 30.606,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585384CHN",
+      "overlap_fraction": 0.9999999999643463,
+      "height_m": 30.606117248535156,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585385",
+     "height_m": 25.222,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585385CHN",
+      "overlap_fraction": 0.9999999999240133,
+      "height_m": 25.222373962402344,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585386",
+     "height_m": 38.916,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585386CHN",
+      "overlap_fraction": 0.9999999999517049,
+      "height_m": 38.91554260253906,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585387",
+     "height_m": 42.033,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585387CHN",
+      "overlap_fraction": 0.9999999999233689,
+      "height_m": 42.03333282470703,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585388",
+     "height_m": 42.033,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585388CHN",
+      "overlap_fraction": 0.9999999999563486,
+      "height_m": 42.03333282470703,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585389",
+     "height_m": 29.871,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585389CHN",
+      "overlap_fraction": 0.999999999950298,
+      "height_m": 29.870737075805664,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585390",
+     "height_m": 26.531,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585390CHN",
+      "overlap_fraction": 0.9999999999740158,
+      "height_m": 26.530742645263672,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585391",
+     "height_m": 9.175,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585391CHN",
+      "overlap_fraction": 0.9999999998187242,
+      "height_m": 9.175159454345703,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585392",
+     "height_m": 11.074,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585392CHN",
+      "overlap_fraction": 0.9999999999260867,
+      "height_m": 11.07384967803955,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585393",
+     "height_m": 11.37,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585393CHN",
+      "overlap_fraction": 0.9999999999486215,
+      "height_m": 11.370142936706543,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585394",
+     "height_m": 19.579,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585394CHN",
+      "overlap_fraction": 0.9999999999091875,
+      "height_m": 19.578536987304688,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585395",
+     "height_m": 13.226,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585395CHN",
+      "overlap_fraction": 0.9999999999550231,
+      "height_m": 13.226350784301758,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585396",
+     "height_m": 32.223,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585396CHN",
+      "overlap_fraction": 0.9999999999319822,
+      "height_m": 32.22343063354492,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585397",
+     "height_m": 40.363,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585397CHN",
+      "overlap_fraction": 0.9999999999423719,
+      "height_m": 40.36272048950195,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585398",
+     "height_m": 25.944,
+     "height_source": "gba_estimated",
+     "vertices": 24,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585398CHN",
+      "overlap_fraction": 0.47820367595955793,
+      "height_m": 25.94424819946289,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585411",
+     "height_m": 28.276,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585411CHN",
+      "overlap_fraction": 0.5254032464324649,
+      "height_m": 28.275636672973633,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585414",
+     "height_m": 36.861,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585414CHN",
+      "overlap_fraction": 0.9999999999600635,
+      "height_m": 36.86132049560547,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585425",
+     "height_m": 24.624,
+     "height_source": "gba_estimated",
+     "vertices": 17,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585425CHN",
+      "overlap_fraction": 0.9999999999500789,
+      "height_m": 24.623607635498047,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585430",
+     "height_m": 18.774,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585430CHN",
+      "overlap_fraction": 0.999999999951407,
+      "height_m": 18.77448844909668,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585436",
+     "height_m": 16.028,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585436CHN",
+      "overlap_fraction": 0.9999999999576357,
+      "height_m": 16.0282039642334,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585437",
+     "height_m": 18.9,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585437CHN",
+      "overlap_fraction": 0.9999999999353509,
+      "height_m": 18.900074005126953,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585438",
+     "height_m": 15.19,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585438CHN",
+      "overlap_fraction": 0.9999999999549476,
+      "height_m": 15.190149307250977,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585440",
+     "height_m": 7.06,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585440CHN",
+      "overlap_fraction": 0.6289305645230728,
+      "height_m": 7.059829235076904,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585443",
+     "height_m": 19.408,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585443CHN",
+      "overlap_fraction": 0.999999999942153,
+      "height_m": 19.40813446044922,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585444",
+     "height_m": 23.421,
+     "height_source": "gba_estimated",
+     "vertices": 17,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585444CHN",
+      "overlap_fraction": 0.9999999999421157,
+      "height_m": 23.420711517333984,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585445",
+     "height_m": 12.123,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585445CHN",
+      "overlap_fraction": 0.9999999998929937,
+      "height_m": 12.12305736541748,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585446",
+     "height_m": 9.722,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585446CHN",
+      "overlap_fraction": 0.9999999999862007,
+      "height_m": 9.72221565246582,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585461",
+     "height_m": 22.039,
+     "height_source": "gba_estimated",
+     "vertices": 40,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585461CHN",
+      "overlap_fraction": 0.9999999999574085,
+      "height_m": 22.038803100585938,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/846585591",
+     "height_m": 24.263,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585591CHN",
+      "overlap_fraction": 0.5690701032612043,
+      "height_m": 24.262588500976562,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057257",
+     "height_m": 8.663,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057257CHN",
+      "overlap_fraction": 0.9999999999259475,
+      "height_m": 8.66262435913086,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057258",
+     "height_m": 10.604,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057258CHN",
+      "overlap_fraction": 0.9999999998107673,
+      "height_m": 10.60413932800293,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057259",
+     "height_m": 9.385,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057259CHN",
+      "overlap_fraction": 0.9999999999649979,
+      "height_m": 9.385130882263184,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057260",
+     "height_m": 13.847,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057260CHN",
+      "overlap_fraction": 0.9999999999788757,
+      "height_m": 13.847471237182617,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057261",
+     "height_m": 9.678,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057261CHN",
+      "overlap_fraction": 0.9999999999537296,
+      "height_m": 9.677762031555176,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057262",
+     "height_m": 13.508,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057262CHN",
+      "overlap_fraction": 0.9999999999736753,
+      "height_m": 13.508122444152832,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057263",
+     "height_m": 5.076,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057263CHN",
+      "overlap_fraction": 0.999999999893084,
+      "height_m": 5.076344966888428,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057264",
+     "height_m": 8.402,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057264CHN",
+      "overlap_fraction": 0.9999999999872962,
+      "height_m": 8.401641845703125,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057265",
+     "height_m": 5.889,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057265CHN",
+      "overlap_fraction": 0.9999999999485005,
+      "height_m": 5.889130592346191,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057266",
+     "height_m": 7.45,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057266CHN",
+      "overlap_fraction": 0.9999999998847984,
+      "height_m": 7.450310707092285,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057267",
+     "height_m": 7.17,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057267CHN",
+      "overlap_fraction": 0.999999999898229,
+      "height_m": 7.169874668121338,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057268",
+     "height_m": 6.436,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057268CHN",
+      "overlap_fraction": 0.9999999995720648,
+      "height_m": 6.436232566833496,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057269",
+     "height_m": 7.38,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057269CHN",
+      "overlap_fraction": 0.9999999998211221,
+      "height_m": 7.379864692687988,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057270",
+     "height_m": 7.76,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057270CHN",
+      "overlap_fraction": 0.9999999999006135,
+      "height_m": 7.759759426116943,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057271",
+     "height_m": 6.798,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057271CHN",
+      "overlap_fraction": 0.9999999999351917,
+      "height_m": 6.797914981842041,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057272",
+     "height_m": 8.17,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057272CHN",
+      "overlap_fraction": 0.9999999999358546,
+      "height_m": 8.1697998046875,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/960057273",
+     "height_m": 8.991,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm960057273CHN",
+      "overlap_fraction": 0.9999999999473216,
+      "height_m": 8.991460800170898,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1244287813",
+     "height_m": 21.579,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1244287813CHN",
+      "overlap_fraction": 0.999999999970198,
+      "height_m": 21.57880210876465,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1258683255",
+     "height_m": 22.465,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1258683255CHN",
+      "overlap_fraction": 0.9999999999411311,
+      "height_m": 22.464778900146484,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1480666833",
+     "height_m": 13.138,
+     "height_source": "gba_estimated",
+     "vertices": 19,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm846585404CHN",
+      "overlap_fraction": 0.34088832598087815,
+      "height_m": 13.137513160705566,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "relation/20238308",
+     "height_m": 12.347,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 1,
+     "match": {
+      "gba_id": "osm846585403CHN",
+      "overlap_fraction": 0.6525729241916332,
+      "height_m": 12.347387313842773,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    }
+   ],
+   "import_s": 0.34684029989875853,
+   "dem": {
+    "provider": "fabdem_v1-2",
+    "tiles": [
+     "N29E106_FABDEM_V1-2.tif"
+    ],
+    "sha256": [
+     "1b578060406bb6abfa5523cc9fdd83517713d3833b77a5d38d6301b0ddd7f22a"
+    ],
+    "native_resolution_m": 30.0
+   },
+   "cache_identity": "274b0af3e2dc495c20310580dadd02773cf87c176aed6b26d51ff1ac40ea1aa3",
+   "quality": {
+    "city": "chongqing",
+    "display_name": "\u91cd\u5e86 Chongqing",
+    "morphology_note_is_descriptive_only": "extreme terrain relief, mountain city -- stresses the DEM path",
+    "requested_area": {
+     "extent_m": 600.0,
+     "area_km2": 0.36,
+     "center_lat": 29.563,
+     "center_lon": 106.5516
+    },
+    "crs": {
+     "source_crs": "EPSG:4326",
+     "projected_crs": "EPSG:32648",
+     "transformation_direction": "WGS84 (lon, lat) -> projected (E, N) -> world (x, y) = projected - local_origin",
+     "local_origin_projected": [
+      650009.0300813012,
+      3271068.1112565873
+     ],
+     "local_origin_meaning": "planner world (0, 0); south-west map corner",
+     "extent_m": 600.0,
+     "projected_bounds": [
+      650009.0300813012,
+      3271068.1112565873,
+      650609.0300813012,
+      3271668.1112565873
+     ],
+     "wgs84_bbox_south_west_north_east": [
+      29.56025723019036,
+      106.54846283254525,
+      29.565742704462462,
+      106.55473733239953
+     ],
+     "units": "metre"
+    },
+    "vertical": {
+     "convention": "z is ABSOLUTE elevation, shared datum with terrain",
+     "altitude_of_layer": "origin_z + (iz + 0.5) * voxel_size",
+     "agl": "altitude - terrain_height[x, y]",
+     "origin_z": 198.0,
+     "size_z": 260.0,
+     "max_altitude_absolute": 458.0,
+     "min_agl_relative": 30.0,
+     "terrain_min_m": 208.31031799316406,
+     "terrain_max_m": 251.2235107421875,
+     "why_origin_z_is_not_zero": "max_altitude is absolute while min_agl is relative; anchoring the grid floor to the city's lowest ground keeps the flyable band non-empty on high terrain without changing any planner formula"
+    },
+    "map": {
+     "shape": [
+      60,
+      60,
+      26
+     ],
+     "voxel_size": 10.0,
+     "origin": [
+      0.0,
+      0.0,
+      198.0
+     ],
+     "size_z": 260.0
+    },
+    "buildings": {
+     "source_features": 127,
+     "accepted": 127,
+     "rejected": {
+      "invalid_geometry": 0,
+      "empty_after_clip": 0,
+      "below_min_area": 0
+     },
+     "rejected_total": 0,
+     "clipped_out_of_extent": 0,
+     "height_source_counts": {
+      "osm_height": 0,
+      "osm_levels": 16,
+      "gba_estimated": 103,
+      "fallback": 8
+     },
+     "explicit_height_fraction": 0.0,
+     "levels_derived_fraction": 0.12598425196850394,
+     "gba_estimated_fraction": 0.8110236220472441,
+     "fallback_height_fraction": 0.06299212598425197,
+     "height_min_m": 3.0,
+     "height_median_m": 13.672895431518555,
+     "height_max_m": 42.03333282470703
+    },
+    "terrain": {
+     "provider": "University of Bristol (data.bris)",
+     "min_elevation_m": 208.31,
+     "median_elevation_m": 227.414,
+     "max_elevation_m": 251.224,
+     "relief_m": 42.913,
+     "nodata_fraction": 0.0,
+     "filled_cells": 0,
+     "source_path": ".\\data\\real_city\\chongqing\\raw\\dem\\fabdem\\N29E106_FABDEM_V1-2.tif",
+     "source_crs": "EPSG:4326",
+     "source_resolution_m": [
+      0.0002777777777777778,
+      0.0002777777777777778
+     ],
+     "nodata_value": -9999.0,
+     "resampling": "bilinear",
+     "product": "FABDEM V1.2 (Forest And Buildings removed Copernicus DEM)",
+     "version": "V1-2",
+     "dataset_id": "s5hqmjcdj8yo2ibzi9b4ew3sn",
+     "nominal_resolution_m": 30.0,
+     "nominal_resolution_note": "~30 m / 1 arc-second",
+     "vertical_unit": "metre",
+     "vertical_datum": "EGM2008 geoid (inherited from Copernicus GLO-30)",
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "citation": "Hawker, L., Uhe, P., Paulo, L., Sosa, J., Savage, J., Sampson, C., Neal, J. (2022). A 30 m global map of elevation with forests and buildings removed. Environmental Research Letters 17, 024016.",
+     "terrain_model": "bare earth (DTM)",
+     "resolution_caveat": "native ~30 m; resampling onto the 10 m planner grid does not create 10 m terrain information",
+     "tiles": [
+      "N29E106_FABDEM_V1-2.tif"
+     ],
+     "tile_count": 1
+    },
+    "occupancy": {
+     "occupied_voxel_fraction": 0.17868589743589744,
+     "flyable_voxel_fraction": 0.7586324786324786,
+     "flyable_voxels": 71008,
+     "columns_with_a_building": 1987
+    },
+    "policies": {
+     "height": {
+      "priority": [
+       "osm_height",
+       "osm_levels",
+       "gba_estimated",
+       "fallback"
+      ],
+      "floor_height_m": 3.0,
+      "fallback_height_m": 9.0,
+      "clamp_m": [
+       2.0,
+       700.0
+      ],
+      "randomised": false
+     },
+     "terrain": {
+      "missing_data": "nearest",
+      "max_nodata_fraction": 0.2,
+      "vertical_unit": "metre"
+     },
+     "building_clearance_m": 10.0,
+     "inflation_note": "building_clearance is applied once during rasterisation, mirroring BuildingGenerator.stamp_into; ConstraintChecker's safety_clearance dilation is a separate later stage and is not duplicated here"
+    }
+   },
+   "terrain_contamination": {
+    "comparable": true,
+    "mean_elevation_under_buildings_m": 230.5722852072406,
+    "mean_elevation_open_ground_m": 226.8435358755794,
+    "delta_m": 3.72874933166122,
+    "built_columns": 1987,
+    "open_columns": 1613,
+    "interpretation": "a large positive delta is the signature of a surface model whose 'terrain' already contains the buildings"
+   },
+   "probe": {
+    "candidates_scanned": 49,
+    "start_resolved": [
+     1,
+     52,
+     5
+    ],
+    "goal_resolved": [
+     48,
+     1,
+     6
+    ],
+    "screen": {
+     "accepted": true,
+     "fallback_used": false,
+     "relaxed_success": true,
+     "relaxed_cost": 40.568859439637926,
+     "relaxed_expanded": 32562,
+     "relaxed_runtime_s": 10.273564899805933,
+     "fallback_expanded": 0,
+     "fallback_runtime_s": 0.0,
+     "total_expanded": 32562,
+     "total_runtime_s": 10.273564899805933,
+     "replay": {
+      "feasible": true,
+      "total_energy_wh": 24.88590322194602,
+      "nodes": 57,
+      "first_violation_at": null,
+      "first_violation_reason": "",
+      "min_slack_wh": 391.114096778054
+     },
+     "reason": "the relaxed optimum is finite-battery feasible, so by Proposition 1 it is the finite-battery optimum"
+    },
+    "screen_wall_s": 20.778195899911225,
+    "unbounded_a1_expansions": 32562,
+    "unbounded_a1_runtime_s": 10.273564899805933,
+    "relaxed_path_finite_battery_feasible": true,
+    "certificate_accepted": true,
+    "pareto_fallback_needed": false,
+    "total_expansions": 32562,
+    "planned": true,
+    "replay": {
+     "feasible": true,
+     "total_energy_wh": 24.88590322194602,
+     "nodes": 57,
+     "first_violation_at": null,
+     "first_violation_reason": "",
+     "min_slack_wh": 391.114096778054
+    },
+    "distance_m": 956.3638586596668,
+    "energy_wh": 36.96347364914679,
+    "path_validity": {
+     "valid": true,
+     "interior_voxels": 57,
+     "takeoff_authorised": true,
+     "landing_authorised": true,
+     "violations": []
+    }
+   }
+  },
+  "shanghai": {
+   "city": "shanghai",
+   "extent_m": 600.0,
+   "projected_crs": "EPSG:32651",
+   "bbox_south_west_north_east": [
+    31.22765667561332,
+    121.47050745164563,
+    31.23314325404785,
+    121.47689236901907
+   ],
+   "osm": {
+    "raw_bytes": 84482,
+    "sha256": "66bab657f90a8298970624a993a74665d5b09339bd024867822b0af411fb2293",
+    "features_parsed": 99,
+    "rejected": {
+     "too_few_vertices": 0,
+     "no_geometry": 0,
+     "empty_outer": 0,
+     "unsupported_type": 0
+    }
+   },
+   "gba": {
+    "provider": "Technical University of Munich / DLR (zhu-xlab)",
+    "product": "GBA.LoD1 heights joined through GBA.ODbLPolygon geometry; GBA.Height (the raster) is gated and is not used",
+    "estimation": "satellite-derived global estimate",
+    "match_statistic": "footprint_median",
+    "lod1_match_radius_m": 15.0,
+    "wording_rule": "satellite-derived, globally estimated building height (GlobalBuildingAtlas) -- an estimate, not ground truth, not surveyed and not cadastral",
+    "attached": true,
+    "cell": {
+     "region": "asiaeast",
+     "cell": "e120_n35_e125_n30",
+     "polygon_repo": "zhu-xlab/GBA.ODbLPolygon",
+     "polygon_file": "asiaeast/e120_n35_e125_n30.geojson",
+     "lod1_repo": "zhu-xlab/GBA.LoD1",
+     "lod1_file": "LoD1/asiaeast/e120_n35_e125_n30.json"
+    },
+    "matching_rule": "max_overlap_above_min_fraction",
+    "matching_rule_version": "stage12b.1",
+    "min_overlap_fraction": 0.3,
+    "cache_stats": {
+     "polygons_in_extent": 96,
+     "polygon_sources": {
+      "osm": 96
+     },
+     "polygon_lines_scanned": 328945,
+     "polygon_features_parsed": 688,
+     "polygon_fetch_s": 9.689288499997929,
+     "heights_found": 96,
+     "heights_nodata": 0,
+     "lod1_bytes_scanned": 545969287,
+     "height_fetch_s": 43.03638379997574
+    },
+    "match_stats": {
+     "source": "gba_lod1_polygon_overlap",
+     "rule": "max_overlap_above_min_fraction",
+     "rule_version": "stage12b.1",
+     "min_overlap_fraction": 0.3,
+     "polygons_available": 96,
+     "heights_available": 96,
+     "hits": 91,
+     "misses": 1,
+     "below_overlap": 1,
+     "matched_but_no_height": 0
+    }
+   },
+   "gba_matches": [
+    {
+     "osm_id": "way/39763847",
+     "height_m": 55.312,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm39763847CHN",
+      "overlap_fraction": 0.9999999999947423,
+      "height_m": 55.31171798706055,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/39764614",
+     "height_m": 21.802,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm39764614CHN",
+      "overlap_fraction": 0.9999999999626707,
+      "height_m": 21.802173614501953,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/133465370",
+     "height_m": 21.612,
+     "height_source": "gba_estimated",
+     "vertices": 16,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm133465370CHN",
+      "overlap_fraction": 0.9999999999806859,
+      "height_m": 21.612133026123047,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/133465399",
+     "height_m": 10.546,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm133465399CHN",
+      "overlap_fraction": 0.9999999999016802,
+      "height_m": 10.54641056060791,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/161090899",
+     "height_m": 34.167,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm161090899CHN",
+      "overlap_fraction": 0.9999999999925607,
+      "height_m": 34.16703796386719,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/178702676",
+     "height_m": 71.316,
+     "height_source": "gba_estimated",
+     "vertices": 33,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm178702676CHN",
+      "overlap_fraction": 0.9999999999795138,
+      "height_m": 71.3156509399414,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/178725447",
+     "height_m": 9.776,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm178725447CHN",
+      "overlap_fraction": 0.9999999997886344,
+      "height_m": 9.776178359985352,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/178731807",
+     "height_m": 11.044,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm178731807CHN",
+      "overlap_fraction": 0.9999999999751646,
+      "height_m": 11.043701171875,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/178731810",
+     "height_m": 9.934,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm178731810CHN",
+      "overlap_fraction": 0.9999999999920127,
+      "height_m": 9.934231758117676,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/178732945",
+     "height_m": 2.0,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm178732945CHN",
+      "overlap_fraction": 0.999999999868821,
+      "height_m": 1.93971848487854,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/178737602",
+     "height_m": 6.161,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm178737602CHN",
+      "overlap_fraction": 0.9999999999562019,
+      "height_m": 6.160656929016113,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/192040784",
+     "height_m": 69.877,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm192040784CHN",
+      "overlap_fraction": 0.9999999999655825,
+      "height_m": 69.87731170654297,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237841",
+     "height_m": 14.652,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237841CHN",
+      "overlap_fraction": 0.9999999998736736,
+      "height_m": 14.651895523071289,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237848",
+     "height_m": 51.909,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237848CHN",
+      "overlap_fraction": 0.9999999998770885,
+      "height_m": 51.908687591552734,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237851",
+     "height_m": 11.618,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237851CHN",
+      "overlap_fraction": 0.9999999999153022,
+      "height_m": 11.61816692352295,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237855",
+     "height_m": 9.842,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237855CHN",
+      "overlap_fraction": 0.9999999999235064,
+      "height_m": 9.842416763305664,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237857",
+     "height_m": 19.277,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237857CHN",
+      "overlap_fraction": 0.99999999992082,
+      "height_m": 19.277395248413086,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237860",
+     "height_m": 38.176,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237860CHN",
+      "overlap_fraction": 0.9999999999973967,
+      "height_m": 38.17616653442383,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237863",
+     "height_m": 16.449,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237863CHN",
+      "overlap_fraction": 0.9999999999568683,
+      "height_m": 16.448780059814453,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237865",
+     "height_m": 9.056,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237865CHN",
+      "overlap_fraction": 0.9999999999512543,
+      "height_m": 9.056296348571777,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237869",
+     "height_m": 21.001,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237869CHN",
+      "overlap_fraction": 0.999999999974391,
+      "height_m": 21.001026153564453,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237870",
+     "height_m": 79.452,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237870CHN",
+      "overlap_fraction": 0.9999999999894214,
+      "height_m": 79.45211029052734,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237875",
+     "height_m": 39.475,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237875CHN",
+      "overlap_fraction": 0.999999999959674,
+      "height_m": 39.47518539428711,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237877",
+     "height_m": 17.213,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237877CHN",
+      "overlap_fraction": 0.9999999998829415,
+      "height_m": 17.213451385498047,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237881",
+     "height_m": 25.777,
+     "height_source": "gba_estimated",
+     "vertices": 11,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237881CHN",
+      "overlap_fraction": 0.9999999999251249,
+      "height_m": 25.77664566040039,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237882",
+     "height_m": 15.422,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237882CHN",
+      "overlap_fraction": 1.0000000000000002,
+      "height_m": 15.421650886535645,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237887",
+     "height_m": 18.722,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237887CHN",
+      "overlap_fraction": 0.9999999999806968,
+      "height_m": 18.722267150878906,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237893",
+     "height_m": 16.26,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237893CHN",
+      "overlap_fraction": 0.9999999999503297,
+      "height_m": 16.260469436645508,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237896",
+     "height_m": 22.532,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237896CHN",
+      "overlap_fraction": 0.9999999999338977,
+      "height_m": 22.532455444335938,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237905",
+     "height_m": 13.818,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237905CHN",
+      "overlap_fraction": 0.9999999998528999,
+      "height_m": 13.817546844482422,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237908",
+     "height_m": 15.861,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237908CHN",
+      "overlap_fraction": 0.9999999999711521,
+      "height_m": 15.86136245727539,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237927",
+     "height_m": 13.906,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237927CHN",
+      "overlap_fraction": 0.99999999988769,
+      "height_m": 13.906305313110352,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237928",
+     "height_m": 16.799,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237928CHN",
+      "overlap_fraction": 0.9999999999680941,
+      "height_m": 16.798770904541016,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237932",
+     "height_m": 12.008,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237932CHN",
+      "overlap_fraction": 0.9999999998828463,
+      "height_m": 12.007769584655762,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237933",
+     "height_m": 10.571,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237933CHN",
+      "overlap_fraction": 0.9999999999705159,
+      "height_m": 10.57099437713623,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237942",
+     "height_m": 47.877,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237942CHN",
+      "overlap_fraction": 0.9999999999133908,
+      "height_m": 47.87657165527344,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237948",
+     "height_m": 67.387,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237948CHN",
+      "overlap_fraction": 0.9999999999924912,
+      "height_m": 67.38668823242188,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237952",
+     "height_m": 42.612,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237952CHN",
+      "overlap_fraction": 0.9999999999893544,
+      "height_m": 42.611907958984375,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237956",
+     "height_m": 9.302,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237956CHN",
+      "overlap_fraction": 0.9999999998612813,
+      "height_m": 9.301501274108887,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237969",
+     "height_m": 16.923,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237969CHN",
+      "overlap_fraction": 0.9999999999612329,
+      "height_m": 16.92282485961914,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237973",
+     "height_m": 23.306,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237973CHN",
+      "overlap_fraction": 1.0,
+      "height_m": 23.306238174438477,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237977",
+     "height_m": 11.319,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237977CHN",
+      "overlap_fraction": 0.9999999999851433,
+      "height_m": 11.319010734558105,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237981",
+     "height_m": 14.592,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237981CHN",
+      "overlap_fraction": 0.9999999999800866,
+      "height_m": 14.592301368713379,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237991",
+     "height_m": 12.008,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237991CHN",
+      "overlap_fraction": 0.9999999997861109,
+      "height_m": 12.007769584655762,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237993",
+     "height_m": 15.422,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237993CHN",
+      "overlap_fraction": 0.9999999998752525,
+      "height_m": 15.421650886535645,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237994",
+     "height_m": 13.484,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237994CHN",
+      "overlap_fraction": 0.9999999998708887,
+      "height_m": 13.48448371887207,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237995",
+     "height_m": 8.836,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237995CHN",
+      "overlap_fraction": 0.9999999999642754,
+      "height_m": 8.836441993713379,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237997",
+     "height_m": 37.772,
+     "height_source": "gba_estimated",
+     "vertices": 13,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237997CHN",
+      "overlap_fraction": 0.9999999999783914,
+      "height_m": 37.77248764038086,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369237998",
+     "height_m": 12.933,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237998CHN",
+      "overlap_fraction": 0.9999999999833166,
+      "height_m": 12.933173179626465,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238000",
+     "height_m": 8.918,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238000CHN",
+      "overlap_fraction": 0.9999999998977368,
+      "height_m": 8.918299674987793,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238003",
+     "height_m": 16.857,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238003CHN",
+      "overlap_fraction": 0.9999999998926598,
+      "height_m": 16.857128143310547,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238011",
+     "height_m": 50.728,
+     "height_source": "gba_estimated",
+     "vertices": 18,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238011CHN",
+      "overlap_fraction": 0.9999999999867473,
+      "height_m": 50.72842025756836,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238016",
+     "height_m": 35.5,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238016CHN",
+      "overlap_fraction": 0.9999999999523654,
+      "height_m": 35.50029754638672,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238017",
+     "height_m": 24.355,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238017CHN",
+      "overlap_fraction": 0.9999999999999999,
+      "height_m": 24.354705810546875,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238020",
+     "height_m": 45.294,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238020CHN",
+      "overlap_fraction": 0.9999999999255068,
+      "height_m": 45.294227600097656,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238021",
+     "height_m": 20.306,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238021CHN",
+      "overlap_fraction": 0.9999999999989488,
+      "height_m": 20.305892944335938,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369238022",
+     "height_m": 15.237,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238022CHN",
+      "overlap_fraction": 0.9999999999719589,
+      "height_m": 15.236973762512207,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/369317447",
+     "height_m": 16.476,
+     "height_source": "gba_estimated",
+     "vertices": 12,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369317447CHN",
+      "overlap_fraction": 0.9999999999482844,
+      "height_m": 16.475505828857422,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/372180394",
+     "height_m": 60.901,
+     "height_source": "gba_estimated",
+     "vertices": 32,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm372180394CHN",
+      "overlap_fraction": 0.9999999999932547,
+      "height_m": 60.90064239501953,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/436817401",
+     "height_m": 74.138,
+     "height_source": "gba_estimated",
+     "vertices": 17,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm436817401CHN",
+      "overlap_fraction": 0.9999999999803163,
+      "height_m": 74.1383056640625,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/436817402",
+     "height_m": 87.155,
+     "height_source": "gba_estimated",
+     "vertices": 21,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm436817402CHN",
+      "overlap_fraction": 0.9999999999821515,
+      "height_m": 87.15536499023438,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065009",
+     "height_m": 15.117,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065009CHN",
+      "overlap_fraction": 0.9999999999220777,
+      "height_m": 15.117012977600098,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065010",
+     "height_m": 15.03,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065010CHN",
+      "overlap_fraction": 0.9999999998852845,
+      "height_m": 15.029703140258789,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065011",
+     "height_m": 20.124,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065011CHN",
+      "overlap_fraction": 0.9999999999262903,
+      "height_m": 20.123825073242188,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065012",
+     "height_m": 14.591,
+     "height_source": "gba_estimated",
+     "vertices": 10,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065012CHN",
+      "overlap_fraction": 0.9999999999755501,
+      "height_m": 14.591379165649414,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065283",
+     "height_m": 14.99,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065283CHN",
+      "overlap_fraction": 0.9999999999623652,
+      "height_m": 14.989662170410156,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065284",
+     "height_m": 13.162,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065284CHN",
+      "overlap_fraction": 1.0,
+      "height_m": 13.162126541137695,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065285",
+     "height_m": 14.286,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065285CHN",
+      "overlap_fraction": 0.9999999999466157,
+      "height_m": 14.286456108093262,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197065286",
+     "height_m": 14.061,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197065286CHN",
+      "overlap_fraction": 1.0,
+      "height_m": 14.061466217041016,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197273918",
+     "height_m": 49.091,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197273918CHN",
+      "overlap_fraction": 0.999999999988164,
+      "height_m": 49.09098815917969,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197333392",
+     "height_m": 10.837,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197333392CHN",
+      "overlap_fraction": 0.99999999990951,
+      "height_m": 10.836853981018066,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197336808",
+     "height_m": 24.85,
+     "height_source": "gba_estimated",
+     "vertices": 15,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197336808CHN",
+      "overlap_fraction": 0.9999999999868268,
+      "height_m": 24.850452423095703,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197556192",
+     "height_m": 17.332,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369238007CHN",
+      "overlap_fraction": 0.9999999999460483,
+      "height_m": 17.331558227539062,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197556193",
+     "height_m": 12.152,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197556193CHN",
+      "overlap_fraction": 0.9999999999768212,
+      "height_m": 12.152246475219727,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197556194",
+     "height_m": 14.058,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197556194CHN",
+      "overlap_fraction": 0.99999999976979,
+      "height_m": 14.057908058166504,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197560024",
+     "height_m": 43.618,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197560024CHN",
+      "overlap_fraction": 0.999999999917509,
+      "height_m": 43.61804962158203,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197560025",
+     "height_m": 43.618,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197560025CHN",
+      "overlap_fraction": 0.9999999999642517,
+      "height_m": 43.61804962158203,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197560026",
+     "height_m": 10.404,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197560026CHN",
+      "overlap_fraction": 0.9999999998879859,
+      "height_m": 10.40401840209961,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197560027",
+     "height_m": 42.023,
+     "height_source": "gba_estimated",
+     "vertices": 9,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197560027CHN",
+      "overlap_fraction": 0.9999999999697522,
+      "height_m": 42.02304458618164,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197562472",
+     "height_m": 9.272,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197562472CHN",
+      "overlap_fraction": 0.9999999999130418,
+      "height_m": 9.271795272827148,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197562473",
+     "height_m": 9.051,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197562473CHN",
+      "overlap_fraction": 0.9999999998376611,
+      "height_m": 9.051342010498047,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197562476",
+     "height_m": 11.449,
+     "height_source": "gba_estimated",
+     "vertices": 5,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197562476CHN",
+      "overlap_fraction": 0.9999999999044124,
+      "height_m": 11.449494361877441,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197604150",
+     "height_m": 22.124,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197604150CHN",
+      "overlap_fraction": 0.9999999998575781,
+      "height_m": 22.124147415161133,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197713702",
+     "height_m": 79.452,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm369237870CHN",
+      "overlap_fraction": 0.3711252606089773,
+      "height_m": 79.45211029052734,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197841104",
+     "height_m": 16.846,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197841104CHN",
+      "overlap_fraction": 0.9999999999442092,
+      "height_m": 16.84589195251465,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197841105",
+     "height_m": 14.42,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197841105CHN",
+      "overlap_fraction": 0.999999999764593,
+      "height_m": 14.420010566711426,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197841106",
+     "height_m": 16.752,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197841106CHN",
+      "overlap_fraction": 0.9999999999697219,
+      "height_m": 16.75173568725586,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197841107",
+     "height_m": 13.94,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197841107CHN",
+      "overlap_fraction": 0.9999999999371999,
+      "height_m": 13.940156936645508,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1197841108",
+     "height_m": 24.355,
+     "height_source": "gba_estimated",
+     "vertices": 7,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1197841108CHN",
+      "overlap_fraction": 0.9999999999848983,
+      "height_m": 24.354705810546875,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1198528169",
+     "height_m": 12.234,
+     "height_source": "gba_estimated",
+     "vertices": 6,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1198528169CHN",
+      "overlap_fraction": 0.999999999891837,
+      "height_m": 12.23369026184082,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    },
+    {
+     "osm_id": "way/1198528170",
+     "height_m": 12.625,
+     "height_source": "gba_estimated",
+     "vertices": 8,
+     "holes": 0,
+     "match": {
+      "gba_id": "osm1198528170CHN",
+      "overlap_fraction": 0.9999999998762681,
+      "height_m": 12.624680519104004,
+      "rule_version": "stage12b.1",
+      "outcome": "matched"
+     }
+    }
+   ],
+   "import_s": 0.2665514999534935,
+   "dem": {
+    "provider": "fabdem_v1-2",
+    "tiles": [
+     "N31E121_FABDEM_V1-2.tif"
+    ],
+    "sha256": [
+     "b24a5e74a760ebdf28753d0e66b362b729c5bf8831b8538d49eae42fcb74bbc0"
+    ],
+    "native_resolution_m": 30.0
+   },
+   "cache_identity": "062db44ca2f54879f5052d6da91b8f1ca6363ba2b8b4b5987a38db3d780a8e9a",
+   "quality": {
+    "city": "shanghai",
+    "display_name": "\u4e0a\u6d77 Shanghai",
+    "morphology_note_is_descriptive_only": "flat terrain, very large footprint, dense mid-rise",
+    "requested_area": {
+     "extent_m": 600.0,
+     "area_km2": 0.36,
+     "center_lat": 31.2304,
+     "center_lon": 121.4737
+    },
+    "crs": {
+     "source_crs": "EPSG:4326",
+     "projected_crs": "EPSG:32651",
+     "transformation_direction": "WGS84 (lon, lat) -> projected (E, N) -> world (x, y) = projected - local_origin",
+     "local_origin_projected": [
+      354333.64899254346,
+      3455840.5296415724
+     ],
+     "local_origin_meaning": "planner world (0, 0); south-west map corner",
+     "extent_m": 600.0,
+     "projected_bounds": [
+      354333.64899254346,
+      3455840.5296415724,
+      354933.64899254346,
+      3456440.5296415724
+     ],
+     "wgs84_bbox_south_west_north_east": [
+      31.22765667561332,
+      121.47050745164563,
+      31.23314325404785,
+      121.47689236901907
+     ],
+     "units": "metre"
+    },
+    "vertical": {
+     "convention": "z is ABSOLUTE elevation, shared datum with terrain",
+     "altitude_of_layer": "origin_z + (iz + 0.5) * voxel_size",
+     "agl": "altitude - terrain_height[x, y]",
+     "origin_z": -9.0,
+     "size_z": 220.0,
+     "max_altitude_absolute": 211.0,
+     "min_agl_relative": 30.0,
+     "terrain_min_m": 1.3189972639083862,
+     "terrain_max_m": 5.258779525756836,
+     "why_origin_z_is_not_zero": "max_altitude is absolute while min_agl is relative; anchoring the grid floor to the city's lowest ground keeps the flyable band non-empty on high terrain without changing any planner formula"
+    },
+    "map": {
+     "shape": [
+      60,
+      60,
+      22
+     ],
+     "voxel_size": 10.0,
+     "origin": [
+      0.0,
+      0.0,
+      -9.0
+     ],
+     "size_z": 220.0
+    },
+    "buildings": {
+     "source_features": 99,
+     "accepted": 99,
+     "rejected": {
+      "invalid_geometry": 0,
+      "empty_after_clip": 0,
+      "below_min_area": 0
+     },
+     "rejected_total": 0,
+     "clipped_out_of_extent": 0,
+     "height_source_counts": {
+      "osm_height": 2,
+      "osm_levels": 5,
+      "gba_estimated": 91,
+      "fallback": 1
+     },
+     "explicit_height_fraction": 0.020202020202020204,
+     "levels_derived_fraction": 0.050505050505050504,
+     "gba_estimated_fraction": 0.9191919191919192,
+     "fallback_height_fraction": 0.010101010101010102,
+     "height_min_m": 2.0,
+     "height_median_m": 16.75173568725586,
+     "height_max_m": 178.0
+    },
+    "terrain": {
+     "provider": "University of Bristol (data.bris)",
+     "min_elevation_m": 1.319,
+     "median_elevation_m": 1.688,
+     "max_elevation_m": 5.259,
+     "relief_m": 3.94,
+     "nodata_fraction": 0.0,
+     "filled_cells": 0,
+     "source_path": ".\\data\\real_city\\shanghai\\raw\\dem\\fabdem\\N31E121_FABDEM_V1-2.tif",
+     "source_crs": "EPSG:4326",
+     "source_resolution_m": [
+      0.0002777777777777778,
+      0.0002777777777777778
+     ],
+     "nodata_value": -9999.0,
+     "resampling": "bilinear",
+     "product": "FABDEM V1.2 (Forest And Buildings removed Copernicus DEM)",
+     "version": "V1-2",
+     "dataset_id": "s5hqmjcdj8yo2ibzi9b4ew3sn",
+     "nominal_resolution_m": 30.0,
+     "nominal_resolution_note": "~30 m / 1 arc-second",
+     "vertical_unit": "metre",
+     "vertical_datum": "EGM2008 geoid (inherited from Copernicus GLO-30)",
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "citation": "Hawker, L., Uhe, P., Paulo, L., Sosa, J., Savage, J., Sampson, C., Neal, J. (2022). A 30 m global map of elevation with forests and buildings removed. Environmental Research Letters 17, 024016.",
+     "terrain_model": "bare earth (DTM)",
+     "resolution_caveat": "native ~30 m; resampling onto the 10 m planner grid does not create 10 m terrain information",
+     "tiles": [
+      "N31E121_FABDEM_V1-2.tif"
+     ],
+     "tile_count": 1
+    },
+    "occupancy": {
+     "occupied_voxel_fraction": 0.1379419191919192,
+     "flyable_voxel_fraction": 0.7802020202020202,
+     "flyable_voxels": 61792,
+     "columns_with_a_building": 1522
+    },
+    "policies": {
+     "height": {
+      "priority": [
+       "osm_height",
+       "osm_levels",
+       "gba_estimated",
+       "fallback"
+      ],
+      "floor_height_m": 3.0,
+      "fallback_height_m": 9.0,
+      "clamp_m": [
+       2.0,
+       700.0
+      ],
+      "randomised": false
+     },
+     "terrain": {
+      "missing_data": "nearest",
+      "max_nodata_fraction": 0.2,
+      "vertical_unit": "metre"
+     },
+     "building_clearance_m": 10.0,
+     "inflation_note": "building_clearance is applied once during rasterisation, mirroring BuildingGenerator.stamp_into; ConstraintChecker's safety_clearance dilation is a separate later stage and is not duplicated here"
+    }
+   },
+   "terrain_contamination": {
+    "comparable": true,
+    "mean_elevation_under_buildings_m": 2.72365198788599,
+    "mean_elevation_open_ground_m": 1.9291066235366983,
+    "delta_m": 0.7945453643492919,
+    "built_columns": 1522,
+    "open_columns": 2078,
+    "interpretation": "a large positive delta is the signature of a surface model whose 'terrain' already contains the buildings"
+   },
+   "probe": {
+    "candidates_scanned": 49,
+    "start_resolved": [
+     2,
+     2,
+     4
+    ],
+    "goal_resolved": [
+     54,
+     56,
+     4
+    ],
+    "screen": {
+     "accepted": true,
+     "fallback_used": false,
+     "relaxed_success": true,
+     "relaxed_cost": 43.77851980192143,
+     "relaxed_expanded": 121164,
+     "relaxed_runtime_s": 39.30095240008086,
+     "fallback_expanded": 0,
+     "fallback_runtime_s": 0.0,
+     "total_expanded": 121164,
+     "total_runtime_s": 39.30095240008086,
+     "replay": {
+      "feasible": true,
+      "total_energy_wh": 26.792396462669135,
+      "nodes": 69,
+      "first_violation_at": null,
+      "first_violation_reason": "",
+      "min_slack_wh": 389.2076035373308
+     },
+     "reason": "the relaxed optimum is finite-battery feasible, so by Proposition 1 it is the finite-battery optimum"
+    },
+    "screen_wall_s": 47.47332859993912,
+    "unbounded_a1_expansions": 121164,
+    "unbounded_a1_runtime_s": 39.30095240008086,
+    "relaxed_path_finite_battery_feasible": true,
+    "certificate_accepted": true,
+    "pareto_fallback_needed": false,
+    "total_expansions": 121164,
+    "planned": true,
+    "replay": {
+     "feasible": true,
+     "total_energy_wh": 26.792396462669135,
+     "nodes": 69,
+     "first_violation_at": null,
+     "first_violation_reason": "",
+     "min_slack_wh": 389.2076035373308
+    },
+    "distance_m": 1024.792858863536,
+    "energy_wh": 35.84908894318851,
+    "path_validity": {
+     "valid": true,
+     "interior_voxels": 69,
+     "takeoff_authorised": true,
+     "landing_authorised": true,
+     "violations": []
+    }
+   }
+  }
+ }
+}

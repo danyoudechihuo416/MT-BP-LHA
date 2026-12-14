@@ -1,0 +1,86 @@
+{
+  "ordinal": 57121,
+  "queues": {
+    "1": [
+      0,
+      16,
+      5,
+      13
+    ],
+    "3": [
+      14,
+      7,
+      1
+    ],
+    "5": [
+      10,
+      15,
+      2
+    ],
+    "0": [
+      8,
+      3,
+      19,
+      12
+    ],
+    "2": [
+      17,
+      9,
+      4
+    ],
+    "4": [
+      6,
+      11,
+      18
+    ]
+  },
+  "metrics": {
+    "tasks_total": 20,
+    "tasks_completed": 19,
+    "tasks_delivered": 20,
+    "tasks_failed": 1,
+    "task_completion_rate": 0.95,
+    "delivery_rate": 1.0,
+    "total_energy_wh": 527.4588825374326,
+    "total_flight_time_s": 1510.3339630854637,
+    "total_distance_m": 12320.452768674373,
+    "makespan_s": 674.3727680834329,
+    "average_delivery_time_s": 284.3727125818982,
+    "average_turnaround_time_s": 76.51492615118944,
+    "battery_violations": 0,
+    "battery_violation_rate": 0.0,
+    "stranded_uavs": 1,
+    "deadline_violations": 0,
+    "deadline_violation_rate": 0.0,
+    "energy_per_task_wh": 26.37294412687163,
+    "energy_per_kg_km": 30.15759184678666,
+    "mean_soc_at_home": 0.9489540987890899,
+    "workload_imbalance": 0.4714045207910317,
+    "expanded_nodes_total": 822607,
+    "planning_ms_total": 232232.0788000361,
+    "replans_total": 20,
+    "fleet_energy_used_wh": 527.4588825374326,
+    "energy_bookkeeping_error_wh": 0.0,
+    "tasks_in_manager": 20,
+    "workload": {
+      "0": 4,
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "assigned": 20,
+    "attempted": 20,
+    "delivered": 20,
+    "task_completion_rate_assigned": 1.0,
+    "energy_per_assigned_task_wh": 26.37294412687163,
+    "planner_outcomes": {
+      "budget_exhausted": 1,
+      "no_path": 0,
+      "resource_infeasible": 0,
+      "invalid_path": 0,
+      "legs": 60
+    }
+  }
+}

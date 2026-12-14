@@ -1,0 +1,77 @@
+{
+ "manifest_sha256": "70cc998c406ff0fb8a0568eab55c41ce245d421d9996cb4aad99c0b0c77fb7fc",
+ "stage": "12-D: final planner-v2 promotion audit",
+ "purpose": "satisfy the ONE unsatisfied Stage 12-C promotion condition -- a genuine real-city reject -> fallback -> FEASIBLE case",
+ "prior_decision": {
+  "record": "experiments/results/stage12c_fallback/planner_v2_promotion_decision.json",
+  "decision": "DO_NOT_PROMOTE",
+  "unsatisfied_conditions": [
+   "F_real_city_fallback_feasible_branch"
+  ],
+  "conditions_already_passed": [
+   "A_proposition_1_valid",
+   "B_acceptance_implementation_audit",
+   "C_rejection_fallback_audit",
+   "D_section16_binding_case",
+   "E_real_city_smoke_accept_cases",
+   "G_selected_extent_computationally_feasible",
+   "H_no_planner_semantics_changed_outside_the_wrapper"
+  ],
+  "why_F_failed": "the fallback stopped at exactly 400 000 expansions on Shanghai-west while a feasible route provably existed with +0.0363 Wh of slack -- computational, not logical"
+ },
+ "split": [
+  47000,
+  47030
+ ],
+ "extent_m": 900.0,
+ "extent_status": "the Stage 12-C selection; NOT reopened and NOT reselected in this stage",
+ "two_caps": {
+  "operational_cap": 400000,
+  "operational_cap_raised": false,
+  "audit_cap": 8000000,
+  "why_they_differ": "a one-case correctness question is not a deployment budget. The audit cap establishes whether the fallback is CORRECT; the operational cap is what v2 would actually run under and is unchanged. Raising the first is not raising the second.",
+  "v2_operational_fallback": "the frozen v1 Pareto planner at its original 400 000 cap"
+ },
+ "case_construction": {
+  "alpha": 0.5,
+  "alpha_frozen": "0.5 for every city and case; never tuned",
+  "tolerance_wh": 0.05,
+  "eligibility": "E_min + tolerance < E_obj",
+  "budget_rule": "start_energy = reserve + E_min + alpha*(E_obj - E_min)",
+  "guarantees": "P_obj is energy-infeasible while a lower-energy route is potentially feasible",
+  "city_order": [
+   "shenzhen",
+   "chongqing",
+   "shanghai"
+  ],
+  "subarea_order": "the frozen Stage 12-C order: centre, north, east, south, west",
+  "terminal_rule": "the frozen validated-lattice farthest-apart pair",
+  "selection": "the FIRST qualifying case in that order -- never the easiest or nicest",
+  "if_none_exists": "report and stop; do NOT alter objective weights, wind, risk or the environment to manufacture one"
+ },
+ "requirements": {
+  "A": "relaxed exact A1 solve succeeds",
+  "B": "certificate rejects P_obj",
+  "C": "Pareto fallback executes",
+  "D": "fallback finds a feasible path within the audit conditions",
+  "E": "returned path passes the Stage 11-M validator",
+  "F": "reserve replay passes",
+  "G": "objective replay passes",
+  "H": "energy replay uses TransitionModel.step_energy",
+  "I": "J_finite >= J_relaxed",
+  "J": "independent finite-battery exact reference agrees within 1e-06"
+ },
+ "not_evidence_for_v2": "the Stage 12-C v1 affordability result motivates why a computationally different certified planner matters, but it is NOT correctness evidence and forms no part of the promotion argument",
+ "unchanged": [
+  "CostWeights",
+  "battery semantics",
+  "A1",
+  "Pareto resource frontier",
+  "resource dominance",
+  "TransitionModel",
+  "Transformer allocator",
+  "the 900 m extent",
+  "the 400 000 operational cap",
+  "the stage10-final-classical-planner tag"
+ ]
+}

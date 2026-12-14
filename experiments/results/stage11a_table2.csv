@@ -1,0 +1,7 @@
+Method,Variant,Guarantee,PathValidity%,Solve@400k%,MedianRuntime_s,MedianExpansions,MedianAdmittedLabels,MedianEnergy_Wh,ExactSubsetMeanGap%,ExactSubsetMaxGap%
+P0,p0_a0_resource_astar,exact when solved,100.0,58.7,99.09,263190,503663,11.79,0.0,0.0
+P1,p1_a1_resource_astar,exact when solved,100.0,100.0,3.48,160,3128,14.29,0.0,0.0
+P2,p2_scalar_best_g,NONE -- UNSOUND under a finite battery,100.0,100.0,3.39,114,0,14.29,0.0,0.0
+P3,p3_direct_learned,"NONE -- non-admissible, unbounded",100.0,88.7,19.64,40201,219689,13.83,1.6424,13.2567
+P4,p4_a1_learned_certified,J <= 1.005 * J*,100.0,84.7,45.09,66453,351274,13.61,0.1177,0.4193
+P5,p5_weighted_astar_1.01,observed gap only (no proof under resource dominance),100.0,100.0,3.34,42,887,14.28,0.0357,0.1832

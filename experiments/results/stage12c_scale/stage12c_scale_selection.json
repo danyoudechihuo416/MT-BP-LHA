@@ -1,0 +1,114 @@
+{
+ "stage": "12-C scale selection",
+ "manifest_sha256": "f8f7ecd012ce799cca372bdbcee000db42644f5a5a9fec02e5f7b2b58f44d9f8",
+ "split": [
+  46000,
+  46045
+ ],
+ "extent_grid_m": [
+  600.0,
+  900.0,
+  1200.0
+ ],
+ "per_extent": {
+  "600.0": {
+   "extent_m": 600.0,
+   "maps_expected": 15,
+   "maps_imported": 15,
+   "probes": 45,
+   "probes_returned": 42,
+   "median_flyable_fraction": 0.7657323232323232,
+   "min_flyable_fraction": 0.6428451178451179,
+   "max_dem_nodata_fraction": 0.0,
+   "probe_completion_within_400k": 0.9555555555555556,
+   "path_validation_rate": 1.0,
+   "median_probe_wall_s": 12.946659899999759,
+   "max_probe_wall_s": 109.62750950000009,
+   "median_total_expansions": 26029.0,
+   "median_map_memory_mb": 1.9872,
+   "certificate_acceptance_rate": 0.9333333333333333,
+   "fallback_rate": 0.0,
+   "checks": {
+    "all_cities_import": true,
+    "dem_nodata_ok": true,
+    "min_flyable_fraction": true,
+    "min_terminals": true,
+    "min_probe_completion_within_400k": true,
+    "min_path_validation_rate": true,
+    "max_median_probe_wall_s": true
+   },
+   "eligible": true
+  },
+  "900.0": {
+   "extent_m": 900.0,
+   "maps_expected": 15,
+   "maps_imported": 15,
+   "probes": 45,
+   "probes_returned": 41,
+   "median_flyable_fraction": 0.7686618876941458,
+   "min_flyable_fraction": 0.6512644968200524,
+   "max_dem_nodata_fraction": 0.0,
+   "probe_completion_within_400k": 0.9111111111111111,
+   "path_validation_rate": 1.0,
+   "median_probe_wall_s": 21.13830120000057,
+   "max_probe_wall_s": 118.86088600000039,
+   "median_total_expansions": 11543.0,
+   "median_map_memory_mb": 4.6656,
+   "certificate_acceptance_rate": 0.9111111111111111,
+   "fallback_rate": 0.0,
+   "checks": {
+    "all_cities_import": true,
+    "dem_nodata_ok": true,
+    "min_flyable_fraction": true,
+    "min_terminals": true,
+    "min_probe_completion_within_400k": true,
+    "min_path_validation_rate": true,
+    "max_median_probe_wall_s": true
+   },
+   "eligible": true
+  },
+  "1200.0": {
+   "extent_m": 1200.0,
+   "maps_expected": 15,
+   "maps_imported": 15,
+   "probes": 45,
+   "probes_returned": 37,
+   "median_flyable_fraction": 0.7642676767676768,
+   "min_flyable_fraction": 0.6808217592592593,
+   "max_dem_nodata_fraction": 0.0,
+   "probe_completion_within_400k": 0.8222222222222222,
+   "path_validation_rate": 1.0,
+   "median_probe_wall_s": 33.06516399999964,
+   "max_probe_wall_s": 143.9868150000002,
+   "median_total_expansions": 9630.0,
+   "median_map_memory_mb": 8.2944,
+   "certificate_acceptance_rate": 0.8222222222222222,
+   "fallback_rate": 0.0,
+   "checks": {
+    "all_cities_import": true,
+    "dem_nodata_ok": true,
+    "min_flyable_fraction": true,
+    "min_terminals": true,
+    "min_probe_completion_within_400k": false,
+    "min_path_validation_rate": true,
+    "max_median_probe_wall_s": true
+   },
+   "eligible": false
+  }
+ },
+ "eligible_extents_m": [
+  900.0,
+  600.0
+ ],
+ "tie_break": "among eligible extents choose the LARGEST, never the fastest -- a bigger map is a more demanding and more representative experiment, and convenience is not a scientific criterion",
+ "forbidden_inputs": [
+  "transformer result",
+  "greedy result",
+  "energy advantage of either allocator",
+  "deadline advantage",
+  "workload balance",
+  "any allocator comparison"
+ ],
+ "selected_extent_m": 900.0,
+ "outcome": "EXTENT SELECTED (largest eligible)"
+}

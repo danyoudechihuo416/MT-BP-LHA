@@ -1,0 +1,32 @@
+{
+ "shenzhen": {
+  "city": "shenzhen",
+  "extent_m": 4400.0,
+  "cell": {
+   "region": "asiaeast",
+   "cell": "e110_n25_e115_n20",
+   "polygon_repo": "zhu-xlab/GBA.ODbLPolygon",
+   "polygon_file": "asiaeast/e110_n25_e115_n20.geojson",
+   "lod1_repo": "zhu-xlab/GBA.LoD1",
+   "lod1_file": "LoD1/asiaeast/e110_n25_e115_n20.json"
+  },
+  "matching_rule": "max_overlap_above_min_fraction",
+  "matching_rule_version": "stage12b.1",
+  "min_overlap_fraction": 0.3,
+  "stats": {
+   "polygons_in_extent": 2180,
+   "polygon_sources": {
+    "osm": 2180
+   },
+   "polygon_lines_scanned": 293936,
+   "polygon_features_parsed": 2717,
+   "polygon_fetch_s": 536.7092860999992,
+   "heights_found": 2180,
+   "heights_nodata": 0,
+   "lod1_bytes_scanned": 574922429,
+   "height_fetch_s": 180.74290079999992
+  },
+  "cache_path": "data\\real_city\\shenzhen\\raw\\gba\\e110_n25_e115_n20_4400m.json",
+  "cache_sha256": "4467fa161df4ea03a423a122daf9a980bd7884c443fb435806ea0b0aa773e6af"
+ }
+}

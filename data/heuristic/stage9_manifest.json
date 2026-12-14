@@ -1,0 +1,239 @@
+{
+  "created_by": "Stage 8.5 pre-registration (no data generated)",
+  "stage": 9,
+  "frozen_at": {
+    "commit": "3f4dbae2992ea3846f93880251aea6bade2e6c36",
+    "tag_after": "stage8-state-consistent",
+    "config_sha256": "7c12b952f00d7dd4ec7610095b6a7a9fe33c043a9aa8e4eca68956b17690f78f"
+  },
+  "status": "pre_registered",
+  "splits": {
+    "train": {
+      "scenarios": 3200,
+      "seed_block": "stage9_train",
+      "seed_ordinals": [
+        10000,
+        13200
+      ],
+      "seed_first": 1147290000,
+      "seed_last": 1482318071,
+      "target_samples_per_scenario": 50,
+      "target_node_samples": 160000,
+      "status": "not_generated"
+    },
+    "val": {
+      "scenarios": 400,
+      "seed_block": "stage9_val",
+      "seed_ordinals": [
+        13200,
+        13600
+      ],
+      "seed_first": 1482422800,
+      "seed_last": 1524209671,
+      "target_samples_per_scenario": 50,
+      "target_node_samples": 20000,
+      "status": "not_generated"
+    },
+    "development": {
+      "scenarios": 400,
+      "seed_block": "stage9_development",
+      "seed_ordinals": [
+        13600,
+        14000
+      ],
+      "seed_first": 1524314400,
+      "seed_last": 1566101271,
+      "target_samples_per_scenario": 50,
+      "target_node_samples": 20000,
+      "status": "not_generated"
+    },
+    "heuristic_final": {
+      "scenarios": 500,
+      "seed_block": "stage9_heuristic_final",
+      "seed_ordinals": [
+        20000,
+        20500
+      ],
+      "seed_first": 2194580000,
+      "seed_last": 2246839771,
+      "target_samples_per_scenario": 50,
+      "target_node_samples": 25000,
+      "status": "sealed_not_generated"
+    }
+  },
+  "totals": {
+    "training_pool_scenarios": 4000,
+    "training_pool_node_samples": 200000,
+    "sealed_final_scenarios": 500,
+    "note": "Final sample counts may fall below target after unreachable-state filtering. The SCENARIO split must not change -- it is the pre-registration."
+  },
+  "supervision_policy": {
+    "stage9_a": {
+      "labels": "Tier A exact only",
+      "definition": "static/deterministic scenarios, heading-aware exact cost-to-go",
+      "solver": "reverse_dijkstra_heading",
+      "optimality_known": true
+    },
+    "stage9_b": {
+      "labels": "Tier B time-dependent reference (OPTIONAL)",
+      "role": "fine-tuning / robustness experiment only",
+      "solver": "forward_astar_time_indexed",
+      "optimality_known": false,
+      "rule": "never called ground truth; never mixed into the 9-A base training"
+    },
+    "dynamic_relevant_category": "retained in 9-A as a GEOMETRIC proximity label only; it must not smuggle in a Tier B reference target"
+  },
+  "loss_policy": {
+    "form": "SmoothL1(h_pred, h_target) + lambda_over * ReLU(h_pred - h_target)^2",
+    "output_constraint": "h_pred >= 0 (network architecture deferred to Stage 9)",
+    "lambda_over": "selected on VALIDATION only in Stage 9; not fixed here",
+    "admissibility": "NOT guaranteed; no proof is claimed",
+    "report_metrics": [
+      "mae",
+      "rmse",
+      "overestimate_rate",
+      "mean_positive_overestimate",
+      "p95_positive_overestimate"
+    ],
+    "stage10_search_metrics": [
+      "expansions",
+      "runtime",
+      "path_cost",
+      "optimality_gap",
+      "feasibility"
+    ]
+  },
+  "state_key": {
+    "authoritative_static": "voxel_heading",
+    "legacy_reproduction_only": "legacy_voxel",
+    "time_candidate": "voxel_heading_timebin (diagnosed at Stage 8.5, not adopted)"
+  },
+  "diversity_sweep": {
+    "enabled": false,
+    "map_size": [
+      300.0,
+      900.0
+    ],
+    "fill_ratio": [
+      0.25,
+      0.65
+    ],
+    "wind_speed": [
+      0.0,
+      12.0
+    ],
+    "payload_kg": [
+      0.0,
+      5.0
+    ],
+    "start_goal_fraction": [
+      0.3,
+      0.85
+    ],
+    "battery_margin": [
+      1.05,
+      3.0
+    ]
+  },
+  "schema": {
+    "state_features": [
+      "x_norm",
+      "y_norm",
+      "z_norm",
+      "dx_norm",
+      "dy_norm",
+      "dz_norm",
+      "euclid_norm",
+      "energy_ratio",
+      "payload_ratio",
+      "mission_state_code",
+      "time_norm",
+      "heading_x",
+      "heading_y",
+      "heading_z",
+      "is_root"
+    ],
+    "goal_features": [
+      "goal_x_norm",
+      "goal_y_norm",
+      "goal_z_norm",
+      "home_x_norm",
+      "home_y_norm",
+      "home_z_norm",
+      "home_distance_norm",
+      "reserve_ratio"
+    ],
+    "environment_scalars": [
+      "risk",
+      "wind_x",
+      "wind_y",
+      "wind_z",
+      "wind_along_goal",
+      "clearance_voxels",
+      "mover_count_near",
+      "mover_min_distance_norm",
+      "swept_blocked"
+    ],
+    "sample_categories": [
+      "goal_near",
+      "start_near",
+      "dynamic_relevant",
+      "energy_tight",
+      "obstacle_near",
+      "wind_adverse",
+      "on_path",
+      "near_path",
+      "detour",
+      "open_space"
+    ],
+    "label_quality": [
+      "exact",
+      "reference",
+      "approximate"
+    ],
+    "label_solver": [
+      "reverse_dijkstra_heading",
+      "forward_astar_time_indexed",
+      "battery_lower_bound"
+    ]
+  },
+  "seed_space": {
+    "family": "100_000_000 + 104_729*i",
+    "stage7_seed_max": 10288807,
+    "stage8_base": 100000000,
+    "stage8_stride": 104729,
+    "blocks": {
+      "pilot": [
+        0,
+        1000
+      ],
+      "stage85_diagnostic": [
+        1000,
+        2000
+      ],
+      "stage9_train": [
+        10000,
+        13200
+      ],
+      "stage9_val": [
+        13200,
+        13600
+      ],
+      "stage9_development": [
+        13600,
+        14000
+      ],
+      "stage9_heuristic_final": [
+        20000,
+        20500
+      ]
+    },
+    "disjoint_from_stage7": "by inequality: every Stage 8/9 seed > 10 288 807",
+    "disjoint_from_stage8_pilot": "by ordinal range: pilot is [0,1000), Stage 9 is [10000,14000) and [20000,20500)"
+  },
+  "prohibitions": [
+    "the sealed heuristic_final split must not be generated, labelled or evaluated until Stage 9 declares it spent",
+    "the scenario split sizes are pre-registered and must not be re-drawn to suit a result",
+    "Tier B labels must never be described as ground truth"
+  ]
+}

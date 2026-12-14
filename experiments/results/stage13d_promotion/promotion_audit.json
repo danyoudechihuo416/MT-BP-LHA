@@ -1,0 +1,135 @@
+{
+ "stage": "13-D final certified planner promotion audit",
+ "candidate_commit": "be3aacb",
+ "manifest_sha256": "ab705deedb07a2c0cd4ef203d094e81ef5b54860ded2009469b9c0737808d27e",
+ "split": [
+  49000,
+  49045
+ ],
+ "decision": "DO_NOT_PROMOTE",
+ "operational_classification": "FORMAL_EXPERIMENT_BLOCKED_BY_COMPUTE",
+ "status": "FORMAL_THREE_CITY_EXPERIMENT_BLOCKED",
+ "deterministic_gates": {
+  "tests": 197,
+  "failures": 0,
+  "invalid_paths": 0,
+  "reserve_violations": 0,
+  "false_feasibility": 0,
+  "false_infeasibility": 0,
+  "cost_disagreements": 0
+ },
+ "cohort_summary": {
+  "outcome": "FORMAL_EXPERIMENT_BLOCKED_BY_COMPUTE",
+  "correctness_failures": [],
+  "n_scored": 15,
+  "solved": 13,
+  "budget_exhausted": 2,
+  "no_path_below_cap": 0,
+  "cities_with_exhaustion": [
+   "shanghai",
+   "shenzhen"
+  ],
+  "subareas_with_exhaustion_per_city": {
+   "shanghai": [
+    0
+   ],
+   "shenzhen": [
+    0
+   ]
+  },
+  "exhaustion_dominates_unsolved": true,
+  "systematic": true,
+  "rule": "budget exhaustion dominates unsolved failures AND repeats across >= 2 cities OR >= 2 subareas within one city",
+  "no_post_hoc_threshold": "no percentage cutoff is applied and none was pre-registered; the verdict turns on the failure MECHANISM"
+ },
+ "per_city": {
+  "shenzhen": {
+   "n": 5,
+   "solved": 4,
+   "budget_exhausted": 1,
+   "no_path_below_cap": 0,
+   "full_leg_valid": 4,
+   "certificate_accept": 4,
+   "relaxed_exhausted": 1,
+   "certificate_reject": 0
+  },
+  "chongqing": {
+   "n": 5,
+   "solved": 5,
+   "budget_exhausted": 0,
+   "no_path_below_cap": 0,
+   "full_leg_valid": 5,
+   "certificate_accept": 5,
+   "relaxed_exhausted": 0,
+   "certificate_reject": 0
+  },
+  "shanghai": {
+   "n": 5,
+   "solved": 4,
+   "budget_exhausted": 1,
+   "no_path_below_cap": 0,
+   "full_leg_valid": 4,
+   "certificate_accept": 4,
+   "relaxed_exhausted": 1,
+   "certificate_reject": 0
+  }
+ },
+ "full_leg_valid_of_solved": "13/13",
+ "invalid_paths": 0,
+ "reserve_violations": 0,
+ "certificate_errors": 0,
+ "min_reserve_margin_wh": 375.55040254245284,
+ "the_two_failures": "the relaxed A1 solve exhausted 400 000 before the certificate was evaluated -- these are NOT certificate rejections. Reproduces the Stage 12-C finding that the screen cannot help where the unbounded problem is itself too large.",
+ "probe_label_defect": "the probe recorded these two as REJECT, conflating 'the certificate rejected the relaxed optimum' with 'the relaxed solve never finished'. Corrected three-way labelling is used in the report; the affordability counters are unaffected; the measured record is not rewritten.",
+ "reject_branch_demo": {
+  "source": "Stage 13-C Shanghai-west, same candidate commit",
+  "certificate": "REJECT",
+  "fallback": "ran",
+  "energy_bound_pruned": 785034,
+  "expansions": 36879,
+  "J": 52.78908370766415,
+  "full_leg_valid": true,
+  "reserve_margin_wh": 0.0013875706960959633,
+  "note": "a branch demonstration, not a benchmark victory"
+ },
+ "speed_not_evidence": "no gate read a runtime or an expansion count as evidence of correctness",
+ "energy_bound_interpretation": "largely inactive when the battery is slack, decisive when the resource constraint binds; synthetic median expansion reduction 0.0%; no universal acceleration claimed",
+ "config_created": null,
+ "tag_created": null,
+ "stage10_tag_moved": false,
+ "operational_cap_raised": false,
+ "extent_changed": false,
+ "formal_three_city_experiment": "BLOCKED",
+ "source_hashes": {
+  "planner/astar3d.py": "d252a6ef6a00e344b3cb65b8f26e16ddaec9521839e6ba112f88070df865062b",
+  "planner/path_planner.py": "06f06be1ac4c1d1e17914faf6d8f2589bf99e6cffebd3a1ca3760bb9e8e6b462",
+  "planner/energy_bound.py": "717bcf0bf5f4cde4359f44880aa684319d0e530b24aa46cbe3fc105aac5b32e1",
+  "planner/incumbent_bound.py": "076829b05d47634f1aa2e2a5e63b9089e9495adfb4020a9db4cf32f7a5b93e03",
+  "planner/min_energy.py": "38b7dc78580c9f45fcc1417f5e96847cf3c1a13a798df934ee9913a28b852fda",
+  "planner/resource_certificate.py": "1f42bf8b5a4e477aea984fc99f19d509d0ade50901626a311f04fd2af7168c6f",
+  "planner/resource_frontier.py": "ac09ddfffddcc8a0b6b7bc9fe95291e256cefc362f493ae327617760e7a94b20",
+  "planner/resource_labels.py": "f41d67bcadcb28ae191fbc8524d01d8a593cb2579f35ed295f4daa7c4da24156",
+  "planner/constraints.py": "736d7546990732d5caf3d70f19692d6c3d17e49e19dc8a5b724f1a0995f481b8",
+  "planner/experiment_gate.py": "ccc45795b390fc1bf87b0b2953e0fdd266e7838a637ff34df96716353b5365eb",
+  "evaluation/stage10d_anchors.py": "c091f02a946dc2bf38902975f1bbd0dea04134138770e85cadb43835a4e78152",
+  "evaluation/path_validity.py": "1ee9325ec1131e2399fe4a09c93d6228aff0f48f1730187671bfac9696ebbd0d",
+  "evaluation/resource_exact_reference.py": "13c17482e02530634c2b583b5b7477b4f394036174907ee0ce50799d98c6a452",
+  "configs/default.yaml": "6ed3b63c6c46d828f5bee84eea3d3301cb0b848f510f8586c50adfe2551a004b",
+  "configs/final_path_planner.yaml": "4b3c4c901c4a6f692d32b2b933f9b8bb84f8255e064155bf5da84df1b280ff88",
+  "docs/STAGE13C_FULL_LEG_BATTERY_CONTRACT.md": "95179f35c685ae6ebc734fc6137c3de6db97b9abcff337bf6a10bea3c947edea",
+  "docs/STAGE13B_ENERGY_FEASIBILITY_BOUND_AUDIT.md": "adda6af669bb975afefcbc8342bfddef9b9f2ae01641fb2458c73d9ecfdefdc3",
+  "docs/STAGE12B_RESOURCE_INACTIVITY_CERTIFICATE.md": "c0ee25854561db901b007fffbb897063a023a1a046bf897a1e4bd8522851b8a8"
+ },
+ "exact_reference_bridge": {
+  "n_cases": 16,
+  "reference_completed": 7,
+  "reference_timed_out": 9,
+  "timed_out_are_not_evidence": true,
+  "comparable": 7,
+  "cost_disagreements": 0,
+  "false_no_paths": 0,
+  "max_abs_delta": 0.0,
+  "note": "gate E satisfied: no exact-cost disagreement where an independent reference completes. Ordinal 48004 -- the one case the Stage 13-B equivalence check flagged, where the BASELINE exhausted and the candidate solved -- is now confirmed correct by the reference."
+ },
+ "gate_E_exact_cost_disagreement": "PASS"
+}

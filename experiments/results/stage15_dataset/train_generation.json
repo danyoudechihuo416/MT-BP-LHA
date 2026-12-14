@@ -1,0 +1,57 @@
+{
+ "split": "train",
+ "workers": 12,
+ "wall_seconds": 19424.1784462,
+ "cities": {
+  "shenzhen": {
+   "block": [
+    53000,
+    53660
+   ],
+   "target": 600,
+   "attempted": 600,
+   "admitted": 600,
+   "rejected": 0,
+   "rejection_reasons": {},
+   "kept": 600,
+   "surplus_discarded": 0,
+   "ordinals_drawn": 600,
+   "top_up_passes": 1,
+   "generation_seconds": 54113.31100360001
+  },
+  "chongqing": {
+   "block": [
+    53700,
+    54360
+   ],
+   "target": 600,
+   "attempted": 600,
+   "admitted": 600,
+   "rejected": 0,
+   "rejection_reasons": {},
+   "kept": 600,
+   "surplus_discarded": 0,
+   "ordinals_drawn": 600,
+   "top_up_passes": 1,
+   "generation_seconds": 94351.40518640002
+  },
+  "shanghai": {
+   "block": [
+    54400,
+    55060
+   ],
+   "target": 600,
+   "attempted": 600,
+   "admitted": 600,
+   "rejected": 0,
+   "rejection_reasons": {},
+   "kept": 600,
+   "surplus_discarded": 0,
+   "ordinals_drawn": 600,
+   "top_up_passes": 1,
+   "generation_seconds": 74128.90953859985
+  }
+ },
+ "scenario_metadata": ".\\experiments\\results\\stage15_dataset\\train_scenarios.jsonl",
+ "refusal_log": ".\\experiments\\results\\stage15_dataset\\train_refusals.jsonl"
+}

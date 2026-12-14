@@ -1,0 +1,53 @@
+{
+ "manifest": {
+  "stage": "15 section 11: offline teacher usefulness",
+  "question": "do A1 or E_rev rank the frozen planner's leg outcomes better than the cheap 14-feature proxy already does?",
+  "not_this_question": "whether they are affordable ONLINE -- section 4 already measured that and answered no",
+  "feature_schema_sha": "330b155dd5b2115f",
+  "training_cities_only": [
+   "shenzhen",
+   "chongqing",
+   "shanghai"
+  ],
+  "not_inspected": [
+   "guangzhou",
+   "beijing",
+   "chengdu"
+  ],
+  "split": [
+   52100,
+   52112
+  ],
+  "split_status": "FRESH -- disjoint from [52000,52090) and every earlier block",
+  "scenarios_per_city": 4,
+  "pairs_per_scenario": 8,
+  "teachers": {
+   "A1": "evaluation.stage10d_anchors.build_a1, bounds the objective J",
+   "E_rev": "planner.energy_bound.build_reverse_energy, bounds leg energy"
+  },
+  "proxy_predictor": "energy_proxy_ratio",
+  "secondary_predictor_reported_only": "euclidean_distance_norm",
+  "planner": "frozen common planner at be3aacb; cap 400 000 unraised",
+  "vocabulary": {
+   "never": "budget_exhausted -> infeasible"
+  },
+  "criteria": {
+   "frozen_before_results": true,
+   "material_gain": 0.1,
+   "tolerated_loss": 0.05,
+   "cities_required": 2,
+   "OFFLINE_TEACHER_USEFUL": {
+    "rule": "a teacher beats its proxy counterpart by >= 0.10 Spearman in at least 2 of the 3 training cities on its OWN quantity (A1 against J, E_rev against leg energy), and is not worse by more than 0.05 in any city"
+   },
+   "OFFLINE_TEACHER_UNNECESSARY": {
+    "rule": "neither teacher reaches a >= 0.10 gain in 2 or more cities; the cheap proxy already carries the ordering the expensive bound would have taught"
+   },
+   "OFFLINE_TEACHER_INCONCLUSIVE": {
+    "rule": "anything else -- for example a large gain in one city and a large loss in another. Reachable on purpose, so an ambiguous measurement cannot fall through to either verdict"
+   },
+   "rationale": "ordinal, and per-quantity. A teacher is only credited on the quantity it is constructed to bound; crediting A1 for predicting energy, or E_rev for predicting J, would measure a correlation between the two planner outputs rather than the teacher.",
+   "unreachable_states": "an `inf` lookup is EXCLUDED from the correlation and counted separately. It is a scenario fact, not a teacher failure, and substituting a large constant is forbidden (the Stage 8 rule)."
+  }
+ },
+ "sha256": "1783926b97b488c27b5150ea627cd81bc4499edc9244911c38e18e7b4a2dee79"
+}

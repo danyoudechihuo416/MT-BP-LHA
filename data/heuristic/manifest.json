@@ -1,0 +1,1700 @@
+{
+  "created_by": "transformer/heuristic_data_generator.py (Stage 8 pilot)",
+  "stage": 8,
+  "kind": "pilot",
+  "samples": 2000,
+  "splits": {
+    "train": {
+      "scenarios": 32,
+      "seeds": [
+        100000000,
+        100104729,
+        100209458,
+        100314187,
+        100418916,
+        100523645,
+        100628374,
+        100733103,
+        100837832,
+        100942561,
+        101047290,
+        101152019,
+        101256748,
+        101361477,
+        101466206,
+        101570935,
+        101675664,
+        101780393,
+        101885122,
+        101989851,
+        102094580,
+        102199309,
+        102304038,
+        102408767,
+        102513496,
+        102618225,
+        102722954,
+        102827683,
+        102932412,
+        103037141,
+        103141870,
+        103246599
+      ],
+      "samples": 1600,
+      "shard": "train/shard_00000.npz",
+      "sha256": "16fb2a83ba4b725cd470604040ac8f9eb7f84741ae3b7e746d7916d9ba34e721",
+      "bytes": 130292
+    },
+    "val": {
+      "scenarios": 4,
+      "seeds": [
+        103351328,
+        103456057,
+        103560786,
+        103665515
+      ],
+      "samples": 200,
+      "shard": "val/shard_00000.npz",
+      "sha256": "4ef754f96e5306e81593508c8f877d91b93a6aaa66d188d5394cdbe5bca08328",
+      "bytes": 21914
+    },
+    "development": {
+      "scenarios": 4,
+      "seeds": [
+        103770244,
+        103874973,
+        103979702,
+        104084431
+      ],
+      "samples": 200,
+      "shard": "development/shard_00000.npz",
+      "sha256": "0e220519830173165a450a6535dd421be49c6b765f349c74e8f4630bb36267db",
+      "bytes": 21901
+    }
+  },
+  "seed_space": {
+    "base": 100000000,
+    "stride": 104729,
+    "ordinals_used": 40,
+    "reserved_range": [
+      100000000,
+      10572900000
+    ],
+    "stage7_seed_max": 10288807,
+    "disjoint_from_stage7": true,
+    "note": "Stage 6/7 used 2026 + 7919*i for i in [0, 1300), max 10 288 807. Every Stage 8 seed is >= 100 000 000, so disjointness is an inequality rather than a set comparison. The sealed Stage 7 final-test seeds are permanently barred from Stage 8."
+  },
+  "schema": {
+    "state_features": [
+      "x_norm",
+      "y_norm",
+      "z_norm",
+      "dx_norm",
+      "dy_norm",
+      "dz_norm",
+      "euclid_norm",
+      "energy_ratio",
+      "payload_ratio",
+      "mission_state_code",
+      "time_norm",
+      "heading_x",
+      "heading_y",
+      "heading_z",
+      "is_root"
+    ],
+    "goal_features": [
+      "goal_x_norm",
+      "goal_y_norm",
+      "goal_z_norm",
+      "home_x_norm",
+      "home_y_norm",
+      "home_z_norm",
+      "home_distance_norm",
+      "reserve_ratio"
+    ],
+    "environment_features": [
+      "patch_0",
+      "patch_1",
+      "patch_2",
+      "patch_3",
+      "patch_4",
+      "patch_5",
+      "patch_6",
+      "patch_7",
+      "patch_8",
+      "patch_9",
+      "patch_10",
+      "patch_11",
+      "patch_12",
+      "patch_13",
+      "patch_14",
+      "patch_15",
+      "patch_16",
+      "patch_17",
+      "patch_18",
+      "patch_19",
+      "patch_20",
+      "patch_21",
+      "patch_22",
+      "patch_23",
+      "patch_24",
+      "patch_25",
+      "patch_26",
+      "patch_27",
+      "patch_28",
+      "patch_29",
+      "patch_30",
+      "patch_31",
+      "patch_32",
+      "patch_33",
+      "patch_34",
+      "patch_35",
+      "patch_36",
+      "patch_37",
+      "patch_38",
+      "patch_39",
+      "patch_40",
+      "patch_41",
+      "patch_42",
+      "patch_43",
+      "patch_44",
+      "patch_45",
+      "patch_46",
+      "patch_47",
+      "patch_48",
+      "patch_49",
+      "patch_50",
+      "patch_51",
+      "patch_52",
+      "patch_53",
+      "patch_54",
+      "patch_55",
+      "patch_56",
+      "patch_57",
+      "patch_58",
+      "patch_59",
+      "patch_60",
+      "patch_61",
+      "patch_62",
+      "patch_63",
+      "patch_64",
+      "patch_65",
+      "patch_66",
+      "patch_67",
+      "patch_68",
+      "patch_69",
+      "patch_70",
+      "patch_71",
+      "patch_72",
+      "patch_73",
+      "patch_74",
+      "patch_75",
+      "patch_76",
+      "patch_77",
+      "patch_78",
+      "patch_79",
+      "patch_80",
+      "patch_81",
+      "patch_82",
+      "patch_83",
+      "patch_84",
+      "patch_85",
+      "patch_86",
+      "patch_87",
+      "patch_88",
+      "patch_89",
+      "patch_90",
+      "patch_91",
+      "patch_92",
+      "patch_93",
+      "patch_94",
+      "patch_95",
+      "patch_96",
+      "patch_97",
+      "patch_98",
+      "patch_99",
+      "patch_100",
+      "patch_101",
+      "patch_102",
+      "patch_103",
+      "patch_104",
+      "patch_105",
+      "patch_106",
+      "patch_107",
+      "patch_108",
+      "patch_109",
+      "patch_110",
+      "patch_111",
+      "patch_112",
+      "patch_113",
+      "patch_114",
+      "patch_115",
+      "patch_116",
+      "patch_117",
+      "patch_118",
+      "patch_119",
+      "patch_120",
+      "patch_121",
+      "patch_122",
+      "patch_123",
+      "patch_124",
+      "risk",
+      "wind_x",
+      "wind_y",
+      "wind_z",
+      "wind_along_goal",
+      "clearance_voxels",
+      "mover_count_near",
+      "mover_min_distance_norm",
+      "swept_blocked"
+    ],
+    "label_quality": [
+      "exact",
+      "reference",
+      "approximate"
+    ],
+    "label_solver": [
+      "reverse_dijkstra_heading",
+      "forward_astar_time_indexed",
+      "battery_lower_bound"
+    ],
+    "sample_categories": [
+      "goal_near",
+      "start_near",
+      "dynamic_relevant",
+      "energy_tight",
+      "obstacle_near",
+      "wind_adverse",
+      "on_path",
+      "near_path",
+      "detour",
+      "open_space"
+    ],
+    "headings": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        -1
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        "none"
+      ]
+    ]
+  },
+  "generation": {
+    "map_size_m": 300.0,
+    "samples_per_scenario": 50,
+    "reverse_budget": 400000,
+    "patch_radius": 2,
+    "payload_kg": 2.0,
+    "seconds": 192.27,
+    "samples_per_second": 10.402
+  },
+  "scenarios": [
+    {
+      "seed": 100000000,
+      "samples": 50,
+      "start_index": [
+        24,
+        3,
+        9
+      ],
+      "goal_index": [
+        11,
+        20,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.370944,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 180279,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 360708,
+        "seconds": 3.509,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100104729,
+      "samples": 50,
+      "start_index": [
+        24,
+        28,
+        12
+      ],
+      "goal_index": [
+        12,
+        18,
+        10
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.378333,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 183870,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 329468,
+        "seconds": 3.589,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100209458,
+      "samples": 50,
+      "start_index": [
+        8,
+        7,
+        9
+      ],
+      "goal_index": [
+        27,
+        24,
+        7
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.410778,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 199638,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 392386,
+        "seconds": 3.875,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100314187,
+      "samples": 50,
+      "start_index": [
+        24,
+        17,
+        7
+      ],
+      "goal_index": [
+        7,
+        27,
+        4
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.357278,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 173637,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 358148,
+        "seconds": 3.243,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100418916,
+      "samples": 50,
+      "start_index": [
+        7,
+        27,
+        9
+      ],
+      "goal_index": [
+        6,
+        8,
+        10
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.428,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 208008,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 321483,
+        "seconds": 3.862,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100523645,
+      "samples": 50,
+      "start_index": [
+        9,
+        8,
+        10
+      ],
+      "goal_index": [
+        8,
+        25,
+        7
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.378389,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 183897,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 344065,
+        "seconds": 3.468,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100628374,
+      "samples": 50,
+      "start_index": [
+        8,
+        12,
+        13
+      ],
+      "goal_index": [
+        28,
+        16,
+        12
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.407056,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 197829,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 406936,
+        "seconds": 3.993,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100733103,
+      "samples": 50,
+      "start_index": [
+        25,
+        23,
+        12
+      ],
+      "goal_index": [
+        27,
+        3,
+        14
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.3545,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 172287,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 365695,
+        "seconds": 3.284,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100837832,
+      "samples": 50,
+      "start_index": [
+        20,
+        14,
+        10
+      ],
+      "goal_index": [
+        6,
+        26,
+        6
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.347722,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 168993,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 324988,
+        "seconds": 3.127,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 100942561,
+      "samples": 50,
+      "start_index": [
+        22,
+        23,
+        5
+      ],
+      "goal_index": [
+        9,
+        18,
+        14
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.408833,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 198693,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 384048,
+        "seconds": 3.843,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101047290,
+      "samples": 50,
+      "start_index": [
+        18,
+        16,
+        6
+      ],
+      "goal_index": [
+        4,
+        7,
+        9
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.391833,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 190431,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 381348,
+        "seconds": 3.64,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101152019,
+      "samples": 50,
+      "start_index": [
+        22,
+        21,
+        12
+      ],
+      "goal_index": [
+        2,
+        22,
+        11
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.337556,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 164052,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 307684,
+        "seconds": 2.989,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101256748,
+      "samples": 50,
+      "start_index": [
+        23,
+        16,
+        10
+      ],
+      "goal_index": [
+        1,
+        27,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.392833,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 190917,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 370170,
+        "seconds": 3.677,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101361477,
+      "samples": 50,
+      "start_index": [
+        6,
+        21,
+        12
+      ],
+      "goal_index": [
+        16,
+        5,
+        14
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.381944,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 185625,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 349225,
+        "seconds": 3.514,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101466206,
+      "samples": 50,
+      "start_index": [
+        28,
+        11,
+        13
+      ],
+      "goal_index": [
+        7,
+        25,
+        14
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.350389,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 170289,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 326283,
+        "seconds": 3.193,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101570935,
+      "samples": 50,
+      "start_index": [
+        19,
+        24,
+        8
+      ],
+      "goal_index": [
+        4,
+        15,
+        7
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.374889,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 182196,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 296564,
+        "seconds": 3.342,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101675664,
+      "samples": 50,
+      "start_index": [
+        25,
+        6,
+        8
+      ],
+      "goal_index": [
+        17,
+        17,
+        11
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.417722,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 203013,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 369557,
+        "seconds": 4.19,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101780393,
+      "samples": 50,
+      "start_index": [
+        20,
+        28,
+        9
+      ],
+      "goal_index": [
+        15,
+        3,
+        14
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.358278,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 174123,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 335273,
+        "seconds": 3.327,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101885122,
+      "samples": 50,
+      "start_index": [
+        17,
+        28,
+        9
+      ],
+      "goal_index": [
+        19,
+        10,
+        7
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.354056,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 172071,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 282470,
+        "seconds": 3.028,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 101989851,
+      "samples": 50,
+      "start_index": [
+        6,
+        21,
+        8
+      ],
+      "goal_index": [
+        25,
+        27,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.313833,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 152523,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 276945,
+        "seconds": 2.814,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102094580,
+      "samples": 50,
+      "start_index": [
+        27,
+        4,
+        5
+      ],
+      "goal_index": [
+        5,
+        6,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.326889,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 158868,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 310042,
+        "seconds": 2.832,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102199309,
+      "samples": 50,
+      "start_index": [
+        23,
+        23,
+        14
+      ],
+      "goal_index": [
+        10,
+        12,
+        11
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.464111,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 225558,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 435796,
+        "seconds": 4.893,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102304038,
+      "samples": 50,
+      "start_index": [
+        1,
+        4,
+        7
+      ],
+      "goal_index": [
+        8,
+        18,
+        12
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.403833,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 196263,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 354516,
+        "seconds": 3.85,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102408767,
+      "samples": 50,
+      "start_index": [
+        17,
+        21,
+        10
+      ],
+      "goal_index": [
+        4,
+        26,
+        12
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.367889,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 178794,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 338523,
+        "seconds": 3.36,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102513496,
+      "samples": 50,
+      "start_index": [
+        28,
+        11,
+        12
+      ],
+      "goal_index": [
+        17,
+        21,
+        10
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.385833,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 187515,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 358510,
+        "seconds": 3.792,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102618225,
+      "samples": 50,
+      "start_index": [
+        14,
+        28,
+        5
+      ],
+      "goal_index": [
+        1,
+        9,
+        12
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.387167,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 188163,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 358942,
+        "seconds": 3.688,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102722954,
+      "samples": 50,
+      "start_index": [
+        22,
+        1,
+        8
+      ],
+      "goal_index": [
+        19,
+        17,
+        12
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.408778,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 198666,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 373360,
+        "seconds": 4.068,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102827683,
+      "samples": 50,
+      "start_index": [
+        20,
+        15,
+        14
+      ],
+      "goal_index": [
+        27,
+        3,
+        11
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.395889,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 192402,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 387752,
+        "seconds": 3.769,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 102932412,
+      "samples": 50,
+      "start_index": [
+        14,
+        3,
+        7
+      ],
+      "goal_index": [
+        28,
+        26,
+        7
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.373333,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 181440,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 348490,
+        "seconds": 3.43,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 103037141,
+      "samples": 50,
+      "start_index": [
+        11,
+        22,
+        4
+      ],
+      "goal_index": [
+        16,
+        4,
+        10
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.402722,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 195723,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 378533,
+        "seconds": 3.765,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 103141870,
+      "samples": 50,
+      "start_index": [
+        15,
+        25,
+        6
+      ],
+      "goal_index": [
+        3,
+        7,
+        10
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.379,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 184194,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 342623,
+        "seconds": 3.525,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 103246599,
+      "samples": 50,
+      "start_index": [
+        4,
+        24,
+        5
+      ],
+      "goal_index": [
+        15,
+        1,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.371167,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 180387,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 302769,
+        "seconds": 3.357,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "train"
+    },
+    {
+      "seed": 103351328,
+      "samples": 50,
+      "start_index": [
+        16,
+        26,
+        13
+      ],
+      "goal_index": [
+        20,
+        1,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.368056,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 178875,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 344294,
+        "seconds": 3.297,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "val"
+    },
+    {
+      "seed": 103456057,
+      "samples": 50,
+      "start_index": [
+        9,
+        19,
+        11
+      ],
+      "goal_index": [
+        24,
+        15,
+        13
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.425778,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 206928,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 399887,
+        "seconds": 4.114,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "val"
+    },
+    {
+      "seed": 103560786,
+      "samples": 50,
+      "start_index": [
+        4,
+        24,
+        10
+      ],
+      "goal_index": [
+        24,
+        10,
+        9
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.3615,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 175689,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 325892,
+        "seconds": 3.354,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "val"
+    },
+    {
+      "seed": 103665515,
+      "samples": 50,
+      "start_index": [
+        19,
+        25,
+        5
+      ],
+      "goal_index": [
+        1,
+        1,
+        9
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.374056,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 181791,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 341872,
+        "seconds": 3.407,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "val"
+    },
+    {
+      "seed": 103770244,
+      "samples": 50,
+      "start_index": [
+        25,
+        26,
+        13
+      ],
+      "goal_index": [
+        9,
+        26,
+        8
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.413889,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 201150,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 402267,
+        "seconds": 4.145,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "development"
+    },
+    {
+      "seed": 103874973,
+      "samples": 50,
+      "start_index": [
+        11,
+        27,
+        9
+      ],
+      "goal_index": [
+        28,
+        21,
+        3
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.357611,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 173799,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 338403,
+        "seconds": 3.26,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "development"
+    },
+    {
+      "seed": 103979702,
+      "samples": 50,
+      "start_index": [
+        5,
+        15,
+        10
+      ],
+      "goal_index": [
+        27,
+        28,
+        11
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.413333,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 200880,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 354474,
+        "seconds": 3.951,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "development"
+    },
+    {
+      "seed": 104084431,
+      "samples": 50,
+      "start_index": [
+        1,
+        14,
+        9
+      ],
+      "goal_index": [
+        27,
+        28,
+        5
+      ],
+      "map_shape": [
+        30,
+        30,
+        20
+      ],
+      "flyable_ratio": 0.324778,
+      "reverse": {
+        "solver": "reverse_dijkstra_heading",
+        "dynamic_mode": "ignore",
+        "settled_states": 157842,
+        "budget": 400000,
+        "budget_exhausted": false,
+        "heap_pushes": 315412,
+        "seconds": 2.927,
+        "optimality_known": true,
+        "deltas": 26
+      },
+      "split": "development"
+    }
+  ]
+}

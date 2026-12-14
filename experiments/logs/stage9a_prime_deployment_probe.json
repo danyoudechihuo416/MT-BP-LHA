@@ -1,0 +1,71 @@
+{
+  "samples": 9600,
+  "scenarios": 12,
+  "overall": {
+    "analytic": {
+      "mean_ratio": 0.6692485344106791,
+      "median_ratio": 0.6839879118779146,
+      "p05_ratio": 0.41209846786042403,
+      "p95_ratio": 0.8765612817104818,
+      "mae": 4.565320528742362,
+      "rmse": 5.345358450176459,
+      "bias": -4.565320528742362,
+      "overestimate_rate": 0.0,
+      "mean_positive_overestimate": 0.0,
+      "p95_positive_overestimate": 0.0,
+      "max_positive_overestimate": 0.0
+    },
+    "v1": {
+      "mean_ratio": 1879063.1097078498,
+      "median_ratio": 2.0907589572337404,
+      "p05_ratio": 1.0919828868087023,
+      "p95_ratio": 5.6274084425758515,
+      "mae": 15.250563265634694,
+      "rmse": 16.420852990571603,
+      "bias": 15.080654904450073,
+      "overestimate_rate": 0.965625,
+      "mean_positive_overestimate": 15.705485136613474,
+      "p95_positive_overestimate": 24.280061104866526,
+      "max_positive_overestimate": 29.166812154540864
+    },
+    "v2": {
+      "mean_ratio": 47451.47055044319,
+      "median_ratio": 0.9830552563473001,
+      "p05_ratio": 0.8122955507106355,
+      "p95_ratio": 1.0764581231616304,
+      "mae": 0.8438240035378772,
+      "rmse": 1.4571726256783104,
+      "bias": -0.44584690472536354,
+      "overestimate_rate": 0.36666666666666664,
+      "mean_positive_overestimate": 0.542696043835246,
+      "p95_positive_overestimate": 1.8600911865049057,
+      "max_positive_overestimate": 7.303274543679281
+    }
+  },
+  "energy_buckets": {
+    "0.2-0.3": {
+      "n": 1187,
+      "v1_mean_ratio": 1.486823850737597,
+      "v2_mean_ratio": 0.9716348773340503,
+      "analytic_mean_ratio": 0.6663191630173663
+    },
+    "0.3-0.5": {
+      "n": 2419,
+      "v1_mean_ratio": 7457208.275630095,
+      "v2_mean_ratio": 188312.15676556175,
+      "analytic_mean_ratio": 0.6687198286042219
+    },
+    "0.5-0.75": {
+      "n": 2973,
+      "v1_mean_ratio": 2.907894074881385,
+      "v2_mean_ratio": 0.9764577363218364,
+      "analytic_mean_ratio": 0.667520041106453
+    },
+    "0.75-1.0": {
+      "n": 3021,
+      "v1_mean_ratio": 2.8548219616261115,
+      "v2_mean_ratio": 0.977732178560882,
+      "analytic_mean_ratio": 0.6725239113663714
+    }
+  }
+}

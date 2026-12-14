@@ -1,0 +1,39 @@
+{
+ "stage": "12-B rejection audit",
+ "split": [
+  45000,
+  45030
+ ],
+ "manifest_sha256": "341993ab99914b26ee74da6dbcb54c6066de3f70a7e793cc3a931a833af5250f",
+ "kappa_grid": [
+  0.8,
+  0.95
+ ],
+ "n_records": 60,
+ "n_scored": 60,
+ "n_skipped": 0,
+ "rejections": 60,
+ "fallbacks": 60,
+ "fallbacks_that_found_a_path": 0,
+ "incorrect_acceptances": 0,
+ "below_reference": 0,
+ "cost_disagreements": 0,
+ "a3_violations": 0,
+ "total_violations": 0,
+ "per_kappa": {
+  "0.8": {
+   "n": 30,
+   "rejections": 30,
+   "fallbacks": 30,
+   "median_total_expanded": 82139.5
+  },
+  "0.95": {
+   "n": 30,
+   "rejections": 30,
+   "fallbacks": 30,
+   "median_total_expanded": 257742.0
+  }
+ },
+ "non_vacuous": true,
+ "verdict": "REJECTION BRANCH EXERCISED AND CORRECT"
+}

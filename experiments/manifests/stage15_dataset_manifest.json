@@ -1,0 +1,178 @@
+{
+ "stage": "15 PRE-TRAINING FREEZE: dataset generation",
+ "frozen_before": "any scenario generation",
+ "extent_m": 600.0,
+ "extent_note": "Stage 14's extent, and the extent the section-9 proxy audit measured on. 600 m is NOT claimed to be the largest supported city extent -- CLAUDE.md section 32 -- and no 600/900 comparison is performed here.",
+ "subarea_offsets_m": [
+  [
+   1500.0,
+   1500.0
+  ],
+  [
+   1500.0,
+   -1500.0
+  ],
+  [
+   -1500.0,
+   1500.0
+  ],
+  [
+   -1500.0,
+   -1500.0
+  ],
+  [
+   2500.0,
+   0.0
+  ],
+  [
+   0.0,
+   2500.0
+  ]
+ ],
+ "fleet_size": 6,
+ "task_count": 20,
+ "depot_count": 2,
+ "dynamic_mode": "swept_mask",
+ "scope_limit": "the swept mask is evaluated at t0, which is the frozen resource-safe scope. time_indexed is refused by assert_resource_scope and is not used.",
+ "train": {
+  "cities": {
+   "shenzhen": 600,
+   "chongqing": 600,
+   "shanghai": 600
+  },
+  "total": 1800,
+  "blocks": {
+   "shenzhen": [
+    53000,
+    53660
+   ],
+   "chongqing": [
+    53700,
+    54360
+   ],
+   "shanghai": [
+    54400,
+    55060
+   ]
+  }
+ },
+ "validation": {
+  "city": "guangzhou",
+  "scenarios": 200,
+  "block": [
+   55100,
+   55320
+  ],
+  "permitted_uses": [
+   "checkpoint selection",
+   "early stopping",
+   "seed selection"
+  ]
+ },
+ "over_allocation": {
+  "fraction": 0.1,
+  "why": "each block still holds 10% more ordinals than scenarios required, but with the admission rule retired only a CONSTRUCTION failure can consume the margin. Operationally difficult scenarios are never deleted to top up.",
+  "take_rule": "ascending ordinal order, admit until the target is met"
+ },
+ "admission_rule": {
+  "status": "RETIRED",
+  "retired_name": "depot_enclosed_under_swept_mask",
+  "why": "it did not identify structurally invalid depots. The depot is geometrically connected to the whole flyable map, the frozen forward planner refuses the legs, and E_rev agrees with it, so this is a legitimate operational no-path condition rather than malformed scenario construction.",
+  "frozen_interpretation": "swept-mask-induced no-path is an OPERATIONAL LABEL, not a scenario-construction failure",
+  "depots_are_never_redrawn": true,
+  "scenarios_are_never_replaced_for_unreachable_pairs": true
+ },
+ "excluded": {
+  "stage14_formal": [
+   51000,
+   51090
+  ],
+  "stage14_pilot": [
+   50000,
+   50015
+  ],
+  "stage15_proxy_audit": [
+   52000,
+   52090
+  ],
+  "stage15_offline_teacher": [
+   52100,
+   52112
+  ],
+  "why": "frozen historical evidence; never training samples"
+ },
+ "sealed": {
+  "beijing": "NOT imported, NOT generated, NO outcome read",
+  "chengdu": "NOT imported, NOT generated, NO outcome read"
+ },
+ "estimated_generation_cost": {
+  "seconds_per_scenario": 105.0,
+  "components": {
+   "E_rev teacher": 100.4,
+   "construction + expert solve": 4.6
+  },
+  "ordinals": 2220,
+  "core_hours": 64.8,
+  "wall_hours_at_6_workers": 10.8,
+  "status": "ESTIMATE, anchored on a MEASURED 4.57 s per table and a MEASURED 22 tables per scenario. Dominated by E_rev.",
+  "note_after_amendment": "unchanged -- retiring the rule removes refusals, it does not change the per-scenario cost"
+ },
+ "amendment": {
+  "name": "stage15 pre-generation amendment",
+  "when": "BEFORE formal dataset construction -- no corpus was retained",
+  "pre_training_freeze_commit": "cf4d815",
+  "halted_generation_diagnosis_commit": "98da2f6",
+  "evidence": {
+   "refusals": 11,
+   "all_from": "shenzhen subarea 0",
+   "all_same_depot_voxel": [
+    46,
+    43,
+    5
+   ],
+   "forward_planner_vs_E_rev": "6 of 6 agree; 0 legs flown that E_rev called unreachable",
+   "depot_geometric_connectivity": "reaches 100% of the flyable map",
+   "cause": "the time-consistent swept-mask state at t0"
+  },
+  "no_model_evidence_used": "no model was trained, no Guangzhou selection was read, Beijing and Chengdu untouched",
+  "supersedes_sha256": "b1c26a8c9f711be9073332665a534eb3ee2f0c0a41ff5e19f21fd2000022f07d"
+ },
+ "allowed_rejection_reasons": {
+  "reasons": [
+   "scenario_refused (unresolved or invalid terminal, or a frozen construction invariant failing)",
+   "build_error (invalid map or data source)"
+  ],
+  "never_a_rejection_reason": [
+   "no_path",
+   "resource infeasible",
+   "swept-mask blockage",
+   "budget_exhausted"
+  ],
+  "rule": "a PLANNER OUTCOME is never a scenario rejection reason"
+ },
+ "scenario_impossibility": {
+  "rule": "if a scenario admits no complete feasible allocation under the frozen expert semantics, STOP and report it separately",
+  "never": "automatic resampling",
+  "measured_on_the_11": "0 scenarios had a task no UAV could reach; the expert produced a complete 20-task assignment in 11 of 11"
+ },
+ "feature_schema": {
+  "version": "v3",
+  "sha256_prefix": "1d639a81c11093a1",
+  "dimension": 13,
+  "supersedes": [
+   "330b155dd5b2115f (v1)",
+   "5f874d3c6c22cb5f (v2)"
+  ]
+ },
+ "observability_amendment": {
+  "verdict": "OBSERVABILITY_SUPPORTED",
+  "decided_by": "causal intervention; no AUC is used",
+  "diagnosed_cases": 11,
+  "cases_where_a_dynamic_feature_moved": 11,
+  "static_features_unchanged_everywhere": true,
+  "sealed_depot_exposed_in_every_case": true,
+  "supersedes_sha256": "35a9993abc1b2ca7a5a4d5b7524482e1eff04ce6c6e7cdf3ac2466a749028f4a",
+  "generation_still_not_started": true
+ },
+ "sha256": "a705a2cef6ab4226fcf4980506842ae924421699b5a5ff82e345922600c6e6cb"
+}

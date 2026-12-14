@@ -1,0 +1,44 @@
+# =============================================================================
+# Stage 7 — FINAL TEST scenarios. SEALED, NOT YET EVALUATED.
+#
+# Pre-registration. These 300 scenarios exist so the paper's final numbers cannot
+# be produced on seeds chosen after seeing results. The manifest
+# (`data/final_test_manifest.json`) was written and committed BEFORE the lambda
+# sweep and before any retraining, and records the config hash and git commit it
+# was sealed at.
+#
+# WHY A NEW SPLIT AT ALL. The old `test` split is now called `development_test`.
+# It was consulted repeatedly while diagnosing Stage 7.2 and while designing the
+# load-aware decoder, so it has informed the method and can no longer measure it.
+# Every number quoted from it — 820.2 included — is a development diagnostic.
+#
+# HOW THE SEEDS WERE PICKED. Exactly the generator's own formula,
+# `2026 + 7919 * i`, continued into a disjoint index range i in [1000, 1300).
+# Nothing was sampled, filtered or reserved by hand: the distribution of fleet
+# size, task count, wind, map size and fill ratio is therefore identical to
+# train / val / development_test by construction rather than by assertion.
+#
+# RULES, and they are the point:
+#   1. Do not generate expert labels for these seeds until the method is frozen.
+#   2. Do not run a checkpoint against them before then.
+#   3. Report the result once, and report it whatever it says.
+#   4. If they are inspected early, void the manifest and seal a new index range.
+#
+# USE AS AN OVERRIDE (when the time comes -- not in Stage 7.3-C):
+#     python main.py gen-allocation-data -o configs/stage7_final_test.yaml
+# =============================================================================
+
+data_generation:
+  allocation:
+    # 300 scenarios. Everything else -- the `vary:` ranges, the expert settings,
+    # the shard size -- is inherited from configs/default.yaml unchanged, which is
+    # what makes this split distributionally comparable to the others.
+    pilot_samples: 300
+    val_ratio: 0.0
+    test_ratio: 1.0
+    output: data/final_test
+
+runtime:
+  # Shifts the generator's seed sequence onto the sealed, disjoint index range.
+  # 2026 + 7919 * 1000 = 7921026 is the first final-test seed.
+  seed: 7921026

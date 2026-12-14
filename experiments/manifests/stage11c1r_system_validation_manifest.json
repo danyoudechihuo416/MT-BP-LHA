@@ -1,0 +1,99 @@
+{
+ "manifest_sha256": "ec08e756c1358815d13c61cd30180703aff1cdb291393940ddc263486c4d2257",
+ "stage": "11-C1R",
+ "purpose": "defect-corrected replication of Stage 11-C1; re-establish the end-to-end Transformer-vs-greedy result under the CORRECTED final planner",
+ "supersedes_for_paper": {
+  "stage": "11-C1",
+  "commit": "979fcb0",
+  "split": [
+   41000,
+   41120
+  ],
+  "status": "PAIRED_COMPARISON_VALID BUT FINAL_PLANNER_IMPLEMENTATION_DEFECT_PRESENT",
+  "retained_as": "provenance only",
+  "retracted": "the battery-slack explanation of budget exhaustion"
+ },
+ "correction_commit": "6fe2b33",
+ "code_sha": "6fe2b33",
+ "defect": "A1 was built for the RAW world target. A depot lies below min_agl, so its raw index is unflyable, the backward Dijkstra settled 1 state and the anchor returned inf everywhere, degrading A* to uniform cost on every return leg. Measured: 1 state / 0% coverage raw vs 55 250 / 100% resolved.",
+ "correction": "plan_leg resolves the goal exactly as AStar3D does -- world-to-grid, min-AGL, snapping, final resolution -- before building the anchor, and RAISES rather than planning with a degenerate one",
+ "invariants_enforced": [
+  "A1_anchor_goal == AStar3D_resolved_goal (recorded per leg)",
+  "anchor settled states > 1 on every planned leg, else PermissionError",
+  "A1(start) infinite AND search succeeded => PermissionError (inadmissible)"
+ ],
+ "a1_source_sha256": "52e2229e84e5d230f23619ab1324ff5f08617949d2ec007d4020fbfba068586d",
+ "path_planner_sha256": "8f9d8f5364dd457232f6bdaa0b58ae7af071d2cf6dcd50906fe3dc7d515ec749",
+ "final_path_planner_yaml_sha256": "4b3c4c901c4a6f692d32b2b933f9b8bb84f8255e064155bf5da84df1b280ff88",
+ "final_planner_tag": "stage10-final-classical-planner",
+ "validation_block": [
+  43300,
+  43420
+ ],
+ "scenario_count": 120,
+ "regime": {
+  "note": "identical to C1 except the A1 fix",
+  "fleet_sizes": [
+   3,
+   5,
+   8
+  ],
+  "task_counts": [
+   12,
+   28
+  ],
+  "fill_ratios": [
+   0.35,
+   0.6
+  ],
+  "replicates": 10,
+  "map_size_m": 900.0,
+  "battery": "FULL capacity: 520 Wh, reserve_soc 0.20, SOC 1.0 -- unchanged from C1"
+ },
+ "execution_profile": {
+  "name": "stage11c_proved_scope_execution",
+  "resource_dominance": true,
+  "use_a1_anchor": true,
+  "dynamic_mode": "swept_mask",
+  "return_dynamic_mode": "swept_mask",
+  "max_expansions": 400000,
+  "historical_default_return_dynamic_mode": "time_indexed (UNCHANGED outside 11-C)"
+ },
+ "allocator": {
+  "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+  "checkpoint_sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+  "retraining": "FORBIDDEN"
+ },
+ "arms": [
+  {
+   "id": "S1",
+   "allocator": "transformer",
+   "planner": "corrected P1"
+  },
+  {
+   "id": "S2",
+   "allocator": "greedy_nearest",
+   "planner": "corrected P1"
+  }
+ ],
+ "metrics": "evaluation/metrics.py::episode_metrics() verbatim, plus allocator_runtime_ms and total_runtime_ms",
+ "leg_diagnostics": [
+  "mission_state",
+  "carrying",
+  "raw_goal",
+  "resolved_goal",
+  "snapped",
+  "anchor_goal",
+  "anchor_goal_matches_resolved",
+  "anchor_settled_states",
+  "h_a1_start",
+  "expanded",
+  "budget_exhausted",
+  "anchor_build_s",
+  "search_s",
+  "success"
+ ],
+ "statistics": "paired: median delta, Wilcoxon, Cliff's delta, win/tie/loss",
+ "comparison_to_old_c1": "DESCRIPTIVE ONLY -- the cohorts are different splits and must NOT be paired statistically; used solely to quantify the practical impact of the fixed defect",
+ "c2_decision_gate": "decided only AFTER C1R: if corrected P1 shows low budget exhaustion and reasonable throughput at full capacity, C2 is not required to rescue the system result and becomes optional battery-sensitivity analysis"
+}

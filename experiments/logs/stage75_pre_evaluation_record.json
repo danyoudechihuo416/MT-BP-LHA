@@ -1,0 +1,171 @@
+{
+  "purpose": "Freeze proof recorded BEFORE the final-test scenarios were generated and before any model touched them.",
+  "created_utc": "2026-08-07T12:31:27.063278+00:00",
+  "git_commit": "f6afc14e0240675ffa96f12d19eb3750e7be1d03",
+  "git_tags_at_head": [
+    "stage7-allocator-trained"
+  ],
+  "model": {
+    "lambda_order": 0.25,
+    "epochs": 60,
+    "batch_size": 64,
+    "lr": 0.0003,
+    "warmup_steps": 80,
+    "order_loss": "plackett_luce",
+    "architecture": {
+      "d_model": 256,
+      "n_heads": 8,
+      "encoder_layers": 4,
+      "decoder_layers": 2,
+      "ffn_dim": 512,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "norm_first": true,
+      "max_uavs": 16,
+      "max_tasks": 64,
+      "uav_feature_dim": 9,
+      "task_feature_dim": 8,
+      "env_feature_dim": 12,
+      "pointer_temperature": 1.0,
+      "feasibility_masking": true,
+      "beam_width": 4
+    }
+  },
+  "decoder": {
+    "mode": "load_aware_greedy",
+    "score_scale": "standardized",
+    "load_penalty_alpha": 0.1,
+    "load_proxy": "task_count",
+    "task_order_policy": "margin_desc"
+  },
+  "objective_weights": {
+    "w_energy": 1.0,
+    "w_time": 0.05,
+    "w_balance": 25.0,
+    "w_risk": 50.0,
+    "w_deadline_penalty": 200.0,
+    "w_infeasible_penalty": 1000.0
+  },
+  "training_seeds": [
+    17,
+    29,
+    43,
+    61,
+    79
+  ],
+  "representative_seed": 17,
+  "representative_rule": "the seed whose best validation J is closest to the five-seed median; fixed in Stage 7.4-B, before any final-test data existed",
+  "validation_result": {
+    "mean_J": 969.0,
+    "std_J": 8.7,
+    "n_seeds": 5
+  },
+  "checkpoints": [
+    {
+      "filename": "stage74b_seed17_allocator_best.pt",
+      "seed": 17,
+      "best_epoch": 14,
+      "best_val_J": 968.4957970708754,
+      "sha256": "64e36cdf4ec39913e696dbe30948555c6da6af5fc6fd2ec80df7d28b7b9ce65b",
+      "file_size_bytes": 46503851,
+      "lambda_order": 0.25,
+      "decode_config": {
+        "mode": "load_aware_greedy",
+        "score_scale": "standardized",
+        "load_penalty_alpha": 0.1,
+        "load_proxy": "task_count",
+        "task_order_policy": "margin_desc"
+      },
+      "strict_reload": true,
+      "normalisation_buffers": 6,
+      "all_checks_pass": true
+    },
+    {
+      "filename": "stage74b_seed29_allocator_best.pt",
+      "seed": 29,
+      "best_epoch": 33,
+      "best_val_J": 956.5172411482432,
+      "sha256": "87235ac2ccae2578e42a77aa889247207ced99f30c6e240cb40f30609ef68a1b",
+      "file_size_bytes": 46503851,
+      "lambda_order": 0.25,
+      "decode_config": {
+        "mode": "load_aware_greedy",
+        "score_scale": "standardized",
+        "load_penalty_alpha": 0.1,
+        "load_proxy": "task_count",
+        "task_order_policy": "margin_desc"
+      },
+      "strict_reload": true,
+      "normalisation_buffers": 6,
+      "all_checks_pass": true
+    },
+    {
+      "filename": "stage74b_seed43_allocator_best.pt",
+      "seed": 43,
+      "best_epoch": 11,
+      "best_val_J": 975.6818670093428,
+      "sha256": "e00b4bbc03b40080c7b3c17e574a3af15e98d14a2637c95066ad9e0198816b00",
+      "file_size_bytes": 46503851,
+      "lambda_order": 0.25,
+      "decode_config": {
+        "mode": "load_aware_greedy",
+        "score_scale": "standardized",
+        "load_penalty_alpha": 0.1,
+        "load_proxy": "task_count",
+        "task_order_policy": "margin_desc"
+      },
+      "strict_reload": true,
+      "normalisation_buffers": 6,
+      "all_checks_pass": true
+    },
+    {
+      "filename": "stage74b_seed61_allocator_best.pt",
+      "seed": 61,
+      "best_epoch": 12,
+      "best_val_J": 978.6816655135997,
+      "sha256": "d1ba51ae4d59248fe4406d2fb6265198caff9977235a9e6d7ae9c87291e7a69f",
+      "file_size_bytes": 46503851,
+      "lambda_order": 0.25,
+      "decode_config": {
+        "mode": "load_aware_greedy",
+        "score_scale": "standardized",
+        "load_penalty_alpha": 0.1,
+        "load_proxy": "task_count",
+        "task_order_policy": "margin_desc"
+      },
+      "strict_reload": true,
+      "normalisation_buffers": 6,
+      "all_checks_pass": true
+    },
+    {
+      "filename": "stage74b_seed79_allocator_best.pt",
+      "seed": 79,
+      "best_epoch": 25,
+      "best_val_J": 965.6957667245888,
+      "sha256": "d72b2087d5a406f92d5a20189aa5178df6ba04cfa6460c8dbcc7547432985c59",
+      "file_size_bytes": 46503851,
+      "lambda_order": 0.25,
+      "decode_config": {
+        "mode": "load_aware_greedy",
+        "score_scale": "standardized",
+        "load_penalty_alpha": 0.1,
+        "load_proxy": "task_count",
+        "task_order_policy": "margin_desc"
+      },
+      "strict_reload": true,
+      "normalisation_buffers": 6,
+      "all_checks_pass": true
+    }
+  ],
+  "final_test_manifest": {
+    "sha256": "fe80fa0f73fcfd31f90544a4c0d7984919b11374089328ab5c2c03277e71bbf0",
+    "status_before_generation": "sealed_not_evaluated",
+    "samples": 300,
+    "seed_formula": "2026 + 7919 * i, i in [1000, 1300)",
+    "config_sha256_at_seal": "e4f1d1f0884d7ee8fe93699aa12c4247ed82eea17d6b218597eacd20a769b25f",
+    "config_sha256_now": "461784aa6fa1461f06b6c0f19c641961ee44bf94e8efa5fd0903dc6a4464d216",
+    "config_changed_since_seal": true,
+    "config_change_explanation": "Stage 7.4-B froze lambda_order, score_scale, load_penalty_alpha and final_test_pass. The seal protects the SEED LIST, which is byte-identical and re-verified against its generating formula."
+  },
+  "config_sha256": "461784aa6fa1461f06b6c0f19c641961ee44bf94e8efa5fd0903dc6a4464d216"
+}

@@ -1,0 +1,13 @@
+# Stage 9-A' static-causal (v2) learned-heuristic checkpoints.
+# The .pt files are NOT in git; this manifest pins them.
+# feature_schema_version = v2_static (25 causal inputs). A v1 checkpoint
+# cannot be loaded under v2: the provider checks version, names and dim.
+# All five go forward to Stage 10 search selection. The regression-MAE
+# winner below is NOT the Stage 10 search winner.
+# filename  lambda_over  epoch  val_mae  val_overestimate_rate  size_bytes  sha256
+stage9a_prime_lambda00_static_v2_heuristic_best.pt  0.0  35  0.6847  0.4879  291309  67dc91a362440c24ec535f29b12cc3e9cd755c227df85901cfdc2275cdb34620
+stage9a_prime_lambda025_static_v2_heuristic_best.pt  0.25  35  0.6585  0.4479  291333  ac5b3b5d12e4609f74242add8c60dc3af8b8109b90707a8b51f6e613a7559d79
+stage9a_prime_lambda05_static_v2_heuristic_best.pt  0.5  34  0.6688  0.3907  291309  75de0265ebcd10de8586bc7500978027442de842e598bf84b1762209f4c3fa38
+stage9a_prime_lambda10_static_v2_heuristic_best.pt  1.0  38  0.6930  0.3380  291309  36445d3193455588c6430d4006e74eb6b37cf4466dd94d65e67fd0fa00630ef0
+stage9a_prime_lambda20_static_v2_heuristic_best.pt  2.0  38  0.7390  0.2649  291309  a770147fadad6263cbc98584aa338724f98e6d47ee3a4ad0ebd547980ed1e653
+# regression-MAE winner: lambda_over = 0.5

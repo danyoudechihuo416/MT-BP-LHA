@@ -1,0 +1,463 @@
+{
+ "run_manifest_sha256": "2d988b42d40da92f0ece5a0f8063dd6804c8a43e36e2a5c96298b8b29a951c8e",
+ "dataset_commit": "610b4e7",
+ "feature_schema_sha": "1d639a81c11093a1",
+ "normalisation_sha": "001abf61464456a3797436e1ea3001129080402e2d27fa2bb5aa1eb1747beb99",
+ "teacher_protocol_sha": "ef6b4f98952ff605",
+ "init_checkpoint": {
+  "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+  "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+  "stage7_epoch": 11,
+  "stage7_metric": 984.2701542467626,
+  "newly_initialised": []
+ },
+ "environment": {
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu_peak_mb": 278.495232
+ },
+ "runs": [
+  {
+   "family": "M2",
+   "family_id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+   "seed": 17,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": []
+   },
+   "tokens": "absolute",
+   "geometry": false,
+   "epochs_trained": 22,
+   "selected_epoch": 11,
+   "best_val_total_cost": 738.9641424069528,
+   "best_val_accuracy": 0.29327646763672854,
+   "best_val_order_pair_accuracy": 0.6659877800407332,
+   "best_val_loss": 1.403211054644032,
+   "final_train_loss": 1.5432563727470967,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.428777813911438,
+   "grad_norm_max": 2.218601942062378,
+   "wall_seconds": 42.337802699999884,
+   "gpu_peak_mb": 244.361728,
+   "checkpoint": "stage15_M2_seed17_best.pt",
+   "checkpoint_sha256": "95ed0723d3bd187716a3d9dd1890e07a34b87cea4cad55ae3408154f514bfb4d"
+  },
+  {
+   "family": "M2",
+   "family_id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+   "seed": 43,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": []
+   },
+   "tokens": "absolute",
+   "geometry": false,
+   "epochs_trained": 21,
+   "selected_epoch": 10,
+   "best_val_total_cost": 741.6633337204753,
+   "best_val_accuracy": 0.2950326141495233,
+   "best_val_order_pair_accuracy": 0.665376782077393,
+   "best_val_loss": 1.3975846409737855,
+   "final_train_loss": 1.5516902606693295,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.43106165528297424,
+   "grad_norm_max": 1.7471262216567993,
+   "wall_seconds": 39.93539809999493,
+   "gpu_peak_mb": 244.361728,
+   "checkpoint": "stage15_M2_seed43_best.pt",
+   "checkpoint_sha256": "e56352d111f7cc93cd798a97613dd8eac56c38ced2a6d532203c80e7a038a09a"
+  },
+  {
+   "family": "M2",
+   "family_id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+   "seed": 79,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": []
+   },
+   "tokens": "absolute",
+   "geometry": false,
+   "epochs_trained": 13,
+   "selected_epoch": 2,
+   "best_val_total_cost": 745.3023167884842,
+   "best_val_accuracy": 0.2915203211239338,
+   "best_val_order_pair_accuracy": 0.6617107942973524,
+   "best_val_loss": 1.4102595734105778,
+   "final_train_loss": 1.577468987887061,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.4299129247665405,
+   "grad_norm_max": 1.5482861995697021,
+   "wall_seconds": 24.601140799997665,
+   "gpu_peak_mb": 244.361728,
+   "checkpoint": "stage15_M2_seed79_best.pt",
+   "checkpoint_sha256": "f07cf167efd1567423287dc1237ba5a2290b67f1182fded8f2e32825570ae353"
+  },
+  {
+   "family": "M2b",
+   "family_id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+   "seed": 17,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": []
+   },
+   "tokens": "agl",
+   "geometry": false,
+   "epochs_trained": 28,
+   "selected_epoch": 17,
+   "best_val_total_cost": 738.5644274649545,
+   "best_val_accuracy": 0.2917711991971902,
+   "best_val_order_pair_accuracy": 0.6661914460285132,
+   "best_val_loss": 1.4013659641841998,
+   "final_train_loss": 1.5265400428512579,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.41678017377853394,
+   "grad_norm_max": 2.607196092605591,
+   "wall_seconds": 53.39956430000166,
+   "gpu_peak_mb": 244.361728,
+   "checkpoint": "stage15_M2b_seed17_best.pt",
+   "checkpoint_sha256": "7ff17884dc8a3af8fcb9510c1f586732e400d4d8ffec3a917eefd376a216e0cb"
+  },
+  {
+   "family": "M2b",
+   "family_id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+   "seed": 43,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": []
+   },
+   "tokens": "agl",
+   "geometry": false,
+   "epochs_trained": 12,
+   "selected_epoch": 1,
+   "best_val_total_cost": 740.6411881368465,
+   "best_val_accuracy": 0.2950326141495233,
+   "best_val_order_pair_accuracy": 0.6576374745417515,
+   "best_val_loss": 1.4136115570374608,
+   "final_train_loss": 1.5803262782138228,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.4494023025035858,
+   "grad_norm_max": 1.5702545642852783,
+   "wall_seconds": 23.247342700000445,
+   "gpu_peak_mb": 244.361728,
+   "checkpoint": "stage15_M2b_seed43_best.pt",
+   "checkpoint_sha256": "fe3eb40e96d0ab170ee1c463321415acb5401ddf9b4f572311ea7c87135f2b03"
+  },
+  {
+   "family": "M2b",
+   "family_id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+   "seed": 79,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": []
+   },
+   "tokens": "agl",
+   "geometry": false,
+   "epochs_trained": 23,
+   "selected_epoch": 12,
+   "best_val_total_cost": 740.8772237137545,
+   "best_val_accuracy": 0.288509784244857,
+   "best_val_order_pair_accuracy": 0.6665987780040733,
+   "best_val_loss": 1.419556956583091,
+   "final_train_loss": 1.539635840797547,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.41322770714759827,
+   "grad_norm_max": 1.5490553379058838,
+   "wall_seconds": 43.86070720000134,
+   "gpu_peak_mb": 244.361728,
+   "checkpoint": "stage15_M2b_seed79_best.pt",
+   "checkpoint_sha256": "98c36fac2d4ebe089bee8896e98eecda2ee120258991ad2e37504096c8ea2a7a"
+  },
+  {
+   "family": "M3",
+   "family_id": "GEOMETRY_AWARE_TRANSFORMER",
+   "seed": 17,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": [
+     "geometry_bias.net.0.bias",
+     "geometry_bias.net.0.weight",
+     "geometry_bias.net.2.bias",
+     "geometry_bias.net.2.weight"
+    ]
+   },
+   "tokens": "agl",
+   "geometry": true,
+   "epochs_trained": 21,
+   "selected_epoch": 10,
+   "best_val_total_cost": 739.9612582906753,
+   "best_val_accuracy": 0.2985449071751129,
+   "best_val_order_pair_accuracy": 0.6645621181262729,
+   "best_val_loss": 1.408462364920048,
+   "final_train_loss": 1.5471359873267663,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.406264990568161,
+   "grad_norm_max": 2.6042845249176025,
+   "wall_seconds": 41.20244779999484,
+   "gpu_peak_mb": 247.568384,
+   "checkpoint": "stage15_M3_seed17_best.pt",
+   "checkpoint_sha256": "dd315a4eb8e4ce2b77e5813d86bf8ef761e17a1cf4833c4d89673ec4ee668d11"
+  },
+  {
+   "family": "M3",
+   "family_id": "GEOMETRY_AWARE_TRANSFORMER",
+   "seed": 43,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": [
+     "geometry_bias.net.0.bias",
+     "geometry_bias.net.0.weight",
+     "geometry_bias.net.2.bias",
+     "geometry_bias.net.2.weight"
+    ]
+   },
+   "tokens": "agl",
+   "geometry": true,
+   "epochs_trained": 22,
+   "selected_epoch": 11,
+   "best_val_total_cost": 738.8812199460162,
+   "best_val_accuracy": 0.2972905168088309,
+   "best_val_order_pair_accuracy": 0.6655804480651731,
+   "best_val_loss": 1.3941408677491123,
+   "final_train_loss": 1.543109354444844,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.39478717744350433,
+   "grad_norm_max": 1.568312644958496,
+   "wall_seconds": 42.71197829999437,
+   "gpu_peak_mb": 278.495232,
+   "checkpoint": "stage15_M3_seed43_best.pt",
+   "checkpoint_sha256": "f3844455f0168a14dd863faf2358213306b63482eba5eab6aeb760a288ddfe18"
+  },
+  {
+   "family": "M3",
+   "family_id": "GEOMETRY_AWARE_TRANSFORMER",
+   "seed": 79,
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "init": {
+    "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+    "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+    "stage7_epoch": 11,
+    "stage7_metric": 984.2701542467626,
+    "newly_initialised": [
+     "geometry_bias.net.0.bias",
+     "geometry_bias.net.0.weight",
+     "geometry_bias.net.2.bias",
+     "geometry_bias.net.2.weight"
+    ]
+   },
+   "tokens": "agl",
+   "geometry": true,
+   "epochs_trained": 21,
+   "selected_epoch": 10,
+   "best_val_total_cost": 740.916417915651,
+   "best_val_accuracy": 0.2950326141495233,
+   "best_val_order_pair_accuracy": 0.6635437881873727,
+   "best_val_loss": 1.3872141681061998,
+   "final_train_loss": 1.5465794678152822,
+   "nan_or_inf_batches": 0,
+   "grad_norm_median": 0.39463818073272705,
+   "grad_norm_max": 1.4646207094192505,
+   "wall_seconds": 40.28742459999921,
+   "gpu_peak_mb": 278.495232,
+   "checkpoint": "stage15_M3_seed79_best.pt",
+   "checkpoint_sha256": "99988dc4e5e37d9a51b4d625663ad719126082b86517390a400bb3b6109d0c56"
+  }
+ ],
+ "summary": {
+  "M2": {
+   "id": "REAL_TRAINED_ORIGINAL_REPRESENTATION",
+   "tokens": "absolute",
+   "geometry": false,
+   "val_total_cost": {
+    "mean": 741.9765976386374,
+    "median": 741.6633337204753,
+    "sd": 2.5970129424003003,
+    "min": 738.9641424069528,
+    "max": 745.3023167884842,
+    "per_seed": [
+     738.9641424069528,
+     741.6633337204753,
+     745.3023167884842
+    ]
+   },
+   "val_accuracy_mean": 0.29327646763672854,
+   "epochs_trained": [
+    22,
+    21,
+    13
+   ],
+   "wall_seconds": 106.87434159999248
+  },
+  "M2b": {
+   "id": "REAL_TRAINED_CITY_INVARIANT_REPRESENTATION",
+   "tokens": "agl",
+   "geometry": false,
+   "val_total_cost": {
+    "mean": 740.0276131051852,
+    "median": 740.6411881368465,
+    "sd": 1.0391061420677636,
+    "min": 738.5644274649545,
+    "max": 740.8772237137545,
+    "per_seed": [
+     738.5644274649545,
+     740.6411881368465,
+     740.8772237137545
+    ]
+   },
+   "val_accuracy_mean": 0.2917711991971902,
+   "epochs_trained": [
+    28,
+    12,
+    23
+   ],
+   "wall_seconds": 120.50761420000345
+  },
+  "M3": {
+   "id": "GEOMETRY_AWARE_TRANSFORMER",
+   "tokens": "agl",
+   "geometry": true,
+   "val_total_cost": {
+    "mean": 739.9196320507808,
+    "median": 739.9612582906753,
+    "sd": 0.8313872951427448,
+    "min": 738.8812199460162,
+    "max": 740.916417915651,
+    "per_seed": [
+     739.9612582906753,
+     738.8812199460162,
+     740.916417915651
+    ]
+   },
+   "val_accuracy_mean": 0.2969560127111557,
+   "epochs_trained": [
+    21,
+    22,
+    21
+   ],
+   "wall_seconds": 124.20185069998843
+  }
+ },
+ "m1_baseline": {
+  "val_loss": 1.750578004453748,
+  "val_accuracy": 0.23457099849473156,
+  "val_order_pair_accuracy": 0.6613034623217923,
+  "val_total_cost": 834.0842596563774,
+  "scored": 200,
+  "init": {
+   "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+   "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+   "stage7_epoch": 11,
+   "stage7_metric": 984.2701542467626,
+   "newly_initialised": []
+  },
+  "note": "frozen Stage 7 checkpoint, original absolute-z tokens and its own Stage 7 normalisation buffers -- NOT refitted"
+ },
+ "diagnostics": {
+  "M2_vs_M1": {
+   "comparison": "M2 vs M1",
+   "isolates": "real-city retraining effect",
+   "M1_val_total_cost": 834.0842596563774,
+   "M2_mean": 741.9765976386374,
+   "delta": -92.10766201774004,
+   "relative": -0.11042968495255644,
+   "caveat": "M1 is a single frozen checkpoint with its own Stage 7 normalisation, not a seed family, so there is no spread to compare against",
+   "status": "DESCRIPTIVE DIAGNOSTIC -- not a scientific verdict"
+  },
+  "M2b_vs_M2": {
+   "comparison": "M2b vs M2",
+   "isolates": "coordinate-representation repair",
+   "M2b_mean": 740.0276131051852,
+   "M2_mean": 741.9765976386374,
+   "delta": -1.948984533452176,
+   "relative": -0.002626746638175486,
+   "largest_seed_sd_of_the_two": 2.5970129424003003,
+   "delta_in_seed_sd": -0.7504716290134538,
+   "reading": "negative delta means M2b scores a lower J",
+   "status": "DESCRIPTIVE DIAGNOSTIC -- not a scientific verdict"
+  },
+  "M3_vs_M2b": {
+   "comparison": "M3 vs M2b",
+   "isolates": "pairwise geometry awareness",
+   "M3_mean": 739.9196320507808,
+   "M2b_mean": 740.0276131051852,
+   "delta": -0.10798105440437666,
+   "relative": -0.00014591489897422053,
+   "largest_seed_sd_of_the_two": 1.0391061420677636,
+   "delta_in_seed_sd": -0.10391725160001494,
+   "reading": "negative delta means M3 scores a lower J",
+   "status": "DESCRIPTIVE DIAGNOSTIC -- not a scientific verdict"
+  }
+ },
+ "wall_seconds_total": 351.58380649998435,
+ "gate": {
+  "verdict": "TRAINING_READY_FOR_FINAL_TEST",
+  "clauses": {
+   "all_nine_runs_complete": true,
+   "no_numerical_failure": true,
+   "model_identities_correct": true,
+   "checkpoint_selection_follows_the_frozen_rule": true,
+   "no_sealed_city_read": true,
+   "checkpoints_frozen": true
+  }
+ },
+ "verdict_reserved": "GEOMETRY_AWARE_SUPPORTED may NOT be declared from training or from Guangzhou"
+}

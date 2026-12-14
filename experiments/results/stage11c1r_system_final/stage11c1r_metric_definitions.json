@@ -1,0 +1,182 @@
+{
+ "stage": "11-M",
+ "applies_to": {
+  "experiment": "11-C1R",
+  "split": [
+   43300,
+   43420
+  ],
+  "manifest_sha256": "ec08e756c1358815d13c61cd30180703aff1cdb291393940ddc263486c4d2257"
+ },
+ "principle": "episode_metrics() is NOT modified; historical fields keep their values. Derived fields state their denominator in their name.",
+ "never_write": "'delivery rate' without naming its denominator -- there are two different rates and they disagree",
+ "cohort_facts": {
+  "tasks_assigned_total": {
+   "Transformer + P1": 2400.0,
+   "greedy_nearest + P1": 2400.0
+  },
+  "tasks_attempted_total": {
+   "Transformer + P1": 2373.0,
+   "greedy_nearest + P1": 2308.0
+  },
+  "tasks_delivered_total": {
+   "Transformer + P1": 2305.0,
+   "greedy_nearest + P1": 2196.0
+  },
+  "unassigned_total": {
+   "Transformer + P1": 0.0,
+   "greedy_nearest + P1": 0.0
+  },
+  "records_where_attempted_equals_assigned": 205,
+  "records_total": 240,
+  "note": "both arms assign every task with 0 unassigned, so ASSIGNED is a shared denominator; ATTEMPTED is not."
+ },
+ "definitions": {
+  "task_completion_rate_assigned": {
+   "source": "derived (evaluation/system_metrics.py)",
+   "numerator": "missions with delivered == True",
+   "denominator": "tasks ASSIGNED by the allocator (allocation.assigned_count)",
+   "population": "every assigned task, whether or not a mission was started",
+   "comparable_across_arms": true,
+   "note": "the cross-allocator completion metric. Both arms assign all tasks with 0 unassigned, so the denominator is identical."
+  },
+  "attempt_success_rate": {
+   "source": "derived (evaluation/system_metrics.py)",
+   "numerator": "missions with delivered == True",
+   "denominator": "missions ATTEMPTED (len(missions))",
+   "population": "missions the scheduler actually started",
+   "comparable_across_arms": false,
+   "note": "conditional on attempting. An arm that starts fewer missions scores higher here for free."
+  },
+  "delivery_rate": {
+   "source": "historical (evaluation/metrics.py) -- UNCHANGED",
+   "numerator": "missions with delivered == True",
+   "denominator": "missions ATTEMPTED (total = len(missions))",
+   "population": "missions the scheduler actually started",
+   "comparable_across_arms": false,
+   "note": "identical to attempt_success_rate by construction. Retained so historical records stay readable; never quote it without naming the denominator."
+  },
+  "task_completion_rate": {
+   "source": "historical (evaluation/metrics.py) -- UNCHANGED",
+   "numerator": "missions with is_completed == True",
+   "denominator": "missions ATTEMPTED (total = len(missions))",
+   "population": "missions the scheduler actually started",
+   "comparable_across_arms": false,
+   "note": "completed includes returned-home; still attempt-conditional."
+  },
+  "deadline_violations": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "delivered missions with met_deadline == False",
+   "denominator": "none -- it is a COUNT",
+   "population": "DELIVERED missions only",
+   "comparable_across_arms": true,
+   "note": "a count, so it is comparable, but it is conditioned on delivery: a task never delivered cannot violate a deadline. An arm that delivers more can score more violations while being better."
+  },
+  "deadline_violation_rate": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "delivered missions with met_deadline == False",
+   "denominator": "DELIVERED missions",
+   "population": "delivered missions only",
+   "comparable_across_arms": false,
+   "note": "denominator is each arm's own delivered count."
+  },
+  "average_delivery_time_s": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "sum of delivery_time over delivered missions",
+   "denominator": "DELIVERED missions",
+   "population": "delivered missions with a recorded delivery_time",
+   "comparable_across_arms": false,
+   "note": "a mean over each arm's own delivered set. Safe when both arms deliver nearly everything, as in Stage 11-C1R; unsafe when delivery counts differ materially, as in Stage 11-C1."
+  },
+  "energy_per_task_wh": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "total energy over ALL missions, delivered or not",
+   "denominator": "DELIVERED missions",
+   "population": "mixed -- the numerator includes failed missions",
+   "comparable_across_arms": false,
+   "note": "numerator and denominator range over different populations. Failed missions add energy without adding a delivery, so an arm that fails more is penalised twice. Comparable only when both arms deliver nearly everything."
+  },
+  "energy_per_assigned_task_wh": {
+   "source": "derived (evaluation/system_metrics.py)",
+   "numerator": "total energy over ALL missions",
+   "denominator": "tasks ASSIGNED",
+   "population": "the whole assigned workload",
+   "comparable_across_arms": true,
+   "note": "shared denominator; what the whole workload cost to serve."
+  },
+  "total_energy_wh": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "sum of energy_consumed over all missions",
+   "denominator": "none -- it is a TOTAL",
+   "population": "all missions attempted",
+   "comparable_across_arms": true,
+   "note": "confounded with throughput whenever delivery counts differ."
+  },
+  "makespan_s": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "max completion_time",
+   "denominator": "none -- it is a MAXIMUM",
+   "population": "missions with a completion_time",
+   "comparable_across_arms": true,
+   "note": "an arm that abandons work early finishes earlier. Read with the completion rate beside it."
+  },
+  "workload_imbalance": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "population std of per-UAV mission counts",
+   "denominator": "none -- it is a DISPERSION",
+   "population": "every UAV in the fleet, zero-filled",
+   "comparable_across_arms": true,
+   "note": "counts ASSIGNED missions, not delivered ones, so it measures the allocation directly and is not throughput-conditional."
+  },
+  "replans_total": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "sum of per-mission replan counts",
+   "denominator": "none -- it is a COUNT",
+   "population": "all missions attempted",
+   "comparable_across_arms": true,
+   "note": "a rate would need dividing by attempted missions, which is arm-dependent; the count is reported instead."
+  },
+  "battery_violations": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "missions with battery_violation == True",
+   "denominator": "none -- it is a COUNT",
+   "population": "all missions attempted",
+   "comparable_across_arms": true,
+   "note": "a safety count; 0 is the only acceptable value."
+  },
+  "stranded_uavs": {
+   "source": "historical (evaluation/metrics.py)",
+   "numerator": "missions with stranded == True",
+   "denominator": "none -- it is a COUNT",
+   "population": "all missions attempted",
+   "comparable_across_arms": true,
+   "note": "stranded is NOT a battery reserve violation (Stage 6.6)."
+  },
+  "path_validity_rate": {
+   "source": "evaluation/path_validity.py",
+   "numerator": "executed legs whose replay reports no violation",
+   "denominator": "executed legs that RETURNED a path",
+   "population": "successful legs only -- a failed leg has no path to judge",
+   "comparable_across_arms": true,
+   "note": "NOT RECORDED in Stage 11-C1 or 11-C1R: neither runner persisted leg geometry. Measured at planner level in Stage 11-A (100% over 1 800 records)."
+  }
+ },
+ "path_validity_semantics": {
+  "module": "evaluation/path_validity.py",
+  "leg_shape": "[origin_world, *search.waypoints, target_world]",
+  "normal_airborne_transition": [
+   "26-neighbour adjacency (the one rule the checker does not encode)",
+   "ConstraintChecker.is_valid_voxel: bounds, inflated static occupancy, [min_agl, max_altitude] band, dynamic obstacles",
+   "ConstraintChecker.is_valid_transition: corner cutting, climb angle"
+  ],
+  "authorised_terminal_transition": "a mission endpoint may attach to AStar3D._resolve(endpoint, snap=True, t=t0) and to NO other voxel. This is exactly the stub plan_leg prices via _vertical_leg; it is not a vertical-column rule, because _resolve may snap in x and y as well.",
+  "why_a_ground_depot_is_not_invalid": "the depot's raw voxel is below min_agl by design and is never flown as a cruise voxel. The execution model flies a stub from it to the resolved voxel, so the legality question is whether the cruise path starts at the RESOLVED voxel -- not whether the raw endpoint is flyable.",
+  "not_exempted": [
+   "any interior waypoint, including one below min_agl",
+   "a terminal attaching to a flyable voxel that is not the resolved one"
+  ],
+  "no_nfz_layer": "this project has no separate no-fly-zone layer; restricted airspace is expressed through the flyable mask and enforced by is_valid_voxel",
+  "measured_for_c1r": false,
+  "reason_not_measured": "neither the C1 nor the C1R runner persisted leg geometry; paired_results.jsonl and leg_diagnostics.jsonl contain no waypoints"
+ }
+}

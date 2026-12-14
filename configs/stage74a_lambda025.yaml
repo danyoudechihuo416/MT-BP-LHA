@@ -1,0 +1,43 @@
+# =============================================================================
+# Stage 7.4-A -- lambda_order re-scan. NOT a training run.
+#
+# Replaces the Stage 7.2-A sweep, which is void: it was measured with the
+# order-blind metric, so the order weight it was sweeping never reached the
+# objective at all.
+#
+# One variable: `training.allocator.lambda_order`. Everything shared by the four
+# configs is set identically here so a difference between runs is attributable to
+# that one number.
+#
+#   * epochs 20 (not 60): long enough to rank the settings, short enough for
+#     4 lambdas x 3 seeds = 12 runs.
+#   * warmup_steps 25, NOT the production 80. 800/64 = 13 steps/epoch x 20 = 260
+#     steps, and an 80-step warmup would be 31% of the run -- the exact mistake
+#     Stage 7.0 fixed for the 60-epoch config. 25 is ~9.6%.
+#     configs/default.yaml keeps 80 for the real run; this override does not
+#     touch it.
+#   * score_scale standardized + alpha 0.1: each lambda produces a
+#     differently-confident model, and under raw scale the best alpha moves with
+#     logit spread. Sweeping at raw scale would mix the lambda effect with an
+#     alpha mismatch. Standardized makes one alpha valid for all four.
+#
+# Seeds come from the CLI (`--seed`), which already feeds runtime.seed ->
+# seed_everything, so there is one config per lambda rather than twelve.
+#
+#     python main.py train-allocator -o configs/stage74a_lambda025.yaml #         --seed 17 --run-name stage74a_lambda025_seed17
+# =============================================================================
+
+training:
+  allocator:
+    epochs: 20
+    warmup_steps: 25
+    # lambda must be chosen on validation alone: development_test already
+    # informed the Stage 7.3 method design.
+    final_test_pass: false
+    lambda_order: 0.25
+
+task_planning:
+  allocator:
+    decoding:
+      score_scale: standardized
+      load_penalty_alpha: 0.1

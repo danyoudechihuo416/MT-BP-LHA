@@ -1,0 +1,153 @@
+{
+ "counts": {
+  "solved": 1031,
+  "no_path": 36,
+  "budget_exhausted": 13
+ },
+ "separation": {
+  "no_path": {
+   "horizontal_distance_norm": {
+    "auc_failure_above_solved": 0.45371268455652547,
+    "mean_solved": 0.27594715366522443,
+    "mean_failure": 0.2573178054613165
+   },
+   "euclidean_distance_norm": {
+    "auc_failure_above_solved": 0.4558411466752883,
+    "mean_solved": 0.2679333314350065,
+    "mean_failure": 0.2513995526449127
+   },
+   "signed_altitude_difference_agl_norm": {
+    "auc_failure_above_solved": 0.4338829615260265,
+    "mean_solved": 0.12274430793760618,
+    "mean_failure": 0.12681159420289856
+   },
+   "climb_demand_ratio": {
+    "auc_failure_above_solved": 0.5520530229550598,
+    "mean_solved": 0.19772661373641948,
+    "mean_failure": 0.21416791810548552
+   },
+   "descent_demand_ratio": {
+    "auc_failure_above_solved": 0.4903006789524733,
+    "mean_solved": 0.002310170376190141,
+    "mean_failure": 0.0
+   },
+   "travel_time_proxy_norm": {
+    "auc_failure_above_solved": 0.45311994827028773,
+    "mean_solved": 0.017581274959673505,
+    "mean_failure": 0.01640705420883719
+   },
+   "energy_proxy_ratio": {
+    "auc_failure_above_solved": 0.4552214678305852,
+    "mean_solved": 0.013044273345182732,
+    "mean_failure": 0.012385248748171237
+   },
+   "battery_slack_proxy": {
+    "auc_failure_above_solved": 0.5447785321694149,
+    "mean_solved": 0.7869557266548173,
+    "mean_failure": 0.7876147512518288
+   },
+   "deadline_slack_proxy": {
+    "auc_failure_above_solved": 0.5468800517297122,
+    "mean_solved": 0.9824187250403265,
+    "mean_failure": 0.9835929457911629
+   },
+   "projected_wind_proxy": {
+    "auc_failure_above_solved": 0.30148722922728743,
+    "mean_solved": 0.015234721226735942,
+    "mean_failure": -0.34349668757758933
+   },
+   "corridor_terrain_relief_norm": {
+    "auc_failure_above_solved": 0.6025164349606639,
+    "mean_solved": 0.022487141336089523,
+    "mean_failure": 0.017509072529520966
+   },
+   "corridor_obstructed_fraction": {
+    "auc_failure_above_solved": 0.701611164996228,
+    "mean_solved": 0.8157129000969933,
+    "mean_failure": 0.8836805555555556
+   },
+   "task_clearance_norm": {
+    "auc_failure_above_solved": 0.4338829615260265,
+    "mean_solved": 0.14320169259387389,
+    "mean_failure": 0.14794685990338166
+   },
+   "payload_mass_ratio": {
+    "auc_failure_above_solved": 0.5046071774975752,
+    "mean_solved": 0.5546393856836525,
+    "mean_failure": 0.559574069802475
+   }
+  },
+  "budget_exhausted": {
+   "horizontal_distance_norm": {
+    "auc_failure_above_solved": 0.7793031410878162,
+    "mean_solved": 0.27594715366522443,
+    "mean_failure": 0.4034679820418907
+   },
+   "euclidean_distance_norm": {
+    "auc_failure_above_solved": 0.783332089830635,
+    "mean_solved": 0.2679333314350065,
+    "mean_failure": 0.3914239637391118
+   },
+   "signed_altitude_difference_agl_norm": {
+    "auc_failure_above_solved": 0.5644631798851003,
+    "mean_solved": 0.12274430793760618,
+    "mean_failure": 0.12950440863484342
+   },
+   "climb_demand_ratio": {
+    "auc_failure_above_solved": 0.31500410355890474,
+    "mean_solved": 0.19772661373641948,
+    "mean_failure": 0.1075598447250257
+   },
+   "descent_demand_ratio": {
+    "auc_failure_above_solved": 0.4903006789524733,
+    "mean_solved": 0.002310170376190141,
+    "mean_failure": 0.0
+   },
+   "travel_time_proxy_norm": {
+    "auc_failure_above_solved": 0.779079310602104,
+    "mean_solved": 0.017581274959673505,
+    "mean_failure": 0.025495175967065725
+   },
+   "energy_proxy_ratio": {
+    "auc_failure_above_solved": 0.7884801910020145,
+    "mean_solved": 0.013044273345182732,
+    "mean_failure": 0.018545594491611
+   },
+   "battery_slack_proxy": {
+    "auc_failure_above_solved": 0.21151980899798553,
+    "mean_solved": 0.7869557266548173,
+    "mean_failure": 0.781454405508389
+   },
+   "deadline_slack_proxy": {
+    "auc_failure_above_solved": 0.220920689397896,
+    "mean_solved": 0.9824187250403265,
+    "mean_failure": 0.9745048240329343
+   },
+   "projected_wind_proxy": {
+    "auc_failure_above_solved": 0.7115571140789375,
+    "mean_solved": 0.015234721226735942,
+    "mean_failure": 0.37958602217296383
+   },
+   "corridor_terrain_relief_norm": {
+    "auc_failure_above_solved": 0.6334402745653958,
+    "mean_solved": 0.022487141336089523,
+    "mean_failure": 0.020304628758344944
+   },
+   "corridor_obstructed_fraction": {
+    "auc_failure_above_solved": 0.5206297097664702,
+    "mean_solved": 0.8157129000969933,
+    "mean_failure": 0.8317307692307693
+   },
+   "task_clearance_norm": {
+    "auc_failure_above_solved": 0.5644631798851003,
+    "mean_solved": 0.14320169259387389,
+    "mean_failure": 0.15108847674065065
+   },
+   "payload_mass_ratio": {
+    "auc_failure_above_solved": 0.5920689397895993,
+    "mean_solved": 0.5546393856836525,
+    "mean_failure": 0.6359502385830931
+   }
+  }
+ }
+}

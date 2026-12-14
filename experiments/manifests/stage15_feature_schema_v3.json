@@ -1,0 +1,215 @@
+{
+ "stage": "15 OBSERVABILITY AMENDMENT: online geometry feature schema v3",
+ "supersedes": {
+  "v2": {
+   "sha256_prefix": "5f874d3c6c22cb5f",
+   "status": "RETAINED AS HISTORICAL PROVENANCE"
+  },
+  "v1": {
+   "sha256_prefix": "330b155dd5b2115f",
+   "status": "RETAINED AS HISTORICAL PROVENANCE -- the schema the section-9 proxy audit ran under"
+  }
+ },
+ "why": {
+  "defect": "INFORMATION AVAILABILITY, not model performance",
+  "measured": "the teacher and planner depend on the dynamic swept mask; removing 12 dynamic obstacles cleared 9 189 masked voxels and moved every one of the 11 v2 features by exactly 0.000e+00, so the label depended on a causal variable hidden from M3",
+  "amendment_occurs": "BEFORE any formal dataset or model training"
+ },
+ "construction_rule": "v3 APPENDS only. The 11 v2 features are unchanged bit-for-bit, so no redundancy, proxy-calibration, coordinate-repair or E_rev teacher decision is reopened.",
+ "dimension": 13,
+ "features": [
+  {
+   "i": 0,
+   "name": "horizontal_distance_norm",
+   "origin": "v2"
+  },
+  {
+   "i": 1,
+   "name": "euclidean_distance_norm",
+   "origin": "v2"
+  },
+  {
+   "i": 2,
+   "name": "signed_altitude_difference_agl_norm",
+   "origin": "v2"
+  },
+  {
+   "i": 3,
+   "name": "climb_demand_ratio",
+   "origin": "v2"
+  },
+  {
+   "i": 4,
+   "name": "descent_demand_ratio",
+   "origin": "v2"
+  },
+  {
+   "i": 5,
+   "name": "travel_time_proxy_norm",
+   "origin": "v2"
+  },
+  {
+   "i": 6,
+   "name": "energy_proxy_ratio",
+   "origin": "v2"
+  },
+  {
+   "i": 7,
+   "name": "projected_wind_proxy",
+   "origin": "v2"
+  },
+  {
+   "i": 8,
+   "name": "corridor_terrain_relief_norm",
+   "origin": "v2"
+  },
+  {
+   "i": 9,
+   "name": "corridor_obstructed_fraction",
+   "origin": "v2"
+  },
+  {
+   "i": 10,
+   "name": "payload_mass_ratio",
+   "origin": "v2"
+  },
+  {
+   "i": 11,
+   "name": "dynamic_egress_block_fraction",
+   "origin": "v3 dynamic"
+  },
+  {
+   "i": 12,
+   "name": "dynamic_corridor_block_fraction",
+   "origin": "v3 dynamic"
+  }
+ ],
+ "dynamic_features": {
+  "dynamic_egress_block_fraction": {
+   "of": "the UAV's RESOLVED start voxel",
+   "definition": "among the transitions out of that voxel that are legal under the planner's own STATIC rules -- frozen neighbour set, static flyability of the target, forbid_corner_cutting on each non-zero component, and the climb-angle limit -- the fraction whose target voxel is blocked by the frozen dynamic swept mask",
+   "no_search": "a census of one voxel's out-edges; no graph search",
+   "convention_if_no_legal_edge": "1.0 (nothing can leave)",
+   "why_it_is_the_load_bearing_one": "a GOAL is snapped away from the mask by is_valid_voxel, a START is not, so a depot can sit on an unmasked voxel whose every legal out-edge is masked -- exactly the sealed depot this amendment exists for"
+  },
+  "dynamic_corridor_block_fraction": {
+   "of": "the UAV -> task straight corridor",
+   "definition": "the same cheap discretised corridor the v1 schema already samples -- 16 uniform points, endpoints included -- counting the fraction whose voxel is blocked by the frozen dynamic swept mask",
+   "no_search": "16 mask lookups; no graph search",
+   "explicitly_separate_from": "corridor_obstructed_fraction, which is STATIC (is_flyable_fast) and unchanged"
+  }
+ },
+ "removed": {
+  "dynamic_ingress_block_fraction": {
+   "classification": "REMOVE_PROVABLY_CONSTANT",
+   "proof": "the planner tests the mask on an edge target, so the quantity is 1.0 iff the resolved terminal is masked; is_valid_voxel gates resolution and already excludes masked voxels, so it is identically 0.0",
+   "measured": "0.000000 on every pair of 18 development scenarios across all three training cities; 0 of 60 resolved terminals masked",
+   "not_removed_for": [
+    "correlation",
+    "model performance",
+    "a target count"
+   ]
+  }
+ },
+ "time_convention": {
+  "rule": "swept mask as installed by prepare_dynamic(t0, 'swept_mask'), evaluated at the allocation instant t0; no future state and no outcome is read",
+  "view": "AStar3D.prepare_dynamic(t0=0.0, 'swept_mask') -- the same frozen view the planner and the E_rev teacher use for this decision",
+  "allocation_instant": 0.0,
+  "never_read": [
+   "realised route",
+   "future execution outcome",
+   "planner solve result",
+   "E_rev result",
+   "no_path label",
+   "final assignment outcome"
+  ],
+  "permitted": "the known dynamic obstacle field, because the planner already uses exactly that information at this instant"
+ },
+ "local_transition_semantics": {
+  "replicated_from": "AStar3D.plan()'s expansion loop",
+  "respects": [
+   "frozen neighbour set (TransitionModel.primitives)",
+   "static flyability of the edge target",
+   "forbid_corner_cutting on each non-zero component",
+   "climb / descent angle limit",
+   "swept-mask blocking on the edge target"
+  ],
+  "forbidden": "a permissive flood-fill over is_flyable_fast alone -- the Stage 10-B2.1 trap, which this amendment's own first diagnosis fell into",
+  "is_a_search": false
+ },
+ "non_degeneracy": {
+  "scenarios": 18,
+  "cities": [
+   "shenzhen",
+   "chongqing",
+   "shanghai"
+  ],
+  "development_block": [
+   56000,
+   56018
+  ],
+  "note": "fresh, training cities only, no labels produced",
+  "by_feature": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 1.0,
+    "mean_of_means": 0.07156862745098039,
+    "max_std": 0.5,
+    "max_distinct_values": 2,
+    "per_city_max_std": {
+     "shenzhen": 0.29411764705882354,
+     "chongqing": 0.5,
+     "shanghai": 0.2
+    }
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 1.0,
+    "mean_of_means": 0.17473958333333334,
+    "max_std": 0.2887202365612774,
+    "max_distinct_values": 13,
+    "per_city_max_std": {
+     "shenzhen": 0.2770343785074336,
+     "chongqing": 0.2887202365612774,
+     "shanghai": 0.21961881038517628
+    }
+   }
+  }
+ },
+ "cost": {
+  "measured_per_scenario_120_pairs": {
+   "shenzhen": {
+    "v2_s": 0.07519339997088537,
+    "v3_s": 0.07986840000376105,
+    "dynamic_s": 0.004675000032875687,
+    "dynamic_ms_per_pair": 0.03895833360729739
+   },
+   "chongqing": {
+    "v2_s": 0.07242199999745935,
+    "v3_s": 0.13090300001204014,
+    "dynamic_s": 0.058481000014580786,
+    "dynamic_ms_per_pair": 0.4873416667881732
+   },
+   "shanghai": {
+    "v2_s": 0.059521100018173456,
+    "v3_s": 0.08334860001923516,
+    "dynamic_s": 0.023827500001061708,
+    "dynamic_ms_per_pair": 0.19856250000884756
+   }
+  },
+  "comparisons": {
+   "allocator_inference_ms": 24.99,
+   "A1_ms_per_goal": 7124.5,
+   "E_rev_ms_per_goal": 4449.4
+  },
+  "verdict": "stays in the cheap high-level layer; no graph search"
+ },
+ "sampling": {
+  "corridor_samples": 16
+ },
+ "normalisation": {
+  "source": "TRAINING CITIES ONLY",
+  "unchanged_by_v3": true
+ },
+ "sha256": "1d639a81c11093a1f2e7dd7dddcf7f334474e49bd5a24b2477c5bfeb30a7ea1f"
+}

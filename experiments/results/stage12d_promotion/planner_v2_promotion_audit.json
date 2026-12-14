@@ -1,0 +1,169 @@
+{
+ "stage": "12-D: final planner-v2 promotion audit",
+ "decision": "DO_NOT_PROMOTE",
+ "failed_items": [
+  "4_section16_passes",
+  "5_real_city_reject_fallback_feasible_case_passes",
+  "6_independent_exact_agreement_passes",
+  "7_regression_bridge_zero_scientific_disagreements"
+ ],
+ "gate": {
+  "stage": "12-D section 11: planner-v2 promotion gate",
+  "rule": "PROMOTE only if all nine items PASS. A single failing item gives DO_NOT_PROMOTE; there is no weighting and no majority.",
+  "runtime_is_not_evidence": "no item reads a runtime, an expansion count or a solve rate. v2 being computationally different is the reason it exists and is never a substitute for a correctness item.",
+  "items": {
+   "1_proposition_1_valid": {
+    "status": "PASS",
+    "evidence": "proved from nested feasible sets over a shared cost; six assumptions stated; Lemma 1 kept out of the executable path by an AST guard; proof record present",
+    "record": "docs\\STAGE12B_RESOURCE_INACTIVITY_CERTIFICATE.md",
+    "carried_from": "Stage 12-C criterion A"
+   },
+   "2_acceptance_audit_zero_violations": {
+    "status": "PASS",
+    "evidence": "120 scored, 0 violations",
+    "split": [
+     44000,
+     44040
+    ],
+    "coverage_caveat": "DEGENERATE_BY_CONSTRUCTION_FOR_REJECTION_COVERAGE",
+    "acceptance_rate_is_not_a_finding": "with home=None and start = reserve + kappa*E_min, every kappa >= 1 is feasible BY CONSTRUCTION, so this cohort cannot reject. Its acceptance rate is a property of the grid, not a measurement."
+   },
+   "3_rejection_audit_zero_violations": {
+    "status": "PASS",
+    "evidence": "60 scored, 60 rejections, 60 fallbacks, 0 violations",
+    "split": [
+     45000,
+     45030
+    ],
+    "fallbacks_that_found_a_path": 0,
+    "coverage_caveat": "kappa < 1 puts the battery below E_min, so this grid can only reach infeasible outcomes"
+   },
+   "4_section16_passes": {
+    "status": "UNEVALUATED",
+    "evidence": "regression bridge not run"
+   },
+   "5_real_city_reject_fallback_feasible_case_passes": {
+    "status": "FAIL",
+    "evidence": "shanghai/west: REQUIREMENTS_NOT_MET",
+    "requirements_passed": [
+     "A_relaxed_exact_solve",
+     "B_certificate_rejects",
+     "C_fallback_executes"
+    ],
+    "requirements_failed": [
+     "D_fallback_finds_feasible_path",
+     "E_path_validates",
+     "F_reserve_replay_passes",
+     "G_objective_replay_passes",
+     "H_energy_replay_uses_step_energy",
+     "I_cost_not_below_relaxed"
+    ],
+    "operational_cap_raised": false,
+    "audit_cap": 8000000,
+    "audit_cap_note": "correctness-only; the v2 operational fallback remains the frozen v1 Pareto planner at 400 000"
+   },
+   "6_independent_exact_agreement_passes": {
+    "status": "UNEVALUATED",
+    "evidence": "the independent exact reference was never STARTED: it runs only on a path the fallback returned, and the fallback returned none. Not a disagreement, and not an unfinished solve -- an unreached step.",
+    "reference_cost": null,
+    "reference_completed": null,
+    "settled_labels": null,
+    "cost_difference": null
+   },
+   "7_regression_bridge_zero_scientific_disagreements": {
+    "status": "UNEVALUATED",
+    "evidence": "regression bridge not run"
+   },
+   "8_three_city_smoke_validity_passes": {
+    "status": "PASS",
+    "evidence": "3/3 smoke paths validate across 3 cities",
+    "bridge_cohort_d_clean": null
+   },
+   "9_no_cap_weights_or_battery_semantics_changed": {
+    "status": "PASS",
+    "evidence": "cap, cost weights, battery semantics and the frozen tag all read back unchanged",
+    "operational_cap": 400000,
+    "cost_weights": {
+     "w_distance": 0.0,
+     "w_energy": 1.0,
+     "w_time": 0.2,
+     "w_risk": 0.4,
+     "w_turn": 0.05
+    },
+    "battery": {
+     "capacity_wh": 520.0,
+     "initial_soc": 1.0,
+     "reserve_soc": 0.2,
+     "min_landing_soc": 0.1,
+     "recharge_power_w": 1500.0,
+     "voltage_nominal": 44.4
+    },
+    "frozen_tag": "stage10-final-classical-planner",
+    "frozen_tag_commit": "c4bc8643df595510193bb25a395e71fbd03edbb7",
+    "findings": []
+   }
+  },
+  "failed_items": [
+   "4_section16_passes",
+   "5_real_city_reject_fallback_feasible_case_passes",
+   "6_independent_exact_agreement_passes",
+   "7_regression_bridge_zero_scientific_disagreements"
+  ],
+  "decision": "DO_NOT_PROMOTE"
+ },
+ "prior_blocker": "F_real_city_fallback_feasible_branch (Stage 12-C)",
+ "v2_definition": "a certified dispatch layer around the frozen exact planner -- not a new approximate planner",
+ "config_created": null,
+ "config_sha256": null,
+ "tag_created": null,
+ "frozen_v1_tag_moved": false,
+ "operational_cap": 400000,
+ "operational_cap_raised": false,
+ "source_sha256": {
+  "planner/resource_certificate.py": "835b76de548686d23e866990b5d274f42e75c79fc882635d3e4b729bd48f8975",
+  "planner/astar3d.py": "23f921db8e6d36465313c46c1179dd6d7441a69ef7488a907f6a8a49181cee73",
+  "planner/path_planner.py": "da94e97f7f2e788cbfcdd9c50fc92ab2634959e2b0e213a7fefb7e082fd51a05",
+  "planner/resource_frontier.py": "ac09ddfffddcc8a0b6b7bc9fe95291e256cefc362f493ae327617760e7a94b20",
+  "planner/resource_labels.py": "f41d67bcadcb28ae191fbc8524d01d8a593cb2579f35ed295f4daa7c4da24156",
+  "planner/experiment_gate.py": "ccc45795b390fc1bf87b0b2953e0fdd266e7838a637ff34df96716353b5365eb",
+  "evaluation/stage10d_anchors.py": "c091f02a946dc2bf38902975f1bbd0dea04134138770e85cadb43835a4e78152",
+  "evaluation/finite_battery_protocol.py": "8cc39865d720e24f754b6257fab639f9a696c7979d7325b80ce704157a638508",
+  "evaluation/path_validity.py": "1ee9325ec1131e2399fe4a09c93d6228aff0f48f1730187671bfac9696ebbd0d",
+  "evaluation/resource_exact_reference.py": "13c17482e02530634c2b583b5b7477b4f394036174907ee0ce50799d98c6a452",
+  "evaluation/stage12d_promotion_audit.py": "a49e082117097d021e93360ad374d9aecb9f1c26514a9ff541fbfc061f02313f",
+  "evaluation/stage12d_regression_bridge.py": "8306555790a572d670fc9104068e0675b61c3af3358fd1fc6861f9c441439a56",
+  "evaluation/stage12d_promotion_gate.py": "146c8de41706b908cf730ecc6d0d5ce9f9db005eae4ef2aebfbae88460390b03"
+ },
+ "formal_three_city_experiment": "FORMAL_THREE_CITY_EXPERIMENT_BLOCKED",
+ "if_blocked_do_not": [
+  "return to 600 m",
+  "raise the 400 000 cap",
+  "use the screen informally",
+  "run formal city experiments"
+ ],
+ "bridge_summary": {},
+ "fallback_case_outcome": "REQUIREMENTS_NOT_MET",
+ "regression_bridge": {
+  "run": false,
+  "why_not": "section 9 runs the bridge only IF the real-city fallback audit passes. It did not, so the bridge stays registered, tested and unexecuted. Items 4, 6 and 7 are UNEVALUATED as a consequence of item 5, not as independent gaps.",
+  "registered_manifest_sha256": "58a1e044dfbe6caf3051fc96da6d743aa3af325b7278b71a4ce4395d1e9b4658"
+ },
+ "substantive_failure": "5_real_city_reject_fallback_feasible_case_passes",
+ "requirements_corrected_reading": {
+  "measured": {
+   "A_relaxed_exact_solve": true,
+   "B_certificate_rejects": true,
+   "C_fallback_executes": true,
+   "D_fallback_finds_feasible_path": false
+  },
+  "never_evaluated": [
+   "E_path_validates",
+   "F_reserve_replay_passes",
+   "G_objective_replay_passes",
+   "H_energy_replay_uses_step_energy",
+   "I_cost_not_below_relaxed",
+   "J_exact_agreement"
+  ],
+  "note": "the run predates the classification fix and its own requirements_failed list folds the six unevaluated items in with the one measured failure. Only D was ever measured. The numbers in that record are unchanged and stand."
+ }
+}

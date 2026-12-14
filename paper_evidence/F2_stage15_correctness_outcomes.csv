@@ -1,0 +1,16 @@
+scope,arm,arm_id,reserve_violations,outcome_budget_exhausted,outcome_no_path,outcome_resource_infeasible,outcome_invalid_path,outcome_legs,source_file,source_key
+pooled,M0,GREEDY_NEAREST,0,6,15,0,0,3561,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.pooled.M0
+pooled,M1,ORIGINAL_STAGE7_TRANSFORMER,0,13,18,0,0,3529,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.pooled.M1
+pooled,M2,REAL_TRAINED_ORIGINAL_REPRESENTATION,0,10,23,0,0,3570,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.pooled.M2
+pooled,M2b,REAL_TRAINED_CITY_INVARIANT_REPRESENTATION,0,5,15,0,0,3566,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.pooled.M2b
+pooled,M3,GEOMETRY_AWARE_TRANSFORMER,0,6,35,0,0,3564,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.pooled.M3
+beijing,M0,GREEDY_NEAREST,0,2,2,0,0,1792,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.beijing.M0
+beijing,M1,ORIGINAL_STAGE7_TRANSFORMER,0,2,3,0,0,1789,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.beijing.M1
+beijing,M2,REAL_TRAINED_ORIGINAL_REPRESENTATION,0,4,8,0,0,1802,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.beijing.M2
+beijing,M2b,REAL_TRAINED_CITY_INVARIANT_REPRESENTATION,0,3,0,0,0,1794,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.beijing.M2b
+beijing,M3,GEOMETRY_AWARE_TRANSFORMER,0,1,18,0,0,1802,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.beijing.M3
+chengdu,M0,GREEDY_NEAREST,0,4,13,0,0,1769,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.chengdu.M0
+chengdu,M1,ORIGINAL_STAGE7_TRANSFORMER,0,11,15,0,0,1740,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.chengdu.M1
+chengdu,M2,REAL_TRAINED_ORIGINAL_REPRESENTATION,0,6,15,0,0,1768,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.chengdu.M2
+chengdu,M2b,REAL_TRAINED_CITY_INVARIANT_REPRESENTATION,0,2,15,0,0,1772,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.chengdu.M2b
+chengdu,M3,GEOMETRY_AWARE_TRANSFORMER,0,5,17,0,0,1762,experiments/results/stage15_final_test/stage15_final_test_results.json,summary.chengdu.M3

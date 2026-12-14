@@ -1,0 +1,77 @@
+{
+ "stage": "12-B attribution",
+ "question": "how much of the Stage 12-A -> 12-B change is the terrain and height correction, and how much is the screen?",
+ "not_method_selection": "diagnostic attribution only; adoption rests on the proof and the two audits",
+ "cities": {
+  "shenzhen": {
+   "city": "shenzhen",
+   "environment": "FABDEM terrain + GBA-enriched OSM heights",
+   "stage12a_baseline": {
+    "total_expansions": 5095,
+    "planned": true
+   },
+   "arm_A_ordinary_finite_battery": {
+    "planned": false,
+    "expansions": 400000,
+    "runtime_s": 121.301277999999,
+    "budget_exhausted": true,
+    "cost": null
+   },
+   "arm_B_certified_screen": {
+    "planned": true,
+    "expansions": 190514,
+    "runtime_s": 59.973294200142846,
+    "certificate_accepted": true,
+    "fallback_used": false,
+    "cost": 47.8164309327969
+   }
+  },
+  "chongqing": {
+   "city": "chongqing",
+   "environment": "FABDEM terrain + GBA-enriched OSM heights",
+   "stage12a_baseline": {
+    "total_expansions": 200690,
+    "planned": true
+   },
+   "arm_A_ordinary_finite_battery": {
+    "planned": true,
+    "expansions": 215484,
+    "runtime_s": 88.78407649998553,
+    "budget_exhausted": false,
+    "cost": 40.568859439637926
+   },
+   "arm_B_certified_screen": {
+    "planned": true,
+    "expansions": 32562,
+    "runtime_s": 10.688820299925283,
+    "certificate_accepted": true,
+    "fallback_used": false,
+    "cost": 40.568859439637926
+   }
+  },
+  "shanghai": {
+   "city": "shanghai",
+   "environment": "FABDEM terrain + GBA-enriched OSM heights",
+   "stage12a_baseline": {
+    "total_expansions": 400000,
+    "planned": false,
+    "note": "budget exhausted under a finite battery"
+   },
+   "arm_A_ordinary_finite_battery": {
+    "planned": false,
+    "expansions": 400000,
+    "runtime_s": 138.79442130005918,
+    "budget_exhausted": true,
+    "cost": null
+   },
+   "arm_B_certified_screen": {
+    "planned": true,
+    "expansions": 121164,
+    "runtime_s": 40.53100660000928,
+    "certificate_accepted": true,
+    "fallback_used": false,
+    "cost": 43.77851980192143
+   }
+  }
+ }
+}

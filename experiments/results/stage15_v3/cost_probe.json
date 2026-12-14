@@ -1,0 +1,32 @@
+[
+ {
+  "ordinal": 56100,
+  "city": "shenzhen",
+  "pairs": 120,
+  "v2_seconds_all_pairs": 0.07519339997088537,
+  "v3_seconds_all_pairs": 0.07986840000376105,
+  "dynamic_seconds_all_pairs": 0.004675000032875687,
+  "v3_ms_per_pair": 0.6655700000313421,
+  "dynamic_ms_per_pair": 0.03895833360729739
+ },
+ {
+  "ordinal": 56101,
+  "city": "chongqing",
+  "pairs": 120,
+  "v2_seconds_all_pairs": 0.07242199999745935,
+  "v3_seconds_all_pairs": 0.13090300001204014,
+  "dynamic_seconds_all_pairs": 0.058481000014580786,
+  "v3_ms_per_pair": 1.090858333433668,
+  "dynamic_ms_per_pair": 0.4873416667881732
+ },
+ {
+  "ordinal": 56102,
+  "city": "shanghai",
+  "pairs": 120,
+  "v2_seconds_all_pairs": 0.059521100018173456,
+  "v3_seconds_all_pairs": 0.08334860001923516,
+  "dynamic_seconds_all_pairs": 0.023827500001061708,
+  "v3_ms_per_pair": 0.6945716668269597,
+  "dynamic_ms_per_pair": 0.19856250000884756
+ }
+]

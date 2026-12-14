@@ -1,0 +1,155 @@
+{
+ "manifest_sha256": "29213d1c52d5e83a15438b6ab971b329341c9c77c86797d94a5f35a572b2ffa4",
+ "stage": "11-C",
+ "purpose": "end-to-end system evaluation; measures a frozen allocator and a frozen planner, selects nothing",
+ "question": "Does the sealed Transformer allocator improve end-to-end delivery performance when BOTH arms use the SAME frozen final planner?",
+ "protocol_commit": "1ca1a68",
+ "experiment_a_commit": "c3d690e",
+ "code_sha": "fcabfab",
+ "final_planner_tag": "stage10-final-classical-planner",
+ "final_path_planner_yaml_sha256": "4b3c4c901c4a6f692d32b2b933f9b8bb84f8255e064155bf5da84df1b280ff88",
+ "validation_block": [
+  41000,
+  41120
+ ],
+ "scenario_count": 120,
+ "allocator": {
+  "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+  "checkpoint_sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+  "selection_rule": "Stage 7 representative seed, fixed BEFORE the final test: nearest the median, not the best (seed 17, not seed 29)",
+  "lambda_order": 0.25,
+  "decoder": "load_aware_greedy",
+  "score_scale": "standardized",
+  "alpha": 0.1,
+  "load_proxy": "task_count",
+  "task_order_policy": "margin_desc",
+  "retraining": "FORBIDDEN. No lambda/decoder/alpha/checkpoint/seed rescan."
+ },
+ "planner": {
+  "variant": "P1 = resource-aware A* + A1 admissible reverse potential",
+  "identical_in_every_arm": true,
+  "note": "the planner is held fixed so any system difference is attributable to ALLOCATION, not routing. Weighted A*, Direct learned, A0 and A1+learned belong to Experiment A only and may not appear here."
+ },
+ "arms": [
+  {
+   "id": "S1",
+   "allocator": "transformer",
+   "planner": "P1",
+   "role": "PRIMARY"
+  },
+  {
+   "id": "S2",
+   "allocator": "greedy_nearest",
+   "planner": "P1",
+   "role": "PRIMARY control"
+  },
+  {
+   "id": "S3",
+   "allocator": "balanced_feasible_greedy",
+   "planner": "P1",
+   "role": "optional third arm, named in the frozen Stage 11 protocol baseline set"
+  }
+ ],
+ "expert_policy": "the hybrid expert is the TRAINING-LABEL SOURCE and a reference upper bound. It is NOT run as an operational arm.",
+ "strata": {
+  "design": "3 fleet x 2 load x 2 complexity x 10 seeds = 120",
+  "fleet_sizes": [
+   3,
+   5,
+   8
+  ],
+  "task_counts": [
+   12,
+   28
+  ],
+  "fill_ratios": [
+   0.35,
+   0.6
+  ],
+  "assignment": "deterministic from (ordinal - 41000): fleet = idx//40, load = (idx//20)%2, complexity = (idx//10)%2, seed replicate = idx%10",
+  "in_distribution_note": "all strata lie inside the Stage 7 training distribution -- fleet 3-8, tasks 8-32, fill 0.30-0.65 -- so the allocator is never extrapolating"
+ },
+ "battery_protocol": "uav.battery capacity 520 Wh, reserve_soc 0.20; the closed loop uses UAV remaining energy, not the Stage 10 kappa protocol",
+ "execution": {
+  "stack": "DeliveryManager -> Scheduler -> Simulator, frozen semantics",
+  "includes": [
+   "loaded outbound energy",
+   "unloaded return",
+   "reserve",
+   "deadlines",
+   "dynamic obstacles",
+   "replanning/wait",
+   "hover energy",
+   "mission failures"
+  ],
+  "dynamic_collision_mode": "swept_mask (the shipped execution default)",
+  "workers": 8,
+  "blas_threads": 1,
+  "blas_before_numpy": true,
+  "pools": "one arm at a time; runtime is a reported metric",
+  "persistence": "one JSONL per arm; append+flush+fsync; resume only on full identity match; duplicates must agree on scientific fields or STOP"
+ },
+ "metrics": {
+  "source": "evaluation/metrics.py::episode_metrics() VERBATIM -- no synonymous metric is defined",
+  "paper_labels": {
+   "mission success rate": "delivery_rate",
+   "completed task rate": "task_completion_rate",
+   "total energy": "total_energy_wh",
+   "makespan": "makespan_s",
+   "average task completion time": "average_delivery_time_s",
+   "deadline violation rate": "deadline_violation_rate",
+   "battery reserve violations": "battery_violations",
+   "replanning count": "replans_total",
+   "workload balance": "workload_imbalance",
+   "planner runtime": "planning_ms_total"
+  },
+  "new_instrumentation": [
+   "allocator_runtime_ms",
+   "total_system_runtime_ms"
+  ],
+  "instrumentation_rule": "timing only; must not change allocation, paths, mission outcome or energy accounting, and a test proves it"
+ },
+ "watchdogs": [
+  "invalid returned path",
+  "battery/reserve accounting inconsistency",
+  "negative or impossible energy",
+  "task completed twice",
+  "task silently dropped without failure accounting",
+  "UAV state inconsistency",
+  "metric bookkeeping disagreement"
+ ],
+ "not_a_watchdog": "a mission failure caused by the SCENARIO is not a software error. Failures are classified: planner failure, battery infeasibility, deadline failure, dynamic-obstacle/replanning failure, allocation-induced operational failure.",
+ "statistics": "paired on identical environment/task instances: median paired delta, Wilcoxon signed-rank, Cliff's delta. Mission/task success reported as counts, proportions and paired win/tie/loss. p-values are not relied on alone.",
+ "outcome_classes": {
+  "A": "TRANSFER CONFIRMED -- Transformer improves meaningful end-to-end metrics",
+  "B": "PARTIAL TRANSFER -- objective improves, only some operational metrics do",
+  "C": "NO OPERATIONAL TRANSFER -- the Stage 7 objective gain does not produce material closed-loop benefit"
+ },
+ "interpretation_rule": "All three outcomes are legitimate. Stage 7 is NOT reinterpreted after seeing Experiment C, and no new method variant may be created from these results.",
+ "stratified_reporting": "overall plus by fleet size, load level and city complexity; interactions are DESCRIPTIVE, not preregistered hypotheses",
+ "supersedes": {
+  "manifest_sha256": "5ea1cfb07cafe9a53ed730d35115891a48253846a378a30df88e688b6673cde2",
+  "status": "SUPERSEDED_BEFORE_FIRST_ACCESS",
+  "note": "0 scenarios read, 0 arms executed, 0 results observed before the correction; the superseded manifest is preserved alongside this one"
+ },
+ "execution_profile": {
+  "name": "stage11c_proved_scope_execution",
+  "resource_dominance": true,
+  "dynamic_mode_all_formal_legs": "swept_mask",
+  "return_dynamic_mode": "swept_mask",
+  "applies_to": [
+   "outbound leg",
+   "delivery legs",
+   "return leg",
+   "replanned legs",
+   "retry/recovery planning"
+  ],
+  "historical_default_return_dynamic_mode": "time_indexed",
+  "historical_default_status": "UNCHANGED outside Experiment C. DeliveryConfig still defaults to time_indexed and PathPlanner still defaults to resource_dominance=False, so every Stage 5 / 6.6 result stays reproducible.",
+  "fallback_policy": "PathPlanner.plan_leg RAISES PermissionError if resource_dominance is on and a leg asks for a mode outside ('ignore','swept_mask'). There is no silent fallback: one would report scalar best_g numbers under the final planner's name.",
+  "enforcement_tests": "tests/test_stage11c_execution_profile.py (12 tests)"
+ },
+ "scope_limitation": "Experiment C uses the frozen resource-aware final planner under the SWEPT-MASK dynamic-obstacle representation, which lies inside the validated resource-dominance scope. The previously established time-indexed execution mode is unchanged but is OUTSIDE that scope and is not used here. Experiment C therefore does NOT validate resource Pareto dominance under time-indexed dynamic planning, and must not be described as full time-indexed dynamic execution with the final planner. It is an ALLOCATION-TRANSFER experiment.",
+ "closes": "Does the Transformer allocation advantage transfer into closed-loop system metrics under the frozen proved-scope planner?",
+ "does_not_close": "Does resource Pareto dominance work under time-indexed dynamic planning? That remains outside the proved scope."
+}

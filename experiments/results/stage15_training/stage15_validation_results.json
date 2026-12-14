@@ -1,0 +1,146 @@
+{
+ "split": "guangzhou 200",
+ "metric": "val_total_cost",
+ "scoring_path": "evaluation.stage73_diagnostics.score_plan, unchanged, over a real-city ScenarioBank",
+ "m1_baseline": 834.0842596563774,
+ "per_family": {
+  "M2": {
+   "mean": 741.9765976386374,
+   "median": 741.6633337204753,
+   "sd": 2.5970129424003003,
+   "min": 738.9641424069528,
+   "max": 745.3023167884842,
+   "per_seed": [
+    738.9641424069528,
+    741.6633337204753,
+    745.3023167884842
+   ]
+  },
+  "M2b": {
+   "mean": 740.0276131051852,
+   "median": 740.6411881368465,
+   "sd": 1.0391061420677636,
+   "min": 738.5644274649545,
+   "max": 740.8772237137545,
+   "per_seed": [
+    738.5644274649545,
+    740.6411881368465,
+    740.8772237137545
+   ]
+  },
+  "M3": {
+   "mean": 739.9196320507808,
+   "median": 739.9612582906753,
+   "sd": 0.8313872951427448,
+   "min": 738.8812199460162,
+   "max": 740.916417915651,
+   "per_seed": [
+    739.9612582906753,
+    738.8812199460162,
+    740.916417915651
+   ]
+  }
+ },
+ "per_run": {
+  "M2_seed17": {
+   "val_total_cost": 738.9641424069528,
+   "val_accuracy": 0.29327646763672854,
+   "val_order_pair_accuracy": 0.6659877800407332,
+   "selected_epoch": 11,
+   "epochs_trained": 22
+  },
+  "M2_seed43": {
+   "val_total_cost": 741.6633337204753,
+   "val_accuracy": 0.2950326141495233,
+   "val_order_pair_accuracy": 0.665376782077393,
+   "selected_epoch": 10,
+   "epochs_trained": 21
+  },
+  "M2_seed79": {
+   "val_total_cost": 745.3023167884842,
+   "val_accuracy": 0.2915203211239338,
+   "val_order_pair_accuracy": 0.6617107942973524,
+   "selected_epoch": 2,
+   "epochs_trained": 13
+  },
+  "M2b_seed17": {
+   "val_total_cost": 738.5644274649545,
+   "val_accuracy": 0.2917711991971902,
+   "val_order_pair_accuracy": 0.6661914460285132,
+   "selected_epoch": 17,
+   "epochs_trained": 28
+  },
+  "M2b_seed43": {
+   "val_total_cost": 740.6411881368465,
+   "val_accuracy": 0.2950326141495233,
+   "val_order_pair_accuracy": 0.6576374745417515,
+   "selected_epoch": 1,
+   "epochs_trained": 12
+  },
+  "M2b_seed79": {
+   "val_total_cost": 740.8772237137545,
+   "val_accuracy": 0.288509784244857,
+   "val_order_pair_accuracy": 0.6665987780040733,
+   "selected_epoch": 12,
+   "epochs_trained": 23
+  },
+  "M3_seed17": {
+   "val_total_cost": 739.9612582906753,
+   "val_accuracy": 0.2985449071751129,
+   "val_order_pair_accuracy": 0.6645621181262729,
+   "selected_epoch": 10,
+   "epochs_trained": 21
+  },
+  "M3_seed43": {
+   "val_total_cost": 738.8812199460162,
+   "val_accuracy": 0.2972905168088309,
+   "val_order_pair_accuracy": 0.6655804480651731,
+   "selected_epoch": 11,
+   "epochs_trained": 22
+  },
+  "M3_seed79": {
+   "val_total_cost": 740.916417915651,
+   "val_accuracy": 0.2950326141495233,
+   "val_order_pair_accuracy": 0.6635437881873727,
+   "selected_epoch": 10,
+   "epochs_trained": 21
+  }
+ },
+ "diagnostics": {
+  "M2_vs_M1": {
+   "comparison": "M2 vs M1",
+   "isolates": "real-city retraining effect",
+   "M1_val_total_cost": 834.0842596563774,
+   "M2_mean": 741.9765976386374,
+   "delta": -92.10766201774004,
+   "relative": -0.11042968495255644,
+   "caveat": "M1 is a single frozen checkpoint with its own Stage 7 normalisation, not a seed family, so there is no spread to compare against",
+   "status": "DESCRIPTIVE DIAGNOSTIC -- not a scientific verdict"
+  },
+  "M2b_vs_M2": {
+   "comparison": "M2b vs M2",
+   "isolates": "coordinate-representation repair",
+   "M2b_mean": 740.0276131051852,
+   "M2_mean": 741.9765976386374,
+   "delta": -1.948984533452176,
+   "relative": -0.002626746638175486,
+   "largest_seed_sd_of_the_two": 2.5970129424003003,
+   "delta_in_seed_sd": -0.7504716290134538,
+   "reading": "negative delta means M2b scores a lower J",
+   "status": "DESCRIPTIVE DIAGNOSTIC -- not a scientific verdict"
+  },
+  "M3_vs_M2b": {
+   "comparison": "M3 vs M2b",
+   "isolates": "pairwise geometry awareness",
+   "M3_mean": 739.9196320507808,
+   "M2b_mean": 740.0276131051852,
+   "delta": -0.10798105440437666,
+   "relative": -0.00014591489897422053,
+   "largest_seed_sd_of_the_two": 1.0391061420677636,
+   "delta_in_seed_sd": -0.10391725160001494,
+   "reading": "negative delta means M3 scores a lower J",
+   "status": "DESCRIPTIVE DIAGNOSTIC -- not a scientific verdict"
+  }
+ },
+ "note": "Guangzhou is selection-only. GEOMETRY_AWARE_SUPPORTED may NOT be declared from it."
+}

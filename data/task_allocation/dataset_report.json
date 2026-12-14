@@ -1,0 +1,362 @@
+{
+  "root": "./data/task_allocation",
+  "passed": true,
+  "number_of_samples": 1000,
+  "splits": {
+    "train": {
+      "split": "train",
+      "samples": 800,
+      "shards": 4,
+      "feature_dims": {
+        "uav": 9,
+        "task": 8,
+        "env": 12,
+        "max_uavs": 16,
+        "max_tasks": 64
+      },
+      "uav_count": {
+        "min": 3,
+        "max": 8,
+        "mean": 5.51
+      },
+      "task_count": {
+        "min": 8,
+        "max": 32,
+        "mean": 20.399
+      },
+      "objective": {
+        "min": 177.33,
+        "max": 4320.879,
+        "mean": 834.813
+      },
+      "feasible_fraction": 1.0
+    },
+    "val": {
+      "split": "val",
+      "samples": 100,
+      "shards": 1,
+      "feature_dims": {
+        "uav": 9,
+        "task": 8,
+        "env": 12,
+        "max_uavs": 16,
+        "max_tasks": 64
+      },
+      "uav_count": {
+        "min": 3,
+        "max": 8,
+        "mean": 5.44
+      },
+      "task_count": {
+        "min": 8,
+        "max": 32,
+        "mean": 20.74
+      },
+      "objective": {
+        "min": 198.418,
+        "max": 3557.438,
+        "mean": 893.228
+      },
+      "feasible_fraction": 1.0
+    },
+    "test": {
+      "split": "test",
+      "samples": 100,
+      "shards": 1,
+      "feature_dims": {
+        "uav": 9,
+        "task": 8,
+        "env": 12,
+        "max_uavs": 16,
+        "max_tasks": 64
+      },
+      "uav_count": {
+        "min": 3,
+        "max": 8,
+        "mean": 5.91
+      },
+      "task_count": {
+        "min": 8,
+        "max": 32,
+        "mean": 20.19
+      },
+      "objective": {
+        "min": 199.452,
+        "max": 2699.493,
+        "mean": 754.5
+      },
+      "feasible_fraction": 1.0
+    }
+  },
+  "uav_number_distribution": {
+    "3": 150,
+    "4": 164,
+    "5": 186,
+    "6": 170,
+    "7": 153,
+    "8": 177
+  },
+  "task_number_distribution": {
+    "8": 31,
+    "9": 26,
+    "10": 37,
+    "11": 42,
+    "12": 44,
+    "13": 43,
+    "14": 45,
+    "15": 31,
+    "16": 38,
+    "17": 52,
+    "18": 34,
+    "19": 38,
+    "20": 43,
+    "21": 42,
+    "22": 43,
+    "23": 28,
+    "24": 27,
+    "25": 47,
+    "26": 48,
+    "27": 37,
+    "28": 51,
+    "29": 45,
+    "30": 48,
+    "31": 45,
+    "32": 35
+  },
+  "payload_distribution": {
+    "count": 20412,
+    "min": 0.5,
+    "max": 4.9997,
+    "mean": 2.7501,
+    "std": 1.3037,
+    "p05": 0.7271,
+    "p50": 2.7411,
+    "p95": 4.7822
+  },
+  "expert_objective_distribution": {
+    "count": 1000,
+    "min": 177.3297,
+    "max": 4320.8794,
+    "mean": 832.623,
+    "std": 739.1521,
+    "p05": 265.7738,
+    "p50": 593.04,
+    "p95": 2582.1412
+  },
+  "expert_improvement": {
+    "mean_initial_objective": 1092.4681,
+    "mean_final_objective": 832.623,
+    "mean_absolute_gain": 259.8451,
+    "mean_ratio": 0.157295,
+    "max_ratio": 0.742452,
+    "improved_fraction": 0.982,
+    "regressed_fraction": 0.0
+  },
+  "feasibility_rate": 1.0,
+  "generation_speed": {
+    "mean_seconds_per_sample": 7.2662,
+    "max_seconds_per_sample": 32.4141,
+    "total_cpu_seconds": 7266.22
+  },
+  "objective_terms": {
+    "battery_risk": {
+      "count": 1000,
+      "min": 0.0434,
+      "max": 0.0853,
+      "mean": 0.0608,
+      "std": 0.0078,
+      "p05": 0.0496,
+      "p50": 0.0599,
+      "p95": 0.0748
+    },
+    "completion_time_s": {
+      "count": 1000,
+      "min": 271.6151,
+      "max": 2513.3293,
+      "mean": 866.956,
+      "std": 412.5494,
+      "p05": 362.5699,
+      "p50": 787.3752,
+      "p95": 1672.4527
+    },
+    "deadline_violations": {
+      "count": 1000,
+      "min": 0.0,
+      "max": 16.0,
+      "mean": 1.286,
+      "std": 3.0421,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 9.0
+    },
+    "total_energy_wh": {
+      "count": 1000,
+      "min": 151.4511,
+      "max": 983.3932,
+      "mean": 515.5884,
+      "std": 190.0433,
+      "p05": 228.4441,
+      "p50": 514.4248,
+      "p95": 822.6568
+    },
+    "trips": {
+      "count": 1000,
+      "min": 8.0,
+      "max": 32.0,
+      "mean": 20.412,
+      "std": 7.1357,
+      "p05": 9.0,
+      "p50": 20.0,
+      "p95": 31.0
+    },
+    "unassigned": {
+      "count": 1000,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "workload_imbalance": {
+      "count": 1000,
+      "min": 0.0,
+      "max": 3.7417,
+      "mean": 0.5379,
+      "std": 0.3626,
+      "p05": 0.0,
+      "p50": 0.4841,
+      "p95": 1.1789
+    }
+  },
+  "checks": {
+    "no_nan_or_inf": true,
+    "labels_well_formed": true,
+    "payload_within_capacity": true,
+    "all_labels_feasible": true,
+    "payload_capacity_used": 5.0
+  },
+  "violations": [],
+  "manifest": {
+    "created_by": "task_planning/dataset_generator.py (Stage 6)",
+    "samples": 1000,
+    "splits": {
+      "train": {
+        "samples": 800,
+        "shards": [
+          "shard_00000.npz",
+          "shard_00001.npz",
+          "shard_00002.npz",
+          "shard_00003.npz"
+        ]
+      },
+      "val": {
+        "samples": 100,
+        "shards": [
+          "shard_00000.npz"
+        ]
+      },
+      "test": {
+        "samples": 100,
+        "shards": [
+          "shard_00000.npz"
+        ]
+      }
+    },
+    "payload_capacity": 5.0,
+    "format": {
+      "uav_feature_dim": 9,
+      "task_feature_dim": 8,
+      "env_feature_dim": 12,
+      "env_features": [
+        "occupied_ratio",
+        "flyable_ratio",
+        "building_density",
+        "building_height_mean_norm",
+        "building_height_max_norm",
+        "terrain_relief_norm",
+        "wind_reference_speed_norm",
+        "wind_direction_sin",
+        "wind_direction_cos",
+        "wind_mean_speed_norm",
+        "risk_mean",
+        "dynamic_obstacle_density"
+      ],
+      "max_uavs": 16,
+      "max_tasks": 64,
+      "label": "assignment[i][j] = 1 iff UAV i flies task j; task_order[j] = execution rank in that UAV's queue (-1 = unassigned)"
+    },
+    "expert": {
+      "kind": "hybrid (rule init + local search)",
+      "config": {
+        "init_strategy": "greedy_nearest",
+        "evaluation": "straight_line",
+        "local_search": {
+          "neighbourhoods": [
+            "swap",
+            "relocate",
+            "sequence"
+          ],
+          "max_iterations": 1500,
+          "time_budget_s": 60.0,
+          "no_improve_patience": 3,
+          "sequence_passes": 2
+        }
+      },
+      "objective_weights": {
+        "w_energy": 1.0,
+        "w_time": 0.05,
+        "w_balance": 25.0,
+        "w_risk": 50.0,
+        "w_deadline_penalty": 200.0,
+        "w_infeasible_penalty": 1000.0
+      },
+      "planned_rescoring": false
+    },
+    "vary": {
+      "fleet_size": [
+        3,
+        8
+      ],
+      "task_count": [
+        8,
+        32
+      ],
+      "wind_speed": [
+        0.0,
+        12.0
+      ],
+      "map_size": [
+        600.0,
+        1200.0
+      ],
+      "fill_ratio": [
+        0.3,
+        0.65
+      ]
+    },
+    "expert_quality": {
+      "mean_objective": 832.6229706128461,
+      "mean_initial_objective": 1092.4680779265789,
+      "mean_improvement_ratio": 0.15729541208610515,
+      "improved_fraction": 0.982
+    },
+    "timing": {
+      "total_seconds": 3638.9,
+      "seconds_per_sample": 3.6389,
+      "workers": 2
+    },
+    "hardware": {
+      "requested_device": "auto",
+      "resolved_device": "cpu",
+      "gpu_id": 0,
+      "amp": false,
+      "num_workers": 1,
+      "pin_memory": false,
+      "cpu_count": 2,
+      "torch_available": false
+    },
+    "base_seed": 2026
+  }
+}

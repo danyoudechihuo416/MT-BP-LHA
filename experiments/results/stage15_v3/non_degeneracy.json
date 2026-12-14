@@ -1,0 +1,434 @@
+[
+ {
+  "ordinal": 56000,
+  "city": "shenzhen",
+  "subarea": 0,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.5625,
+    "mean": 0.121875,
+    "std": 0.15746403359180153,
+    "distinct": 9,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56001,
+  "city": "shenzhen",
+  "subarea": 1,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.9375,
+    "mean": 0.1828125,
+    "std": 0.2442252978168928,
+    "distinct": 11,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56002,
+  "city": "shenzhen",
+  "subarea": 2,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.4375,
+    "mean": 0.1125,
+    "std": 0.12899854650343934,
+    "distinct": 8,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56003,
+  "city": "shenzhen",
+  "subarea": 3,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.6875,
+    "mean": 0.146875,
+    "std": 0.18778623984467022,
+    "distinct": 11,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56004,
+  "city": "shenzhen",
+  "subarea": 4,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.5882352941176471,
+    "mean": 0.2941176470588235,
+    "std": 0.29411764705882354,
+    "distinct": 2,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.6875,
+    "mean": 0.1578125,
+    "std": 0.22228724905794753,
+    "distinct": 9,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56005,
+  "city": "shenzhen",
+  "subarea": 5,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.875,
+    "mean": 0.253125,
+    "std": 0.2770343785074336,
+    "distinct": 13,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56006,
+  "city": "chongqing",
+  "subarea": 0,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.29411764705882354,
+    "mean": 0.14705882352941174,
+    "std": 0.14705882352941177,
+    "distinct": 2,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.3375,
+    "std": 0.2887202365612774,
+    "distinct": 12,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56007,
+  "city": "chongqing",
+  "subarea": 1,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.5,
+    "std": 0.5,
+    "distinct": 2,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.9375,
+    "mean": 0.265625,
+    "std": 0.22953332410567318,
+    "distinct": 11,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56008,
+  "city": "chongqing",
+  "subarea": 2,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.6875,
+    "mean": 0.2078125,
+    "std": 0.19832674074302237,
+    "distinct": 12,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56009,
+  "city": "chongqing",
+  "subarea": 3,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.8125,
+    "mean": 0.1453125,
+    "std": 0.20934584685097052,
+    "distinct": 10,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56010,
+  "city": "chongqing",
+  "subarea": 4,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.5625,
+    "mean": 0.0875,
+    "std": 0.13243512562760681,
+    "distinct": 8,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56011,
+  "city": "chongqing",
+  "subarea": 5,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.625,
+    "mean": 0.253125,
+    "std": 0.18485108026462815,
+    "distinct": 11,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56012,
+  "city": "shanghai",
+  "subarea": 0,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.75,
+    "mean": 0.190625,
+    "std": 0.21961881038517628,
+    "distinct": 10,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56013,
+  "city": "shanghai",
+  "subarea": 1,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.5,
+    "mean": 0.1453125,
+    "std": 0.137916627328796,
+    "distinct": 8,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56014,
+  "city": "shanghai",
+  "subarea": 2,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.4,
+    "mean": 0.20000000000000004,
+    "std": 0.2,
+    "distinct": 2,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.625,
+    "mean": 0.14375,
+    "std": 0.15823736126465202,
+    "distinct": 10,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56015,
+  "city": "shanghai",
+  "subarea": 3,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.29411764705882354,
+    "mean": 0.14705882352941174,
+    "std": 0.14705882352941177,
+    "distinct": 2,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.8125,
+    "mean": 0.1609375,
+    "std": 0.20004272004686896,
+    "distinct": 11,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56016,
+  "city": "shanghai",
+  "subarea": 4,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.4375,
+    "mean": 0.0703125,
+    "std": 0.11540308095432288,
+    "distinct": 7,
+    "n": 120
+   }
+  }
+ },
+ {
+  "ordinal": 56017,
+  "city": "shanghai",
+  "subarea": 5,
+  "swept_masked_voxels": 9189,
+  "features": {
+   "dynamic_egress_block_fraction": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "distinct": 1,
+    "n": 120
+   },
+   "dynamic_corridor_block_fraction": {
+    "min": 0.0,
+    "max": 0.625,
+    "mean": 0.1625,
+    "std": 0.18687395484657568,
+    "distinct": 9,
+    "n": 120
+   }
+  }
+ }
+]

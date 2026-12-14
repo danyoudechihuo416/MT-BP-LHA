@@ -1,0 +1,28 @@
+# =============================================================================
+# Stage 7.2-A -- lambda_order sensitivity sweep. NOT a training run.
+#
+# One variable only: `training.allocator.lambda_order`, the weight of the
+# delivery-order loss in
+#
+#     L_total = L_assignment + lambda_order * L_order
+#
+# Everything else -- batch_size, lr, scheduler, warmup, seed -- is exactly
+# configs/default.yaml, so any difference between the four runs is attributable
+# to this one number and nothing else.
+#
+# 10 epochs, not 60: enough to rank the settings (and long enough that the cosine
+# phase actually runs -- 13 steps/epoch x 10 = 130 steps against an 80-step
+# warmup), far too short to be a result.
+#
+# USE AS AN OVERRIDE, NOT A BASE CONFIG:
+#
+#     python main.py train-allocator -o configs/stage72_lambda_000.yaml --run-name stage72_lambda_000
+#
+# `--config` would REPLACE default.yaml and throw away everything not restated
+# here; `-o` deep-merges, which is the inheritance this file is written for.
+# =============================================================================
+
+training:
+  allocator:
+    epochs: 10
+    lambda_order: 0.0

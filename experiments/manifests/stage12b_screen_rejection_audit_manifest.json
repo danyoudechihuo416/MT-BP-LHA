@@ -1,0 +1,35 @@
+{
+ "manifest_sha256": "341993ab99914b26ee74da6dbcb54c6066de3f70a7e793cc3a931a833af5250f",
+ "stage": "12-B rejection audit",
+ "purpose": "exercise the certificate's REJECTION and Pareto-fallback branch against an independent finite-battery exact reference",
+ "not_for_selection": "correctness coverage only; it chooses no planner, no parameter and no operating point",
+ "split": [
+  45000,
+  45030
+ ],
+ "kappa_grid": [
+  0.8,
+  0.95
+ ],
+ "kappa_meaning": "start_energy = reserve + kappa * E_min(relaxed optimum)",
+ "why_sub_unit": "kappa < 1 leaves the relaxed optimum short of the reserve, so the certificate must reject and the frozen Pareto search must run",
+ "held_identical_to_the_acceptance_audit": [
+  "home=None, for a like-for-like predicate against the reference",
+  "same TransitionModel and CostWeights",
+  "same A1 anchor (use_a1_anchor=True)",
+  "same proved dynamic scope (ignore / swept_mask); never time_indexed",
+  "reserve 104.0 Wh",
+  "same evaluation.resource_exact_reference",
+  "same COST_TOL"
+ ],
+ "cost_tolerance": 1e-06,
+ "reserve_wh": 104.0,
+ "required_outcomes": {
+  "incorrect_acceptances": 0,
+  "below_reference_costs": 0,
+  "cost_disagreements": 0,
+  "fallback_correctness_failures": 0
+ },
+ "non_vacuity_requirement": "at least one certificate rejection AND at least one Pareto fallback execution",
+ "if_still_vacuous": "report the failure to exercise the branch and rely on the frozen deterministic adversarial cases. The grid is NOT adapted after reading."
+}

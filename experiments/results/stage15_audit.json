@@ -1,0 +1,45 @@
+{
+  "token_shift": {
+    "shenzhen": {
+      "uav_z_raw_mean": 20.58745765686035,
+      "uav_z_normalised_mean": 15.587457656860352,
+      "uav_xy_normalised_absmax": 0.8286955565637545,
+      "task_z_raw_mean": 47.63005952835083,
+      "task_z_normalised_mean": -0.9175875600947772,
+      "task_xy_normalised_absmax": 1.6232429143856035,
+      "worst_normalised_feature_abs": 16.565502166748047
+    },
+    "chongqing": {
+      "uav_z_raw_mean": 244.73152923583984,
+      "uav_z_normalised_mean": 239.73152923583984,
+      "uav_xy_normalised_absmax": 0.8286955565637545,
+      "task_z_raw_mean": 271.02295684814453,
+      "task_z_normalised_mean": 27.107580620335842,
+      "task_xy_normalised_absmax": 1.6216035337393895,
+      "worst_normalised_feature_abs": 247.4593505859375
+    },
+    "shanghai": {
+      "uav_z_raw_mean": 5.0,
+      "uav_z_normalised_mean": 0.0,
+      "uav_xy_normalised_absmax": 0.6467310753996438,
+      "task_z_raw_mean": 35.25957174003124,
+      "task_z_normalised_mean": -2.469494558486626,
+      "task_xy_normalised_absmax": 1.6139454594592055,
+      "worst_normalised_feature_abs": 2.502058448191897
+    }
+  },
+  "anchor_cost": {
+    "n_tasks": 20,
+    "n_uav": 6,
+    "reverse_builds_per_scenario_if_per_task": 20,
+    "a1_build_s_mean": 7.124481460021343,
+    "a1_entries_mean": 66470.0,
+    "erev_build_s_mean": 4.449439120013267,
+    "erev_entries_mean": 63729.0,
+    "a1_total_s_per_scenario": 142.48962920042686,
+    "erev_total_s_per_scenario": 88.98878240026534,
+    "memory_proxy_bytes_per_table": 2658800.0,
+    "proxy_all_pairs_ms": 0.7712999940849841,
+    "ratio_erev_to_proxy": 115375.05909854875
+  }
+}

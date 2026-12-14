@@ -1,0 +1,7 @@
+Method,ParetoResourceLabels,A1Anchor,LearnedGuidance,Guarantee,Solve@400k%,MedianRuntime_s,MedianExpansions,ExactSubsetMaxGap%,Role
+P0,yes,no,no,exact when solved,58.7,99.09,263190,0.0,weak analytic anchor -- the previous default
+P1,yes,yes,no,exact when solved,100.0,3.48,160,0.0,FINAL PLANNER
+P2,NO,yes,no,NONE -- UNSOUND under a finite battery,100.0,3.39,114,0.0,CORRECTNESS ABLATION ONLY. Stage 10-B2.1 section 16 proves it can return NO PATH
+P3,yes,no,yes,"NONE -- non-admissible, unbounded",88.7,19.64,40201,13.2567,diagnostic; up to 19.04% off optimal at Stage 10-B2
+P4,yes,yes,yes,J <= 1.005 * J*,84.7,45.09,66453,0.4193,diagnostic incremental-value comparison against P1
+P5,yes,yes,no,observed gap only (no proof under resource dominance),100.0,3.34,42,0.1832,classical speed/quality trade-off baseline; named as OPTIONAL in the frozen Stag

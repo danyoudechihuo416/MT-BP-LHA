@@ -1,0 +1,15 @@
+{
+ "val_loss": 1.750578004453748,
+ "val_accuracy": 0.23457099849473156,
+ "val_order_pair_accuracy": 0.6613034623217923,
+ "val_total_cost": 834.0842596563774,
+ "scored": 200,
+ "init": {
+  "checkpoint": "stage74a_lambda025_seed17_allocator_best.pt",
+  "sha256": "da89cc0bc81baa050b822deae62c020a9cc2ad14f89d7299f119bdff27b1a78b",
+  "stage7_epoch": 11,
+  "stage7_metric": 984.2701542467626,
+  "newly_initialised": []
+ },
+ "note": "frozen Stage 7 checkpoint, original absolute-z tokens and its own Stage 7 normalisation buffers -- NOT refitted"
+}

@@ -1,0 +1,105 @@
+{
+ "stage": "13-A section 11: Shanghai-west diagnostic",
+ "timing_caveat": "this ran concurrently with the section-10 exact audit, so both arms' WALL CLOCK is contended. Expansions, generated and admitted labels, pruning counts and costs are deterministic and unaffected; the runtime comparison between the two arms is internally valid because they shared the same contention, but runtimes should not be compared against the uncontended Stage 12-D figures.",
+ "city": "shanghai",
+ "subarea": 4,
+ "subarea_name": "west",
+ "extent_m": 900.0,
+ "alpha": 0.5,
+ "operational_cap": 400000,
+ "operational_cap_raised": false,
+ "stage12d_reference": {
+  "e_min_wh": 31.195865111963403,
+  "e_obj_wh": 31.268415335884487,
+  "start_energy_wh": 135.23214022392395,
+  "relaxed_cost": 52.723782576584966,
+  "relaxed_expansions": 374835
+ },
+ "rebuilt": {
+  "e_min_wh": 31.195865111963403,
+  "e_obj_wh": 31.268415335884487,
+  "start_energy_wh": 135.23214022392395,
+  "relaxed_cost": 52.723782576584966,
+  "relaxed_expansions": 374835
+ },
+ "rebuild_drift": {
+  "e_min_wh": 0.0,
+  "e_obj_wh": 0.0,
+  "start_energy_wh": 0.0,
+  "relaxed_cost": 0.0,
+  "relaxed_expansions": 0
+ },
+ "case_reproduced": true,
+ "certificate_rejects": true,
+ "relaxed_min_slack_wh": -0.03627511196050648,
+ "existing_fallback": {
+  "solved": false,
+  "cost": null,
+  "energy_wh": null,
+  "expansions": 400000,
+  "generated_labels": 869568,
+  "labels_admitted": 869568,
+  "labels_dominance_pruned": 8405520,
+  "labels_per_state_mean": 10.166687687611937,
+  "labels_per_state_max": 80,
+  "structural_states_visited": 79286,
+  "peak_open": 462093,
+  "wall_s": 105.37889839999843,
+  "failure_reason": "search budget exhausted after 400000 expansions",
+  "bound": {
+   "bound_active": false
+  }
+ },
+ "incumbent_build_s": 28.90220290000434,
+ "incumbent_info": {
+  "source": "minimum_energy_path",
+  "min_energy_settled": 112509,
+  "min_energy_wh": 31.195865111963403,
+  "path_nodes": 102,
+  "replay": {
+   "feasible": true,
+   "total_energy_wh": 31.195865111963403,
+   "nodes": 102,
+   "first_violation_at": null,
+   "first_violation_reason": "",
+   "min_slack_wh": 0.03627511196057753
+  },
+  "incumbent": {
+   "cost": 52.99156015283942,
+   "energy_wh": 31.195865111963403,
+   "min_slack_wh": 0.03627511196057753,
+   "path_nodes": 102
+  },
+  "reason": ""
+ },
+ "initial_incumbent_cost": 52.99156015283942,
+ "candidate": {
+  "solved": false,
+  "cost": null,
+  "energy_wh": null,
+  "expansions": 400000,
+  "generated_labels": 869568,
+  "labels_admitted": 869568,
+  "labels_dominance_pruned": 8405520,
+  "labels_per_state_mean": 10.166687687611937,
+  "labels_per_state_max": 80,
+  "structural_states_visited": 79286,
+  "peak_open": 462093,
+  "wall_s": 104.82532799999899,
+  "failure_reason": "search budget exhausted after 400000 expansions",
+  "bound": {
+   "bound_active": true,
+   "initial_incumbent_cost": 52.99156015283942,
+   "final_cost": 52.99156015283942,
+   "incumbent_improved": false,
+   "incumbent_improvements": 0,
+   "bound_pruned": 0,
+   "returned": "none",
+   "optimality_proved": false,
+   "feasible_path_in_hand": true
+  }
+ },
+ "final_cost": null,
+ "solved_within_operational_cap": false,
+ "outcome": "CANDIDATE_DID_NOT_SOLVE_WITHIN_400K"
+}

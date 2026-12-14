@@ -1,0 +1,4 @@
+# Preserve byte identities of archived sources, CSV files and manifests.
+* -text
+*.npz binary
+*.pt binary

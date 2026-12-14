@@ -1,0 +1,25 @@
+{
+ "split": "validation",
+ "workers": 12,
+ "wall_seconds": 3140.570067599998,
+ "cities": {
+  "guangzhou": {
+   "block": [
+    55100,
+    55320
+   ],
+   "target": 200,
+   "attempted": 200,
+   "admitted": 200,
+   "rejected": 0,
+   "rejection_reasons": {},
+   "kept": 200,
+   "surplus_discarded": 0,
+   "ordinals_drawn": 200,
+   "top_up_passes": 1,
+   "generation_seconds": 18275.415015600018
+  }
+ },
+ "scenario_metadata": ".\\experiments\\results\\stage15_dataset\\validation_scenarios.jsonl",
+ "refusal_log": ".\\experiments\\results\\stage15_dataset\\validation_refusals.jsonl"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "seed": 3241870000,
+    "analytic": {
+      "cost": 16.94194434851754,
+      "expansions": 14681,
+      "seconds": 2.0
+    },
+    "v1": {
+      "ok": true,
+      "cost": 16.94194434851754,
+      "expansions": 107014,
+      "seconds": 42.26,
+      "expansion_ratio": 7.289,
+      "gap_pct": 0.0,
+      "cache_hit_rate": 0.2039
+    },
+    "v2": {
+      "ok": true,
+      "cost": 16.970688999235993,
+      "expansions": 642,
+      "seconds": 0.38,
+      "expansion_ratio": 0.044,
+      "gap_pct": 0.16967,
+      "cache_hit_rate": 0.126938
+    }
+  },
+  {
+    "seed": 3241974729,
+    "analytic": {
+      "cost": 32.84002420318775,
+      "expansions": 182295,
+      "seconds": 24.96
+    },
+    "v1": {
+      "ok": false,
+      "cost": null,
+      "expansions": 400000,
+      "seconds": 162.51,
+      "expansion_ratio": 2.194,
+      "gap_pct": null,
+      "cache_hit_rate": 0.249161
+    },
+    "v2": {
+      "ok": true,
+      "cost": 32.87330470223162,
+      "expansions": 39753,
+      "seconds": 12.2,
+      "expansion_ratio": 0.218,
+      "gap_pct": 0.10134,
+      "cache_hit_rate": 0.369228
+    }
+  },
+  {
+    "seed": 3242079458,
+    "analytic": {
+      "cost": 17.711574548824277,
+      "expansions": 37413,
+      "seconds": 4.93
+    },
+    "v1": {
+      "ok": true,
+      "cost": 17.711574548824277,
+      "expansions": 184271,
+      "seconds": 74.42,
+      "expansion_ratio": 4.925,
+      "gap_pct": 0.0,
+      "cache_hit_rate": 0.289608
+    },
+    "v2": {
+      "ok": true,
+      "cost": 18.00119378516184,
+      "expansions": 1103,
+      "seconds": 0.63,
+      "expansion_ratio": 0.029,
+      "gap_pct": 1.6352,
+      "cache_hit_rate": 0.262071
+    }
+  }
+]

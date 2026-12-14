@@ -1,0 +1,5 @@
+scope,n,solved,budget_exhausted,no_path_below_cap,full_leg_valid,certificate_accept,relaxed_exhausted,certificate_reject,source_file,source_key
+shenzhen,5,4,1,0,4,4,1,0,experiments/results/stage13d_promotion/promotion_audit.json,per_city.shenzhen
+chongqing,5,5,0,0,5,5,0,0,experiments/results/stage13d_promotion/promotion_audit.json,per_city.chongqing
+shanghai,5,4,1,0,4,4,1,0,experiments/results/stage13d_promotion/promotion_audit.json,per_city.shanghai
+cohort_total,15,13,2,0,13,,,,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary

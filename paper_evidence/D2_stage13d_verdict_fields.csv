@@ -1,0 +1,30 @@
+field,value,source_file,source_key
+decision,DO_NOT_PROMOTE,experiments/results/stage13d_promotion/promotion_audit.json,decision
+status,FORMAL_THREE_CITY_EXPERIMENT_BLOCKED,experiments/results/stage13d_promotion/promotion_audit.json,status
+operational_classification,FORMAL_EXPERIMENT_BLOCKED_BY_COMPUTE,experiments/results/stage13d_promotion/promotion_audit.json,operational_classification
+split,"[49000, 49045]",experiments/results/stage13d_promotion/promotion_audit.json,split
+candidate_commit,be3aacb,experiments/results/stage13d_promotion/promotion_audit.json,candidate_commit
+manifest_sha256,ab705deedb07a2c0cd4ef203d094e81ef5b54860ded2009469b9c0737808d27e,experiments/results/stage13d_promotion/promotion_audit.json,manifest_sha256
+full_leg_valid_of_solved,13/13,experiments/results/stage13d_promotion/promotion_audit.json,full_leg_valid_of_solved
+invalid_paths,0,experiments/results/stage13d_promotion/promotion_audit.json,invalid_paths
+reserve_violations,0,experiments/results/stage13d_promotion/promotion_audit.json,reserve_violations
+certificate_errors,0,experiments/results/stage13d_promotion/promotion_audit.json,certificate_errors
+cohort_summary.outcome,FORMAL_EXPERIMENT_BLOCKED_BY_COMPUTE,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.outcome
+cohort_summary.correctness_failures,[],experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.correctness_failures
+cohort_summary.n_scored,15,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.n_scored
+cohort_summary.solved,13,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.solved
+cohort_summary.budget_exhausted,2,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.budget_exhausted
+cohort_summary.no_path_below_cap,0,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.no_path_below_cap
+cohort_summary.cities_with_exhaustion,"[""shanghai"", ""shenzhen""]",experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.cities_with_exhaustion
+cohort_summary.subareas_with_exhaustion_per_city,"{""shanghai"": [0], ""shenzhen"": [0]}",experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.subareas_with_exhaustion_per_city
+cohort_summary.exhaustion_dominates_unsolved,True,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.exhaustion_dominates_unsolved
+cohort_summary.systematic,True,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.systematic
+cohort_summary.rule,budget exhaustion dominates unsolved failures AND repeats across >= 2 cities OR >= 2 subareas within one city,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.rule
+cohort_summary.no_post_hoc_threshold,no percentage cutoff is applied and none was pre-registered; the verdict turns on the failure MECHANISM,experiments/results/stage13d_promotion/promotion_audit.json,cohort_summary.no_post_hoc_threshold
+deterministic_gates.tests,197,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.tests
+deterministic_gates.failures,0,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.failures
+deterministic_gates.invalid_paths,0,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.invalid_paths
+deterministic_gates.reserve_violations,0,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.reserve_violations
+deterministic_gates.false_feasibility,0,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.false_feasibility
+deterministic_gates.false_infeasibility,0,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.false_infeasibility
+deterministic_gates.cost_disagreements,0,experiments/results/stage13d_promotion/promotion_audit.json,deterministic_gates.cost_disagreements

@@ -1,0 +1,631 @@
+{
+  "provenance": {
+    "evaluated_utc": "2026-08-07T12:45:30.324347+00:00",
+    "git_commit": "f6afc14e0240675ffa96f12d19eb3750e7be1d03",
+    "n_scenarios": 300,
+    "decoder": {
+      "mode": "load_aware_greedy",
+      "score_scale": "standardized",
+      "load_penalty_alpha": 0.1,
+      "load_proxy": "task_count",
+      "task_order_policy": "margin_desc"
+    },
+    "lambda_order": 0.25,
+    "objective_weights": {
+      "w_energy": 1.0,
+      "w_time": 0.05,
+      "w_balance": 25.0,
+      "w_risk": 50.0,
+      "w_deadline_penalty": 200.0,
+      "w_infeasible_penalty": 1000.0
+    },
+    "training_seeds": [
+      17,
+      29,
+      43,
+      61,
+      79
+    ],
+    "representative_seed": 17,
+    "checkpoint_sha256": {
+      "seed17": "64e36cdf4ec39913e696dbe30948555c6da6af5fc6fd2ec80df7d28b7b9ce65b",
+      "seed29": "87235ac2ccae2578e42a77aa889247207ced99f30c6e240cb40f30609ef68a1b",
+      "seed43": "e00b4bbc03b40080c7b3c17e574a3af15e98d14a2637c95066ad9e0198816b00",
+      "seed61": "d1ba51ae4d59248fe4406d2fb6265198caff9977235a9e6d7ae9c87291e7a69f",
+      "seed79": "d72b2087d5a406f92d5a20189aa5178df6ba04cfa6460c8dbcc7547432985c59"
+    },
+    "final_test_shard_sha256": "f5d6e7ff1718bdf5215c080a3673c58a93ed7bb8726b7565281699b6eb8dc727",
+    "evaluation_consistency_max_error": 0.0,
+    "metric_path": "model assignment (standardized load-aware decoder) + model task_order -> score_plan -> ExpertSolver.evaluate"
+  },
+  "headline": {
+    "transformer_5seed": {
+      "n_uav": {
+        "mean": 5.613333333333333,
+        "std": 0.0,
+        "median": 5.613333333333333,
+        "min": 5.613333333333333,
+        "max": 5.613333333333333,
+        "ci95": [
+          5.613333333333333,
+          5.613333333333333
+        ],
+        "n": 5
+      },
+      "n_task": {
+        "mean": 20.116666666666667,
+        "std": 0.0,
+        "median": 20.116666666666667,
+        "min": 20.116666666666667,
+        "max": 20.116666666666667,
+        "ci95": [
+          20.116666666666667,
+          20.116666666666667
+        ],
+        "n": 5
+      },
+      "J": {
+        "mean": 914.247719391705,
+        "std": 3.335790663693744,
+        "median": 914.3730205688829,
+        "min": 910.198986675593,
+        "max": 919.0303206165895,
+        "ci95": [
+          911.847266926178,
+          916.9454461894454
+        ],
+        "n": 5
+      },
+      "total_energy_wh": {
+        "mean": 507.6771119000799,
+        "std": 0.40330372705347944,
+        "median": 507.65223490010646,
+        "min": 507.1802081504524,
+        "max": 508.1862970212911,
+        "ci95": [
+          507.3686618281996,
+          507.9855619719604
+        ],
+        "n": 5
+      },
+      "completion_time_s": {
+        "mean": 959.01079202702,
+        "std": 3.563092706836734,
+        "median": 959.5388241699934,
+        "min": 954.9130538481833,
+        "max": 964.1335219088912,
+        "ci95": [
+          956.2415443505164,
+          961.7738251869412
+        ],
+        "n": 5
+      },
+      "deadline_violations": {
+        "mean": 1.6873333333333331,
+        "std": 0.015881505666095426,
+        "median": 1.69,
+        "min": 1.6666666666666667,
+        "max": 1.71,
+        "ci95": [
+          1.6753333333333333,
+          1.7
+        ],
+        "n": 5
+      },
+      "workload_imbalance": {
+        "mean": 0.7243715815717313,
+        "std": 0.013421043747513586,
+        "median": 0.7213113203337241,
+        "min": 0.70622174797787,
+        "max": 0.7389883787659285,
+        "ci95": [
+          0.7143968001018265,
+          0.734346363041636
+        ],
+        "n": 5
+      },
+      "battery_risk": {
+        "mean": 0.060882233686280054,
+        "std": 4.351767027233139e-05,
+        "median": 0.060866232878705184,
+        "min": 0.06083226018477776,
+        "max": 0.060937428260443995,
+        "ci95": [
+          0.0608494792129914,
+          0.060917506377761055
+        ],
+        "n": 5
+      },
+      "unassigned": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      },
+      "used_uav_count": {
+        "mean": 5.593333333333334,
+        "std": 0.0033333333333334103,
+        "median": 5.593333333333334,
+        "min": 5.59,
+        "max": 5.596666666666667,
+        "ci95": [
+          5.5906666666666665,
+          5.596000000000001
+        ],
+        "n": 5
+      },
+      "idle_uav_ratio": {
+        "mean": 0.002642857142857143,
+        "std": 0.00043252147915678456,
+        "median": 0.0026785714285714286,
+        "min": 0.002202380952380952,
+        "max": 0.0030952380952380953,
+        "ci95": [
+          0.0022976190476190475,
+          0.002988095238095238
+        ],
+        "n": 5
+      },
+      "max_queue_length": {
+        "mean": 4.965333333333334,
+        "std": 0.0218072363117283,
+        "median": 4.966666666666667,
+        "min": 4.9366666666666665,
+        "max": 4.996666666666667,
+        "ci95": [
+          4.948666666666667,
+          4.982666666666667
+        ],
+        "n": 5
+      },
+      "queue_length_std": {
+        "mean": 0.7243715815717313,
+        "std": 0.013421043747513586,
+        "median": 0.7213113203337241,
+        "min": 0.70622174797787,
+        "max": 0.7389883787659285,
+        "ci95": [
+          0.7143968001018265,
+          0.734346363041636
+        ],
+        "n": 5
+      },
+      "assignment_accuracy": {
+        "mean": 0.39750741360906555,
+        "std": 0.003968872468042337,
+        "median": 0.39652602787388863,
+        "min": 0.39401323976786834,
+        "max": 0.4043544228115722,
+        "ci95": [
+          0.39503077963182986,
+          0.40114132920534307
+        ],
+        "n": 5
+      },
+      "matched_accuracy": {
+        "mean": 0.5881489441746335,
+        "std": 0.0031443569867235727,
+        "median": 0.5869258717191894,
+        "min": 0.5852975269903763,
+        "max": 0.5924201335174556,
+        "ci95": [
+          0.5857586471825887,
+          0.5906723178397025
+        ],
+        "n": 5
+      },
+      "order_pair_accuracy": {
+        "mean": 0.6328590847304033,
+        "std": 0.0021044706471320083,
+        "median": 0.6337109198006343,
+        "min": 0.6298142274580879,
+        "max": 0.6349796103307658,
+        "ci95": [
+          0.6312097870412324,
+          0.6343996375169915
+        ],
+        "n": 5
+      }
+    },
+    "representative_seed17_J": 910.198986675593,
+    "greedy_nearest_J": 1109.552216224249,
+    "balanced_feasible_greedy_J": 1284.562169705218,
+    "hybrid_expert_J": 834.0561072402122,
+    "improvement_vs_greedy_nearest_pct": 17.602100557029733,
+    "improvement_vs_balanced_feasible_greedy_pct": 28.828067574066363,
+    "gap_to_expert_pct": 9.61465439259674
+  },
+  "per_seed": {
+    "seed17": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 910.198986675593,
+      "total_energy_wh": 508.1862970212911,
+      "completion_time_s": 959.5388241699934,
+      "deadline_violations": 1.6666666666666667,
+      "workload_imbalance": 0.70622174797787,
+      "battery_risk": 0.060937428260443995,
+      "unassigned": 0.0,
+      "used_uav_count": 5.593333333333334,
+      "idle_uav_ratio": 0.0026785714285714286,
+      "max_queue_length": 4.9366666666666665,
+      "queue_length_std": 0.70622174797787,
+      "assignment_accuracy": 0.4043544228115722,
+      "matched_accuracy": 0.5869258717191894,
+      "order_pair_accuracy": 0.6337109198006343
+    },
+    "seed29": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 914.3730205688829,
+      "total_energy_wh": 507.1802081504524,
+      "completion_time_s": 954.9130538481833,
+      "deadline_violations": 1.69,
+      "workload_imbalance": 0.7362218686712998,
+      "battery_risk": 0.06083226018477776,
+      "unassigned": 0.0,
+      "used_uav_count": 5.59,
+      "idle_uav_ratio": 0.0030952380952380953,
+      "max_queue_length": 4.97,
+      "queue_length_std": 0.7362218686712998,
+      "assignment_accuracy": 0.3965881509816558,
+      "matched_accuracy": 0.5924201335174556,
+      "order_pair_accuracy": 0.6341640235613956
+    },
+    "seed43": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 919.0303206165895,
+      "total_energy_wh": 507.9514904585565,
+      "completion_time_s": 960.0040172946739,
+      "deadline_violations": 1.71,
+      "workload_imbalance": 0.7213113203337241,
+      "battery_risk": 0.060916925699125164,
+      "unassigned": 0.0,
+      "used_uav_count": 5.596666666666667,
+      "idle_uav_ratio": 0.002202380952380952,
+      "max_queue_length": 4.966666666666667,
+      "queue_length_std": 0.7213113203337241,
+      "assignment_accuracy": 0.39652602787388863,
+      "matched_accuracy": 0.5856361551065007,
+      "order_pair_accuracy": 0.6349796103307658
+    },
+    "seed61": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 915.3769321086345,
+      "total_energy_wh": 507.65223490010646,
+      "completion_time_s": 964.1335219088912,
+      "deadline_violations": 1.69,
+      "workload_imbalance": 0.7389883787659285,
+      "battery_risk": 0.060866232878705184,
+      "unassigned": 0.0,
+      "used_uav_count": 5.596666666666667,
+      "idle_uav_ratio": 0.002202380952380952,
+      "max_queue_length": 4.996666666666667,
+      "queue_length_std": 0.7389883787659285,
+      "assignment_accuracy": 0.3960552266103428,
+      "matched_accuracy": 0.5852975269903763,
+      "order_pair_accuracy": 0.6298142274580879
+    },
+    "seed79": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 912.2593369888243,
+      "total_energy_wh": 507.4153289699932,
+      "completion_time_s": 956.4645429133587,
+      "deadline_violations": 1.68,
+      "workload_imbalance": 0.7191145921098342,
+      "battery_risk": 0.060858321408348126,
+      "unassigned": 0.0,
+      "used_uav_count": 5.59,
+      "idle_uav_ratio": 0.0030357142857142853,
+      "max_queue_length": 4.956666666666667,
+      "queue_length_std": 0.7191145921098342,
+      "assignment_accuracy": 0.39401323976786834,
+      "matched_accuracy": 0.5904650335396454,
+      "order_pair_accuracy": 0.6316266425011328
+    }
+  },
+  "baselines": {
+    "greedy_nearest": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 1109.552216224249,
+      "total_energy_wh": 501.3061143386071,
+      "completion_time_s": 1119.7902775317702,
+      "deadline_violations": 2.5633333333333335,
+      "workload_imbalance": 1.4632784317277803,
+      "battery_risk": 0.06015921098384709,
+      "unassigned": 0.0,
+      "used_uav_count": 5.54,
+      "idle_uav_ratio": 0.01063888888888889,
+      "max_queue_length": 5.883333333333334,
+      "queue_length_std": 1.4632784317277803
+    },
+    "balanced_feasible_greedy": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 1284.562169705218,
+      "total_energy_wh": 656.8418563146666,
+      "completion_time_s": 1096.3171368545682,
+      "deadline_violations": 2.8033333333333332,
+      "workload_imbalance": 0.33145138337254243,
+      "battery_risk": 0.07903010593685683,
+      "unassigned": 0.0,
+      "used_uav_count": 5.613333333333333,
+      "idle_uav_ratio": 0.0,
+      "max_queue_length": 4.3566666666666665,
+      "queue_length_std": 0.33145138337254243
+    },
+    "hybrid_expert": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 834.0561072402122,
+      "total_energy_wh": 510.9662032994858,
+      "completion_time_s": 852.5007489010791,
+      "deadline_violations": 1.3233333333333333,
+      "workload_imbalance": 0.5094894295776189,
+      "battery_risk": 0.06121928179130453,
+      "unassigned": 0.0,
+      "used_uav_count": 5.59,
+      "idle_uav_ratio": 0.0030952380952380953,
+      "max_queue_length": 4.65,
+      "queue_length_std": 0.5094894295776189
+    }
+  },
+  "paired_statistics": {
+    "greedy_nearest": {
+      "n": 300,
+      "mean_diff": -195.30449683254426,
+      "median_diff": -13.326317647600547,
+      "wins_first_better": 211,
+      "ties": 2,
+      "losses_first_worse": 87,
+      "bootstrap_ci95_mean_diff": [
+        -234.88556882909927,
+        -157.11978976967194
+      ],
+      "significant_at_95": true,
+      "cliffs_delta": -0.41333333333333333,
+      "wilcoxon_stat": 7110.0,
+      "wilcoxon_p": 2.2746356594159783e-24
+    },
+    "balanced_feasible_greedy": {
+      "n": 300,
+      "mean_diff": -370.31445031351325,
+      "median_diff": -154.53043949032997,
+      "wins_first_better": 296,
+      "ties": 0,
+      "losses_first_worse": 4,
+      "bootstrap_ci95_mean_diff": [
+        -417.7957139501793,
+        -324.02264507025734
+      ],
+      "significant_at_95": true,
+      "cliffs_delta": -0.9733333333333334,
+      "wilcoxon_stat": 157.0,
+      "wilcoxon_p": 2.9208077991684613e-50
+    },
+    "hybrid_expert": {
+      "n": 300,
+      "mean_diff": 80.19161215149269,
+      "median_diff": 8.799285216741112,
+      "wins_first_better": 16,
+      "ties": 1,
+      "losses_first_worse": 283,
+      "bootstrap_ci95_mean_diff": [
+        64.16513002035144,
+        97.66528677989832
+      ],
+      "significant_at_95": true,
+      "cliffs_delta": 0.89,
+      "wilcoxon_stat": 1783.0,
+      "wilcoxon_p": 2.700355756898535e-43
+    }
+  },
+  "weighted_contributions": {
+    "Transformer (5-seed)": {
+      "terms": {
+        "total_energy_wh": 507.6771119000799,
+        "completion_time_s": 959.01079202702,
+        "deadline_violations": 1.6873333333333331,
+        "workload_imbalance": 0.7243715815717313,
+        "battery_risk": 0.060882233686280054,
+        "unassigned": 0.0
+      },
+      "weighted": {
+        "total_energy_wh": 507.6771119000799,
+        "completion_time_s": 47.950539601351004,
+        "deadline_violations": 337.46666666666664,
+        "workload_imbalance": 18.109289539293282,
+        "battery_risk": 3.044111684314003,
+        "unassigned": 0.0
+      },
+      "sum": 914.2477193917049
+    },
+    "greedy_nearest": {
+      "terms": {
+        "total_energy_wh": 501.3061143386071,
+        "completion_time_s": 1119.7902775317702,
+        "deadline_violations": 2.5633333333333335,
+        "workload_imbalance": 1.4632784317277803,
+        "battery_risk": 0.06015921098384709,
+        "unassigned": 0.0
+      },
+      "weighted": {
+        "total_energy_wh": 501.3061143386071,
+        "completion_time_s": 55.98951387658852,
+        "deadline_violations": 512.6666666666667,
+        "workload_imbalance": 36.581960793194504,
+        "battery_risk": 3.0079605491923544,
+        "unassigned": 0.0
+      },
+      "sum": 1109.5522162242492
+    },
+    "balanced_feasible_greedy": {
+      "terms": {
+        "total_energy_wh": 656.8418563146666,
+        "completion_time_s": 1096.3171368545682,
+        "deadline_violations": 2.8033333333333332,
+        "workload_imbalance": 0.33145138337254243,
+        "battery_risk": 0.07903010593685683,
+        "unassigned": 0.0
+      },
+      "weighted": {
+        "total_energy_wh": 656.8418563146666,
+        "completion_time_s": 54.81585684272841,
+        "deadline_violations": 560.6666666666666,
+        "workload_imbalance": 8.286284584313561,
+        "battery_risk": 3.9515052968428415,
+        "unassigned": 0.0
+      },
+      "sum": 1284.5621697052181
+    },
+    "hybrid_expert": {
+      "terms": {
+        "total_energy_wh": 510.9662032994858,
+        "completion_time_s": 852.5007489010791,
+        "deadline_violations": 1.3233333333333333,
+        "workload_imbalance": 0.5094894295776189,
+        "battery_risk": 0.06121928179130453,
+        "unassigned": 0.0
+      },
+      "weighted": {
+        "total_energy_wh": 510.9662032994858,
+        "completion_time_s": 42.625037445053955,
+        "deadline_violations": 264.66666666666663,
+        "workload_imbalance": 12.737235739440472,
+        "battery_risk": 3.0609640895652266,
+        "unassigned": 0.0
+      },
+      "sum": 834.0561072402121
+    }
+  },
+  "by_fleet_size": {
+    "3 UAV": {
+      "n": 38,
+      "transformer_J": 1907.1238410280903,
+      "greedy_J": 2341.2983453209395,
+      "bfg_J": 2465.8295990454867,
+      "expert_J": 1787.610880392095,
+      "deadline": 6.363157894736842,
+      "energy": 521.6613482673315,
+      "imbalance": 1.280712329382871
+    },
+    "4 UAV": {
+      "n": 46,
+      "transformer_J": 1279.8052721432769,
+      "greedy_J": 1513.9323519658603,
+      "bfg_J": 1900.1325538467638,
+      "expert_J": 1151.9856127855085,
+      "deadline": 3.256521739130435,
+      "energy": 549.491252031418,
+      "imbalance": 0.5859562216601726
+    },
+    "5-6 UAV": {
+      "n": 119,
+      "transformer_J": 754.8624008528719,
+      "greedy_J": 976.4572730983776,
+      "bfg_J": 1107.3215182699778,
+      "expert_J": 657.4624721581665,
+      "deadline": 0.9025210084033614,
+      "energy": 509.7743259128212,
+      "imbalance": 0.6857065555266852
+    },
+    "7-8 UAV": {
+      "n": 97,
+      "transformer_J": 547.4633158593974,
+      "greedy_J": 598.5260211952838,
+      "bfg_J": 747.3171958428708,
+      "expert_J": 526.3736736310192,
+      "deadline": 0.07422680412371134,
+      "energy": 479.7964944205612,
+      "imbalance": 0.6194983469167711
+    }
+  },
+  "by_task_count": {
+    "8-15 tasks": {
+      "n": 95,
+      "transformer_J": 345.2272867928918,
+      "greedy_J": 395.5123053154111,
+      "bfg_J": 447.6646564230754,
+      "expert_J": 336.5899962999466
+    },
+    "16-23 tasks": {
+      "n": 94,
+      "transformer_J": 681.6099594534215,
+      "greedy_J": 838.6067627460716,
+      "bfg_J": 950.991736221304,
+      "expert_J": 615.2153827218528
+    },
+    "24-32 tasks": {
+      "n": 111,
+      "transformer_J": 1598.2557421942804,
+      "greedy_J": 1950.1167582358562,
+      "bfg_J": 2283.3088769961328,
+      "expert_J": 1445.1399688983292
+    }
+  },
+  "seed_stability": {
+    "seeds_beating_greedy_nearest": [
+      17,
+      29,
+      43,
+      61,
+      79
+    ],
+    "seeds_beating_balanced_feasible_greedy": [
+      17,
+      29,
+      43,
+      61,
+      79
+    ],
+    "best_seed": 17,
+    "best_J": 910.198986675593,
+    "worst_seed": 43,
+    "worst_J": 919.0303206165895,
+    "std": 3.335790663693744,
+    "cv_pct": 0.3648672665996054,
+    "collapsed_seeds": []
+  },
+  "decoder_ablation": {
+    "standardized_load_aware": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 910.198986675593,
+      "total_energy_wh": 508.1862970212911,
+      "completion_time_s": 959.5388241699934,
+      "deadline_violations": 1.6666666666666667,
+      "workload_imbalance": 0.70622174797787,
+      "battery_risk": 0.060937428260443995,
+      "unassigned": 0.0,
+      "used_uav_count": 5.593333333333334,
+      "idle_uav_ratio": 0.0026785714285714286,
+      "max_queue_length": 4.9366666666666665,
+      "queue_length_std": 0.70622174797787
+    },
+    "independent_argmax": {
+      "n_uav": 5.613333333333333,
+      "n_task": 20.116666666666667,
+      "J": 2669.385627220129,
+      "total_energy_wh": 508.186297021291,
+      "completion_time_s": 2185.849664428232,
+      "deadline_violations": 9.64,
+      "workload_imbalance": 4.834399022576178,
+      "battery_risk": 0.060937428260443995,
+      "unassigned": 0.0,
+      "used_uav_count": 2.0,
+      "idle_uav_ratio": 0.6080873015873016,
+      "max_queue_length": 11.23,
+      "queue_length_std": 4.834399022576178
+    }
+  }
+}
